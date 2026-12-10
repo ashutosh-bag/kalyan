@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import BrandLogoVideo from './BrandLogoVideo';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -18,33 +19,24 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const isContactPage = pathname === '/contact';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [scrollSection, setScrollSection] = useState('home');
+
+  const activeSection = isContactPage
+    ? 'contact'
+    : isGalleryPage
+    ? 'gallery'
+    : isProjectsPage
+    ? 'projects'
+    : isAboutPage
+    ? 'about'
+    : isServicesPage
+    ? 'services'
+    : scrollSection;
 
   const effectiveScrolled = isScrolled || isServicesPage || isAboutPage || isProjectsPage || isGalleryPage || isContactPage;
 
   useEffect(() => {
-    if (isContactPage) {
-      setActiveSection('contact');
-      return;
-    }
-
-    if (isGalleryPage) {
-      setActiveSection('gallery');
-      return;
-    }
-
-    if (isProjectsPage) {
-      setActiveSection('projects');
-      return;
-    }
-
-    if (isAboutPage) {
-      setActiveSection('about');
-      return;
-    }
-
-    if (isServicesPage) {
-      setActiveSection('services');
+    if (isContactPage || isGalleryPage || isProjectsPage || isAboutPage || isServicesPage) {
       return;
     }
 
@@ -56,13 +48,13 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       }
 
       if (window.scrollY < 120) {
-        setActiveSection('home');
+        setScrollSection('home');
         return;
       }
 
       // Check if user is scrolled near bottom of page
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
-        setActiveSection('360-view');
+        setScrollSection('360-view');
         return;
       }
 
@@ -94,7 +86,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       }
 
       if (matchedNav) {
-        setActiveSection(matchedNav);
+        setScrollSection(matchedNav);
       }
     };
 
@@ -119,37 +111,21 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       id="main-navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
         effectiveScrolled
-          ? 'bg-[#FAF8F5]/95 backdrop-blur-md py-3 sm:py-3.5 shadow-sm border-b border-[#1A1815]/8'
-          : 'bg-gradient-to-b from-black/55 via-black/20 to-transparent py-4 sm:py-5'
+          ? 'bg-[#FAF8F5]/95 backdrop-blur-md py-2 sm:py-2.5 shadow-sm border-b border-[#1A1815]/8'
+          : 'bg-gradient-to-b from-black/55 via-black/20 to-transparent py-2.5 sm:py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           
-          {/* Logo: Kalyan Design Studio (Footer's Official Animated Logo) */}
+          {/* Logo: Kalyan Design Studio (Official Animated Video Logo) */}
           <Link
             href="/#home"
-            className="group flex items-center gap-2.5 sm:gap-3 focus:outline-none flex-shrink-0"
+            className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
-            <div className="p-1.5 rounded-xl bg-white border border-[#9C5427]/30 shadow-xs overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
-              <img
-                src="/images/kalyan/branding/logo.gif"
-                alt="Kalyan Design Studio Animated Logo"
-                className="h-10 sm:h-11 md:h-12 w-auto object-contain"
-              />
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className={`font-black text-lg sm:text-xl lg:text-[22px] tracking-tight uppercase leading-none font-sans transition-colors ${
-                effectiveScrolled ? 'text-[#1A1815]' : 'text-white'
-              }`}>
-                KALYAN
-              </span>
-              <span className={`text-xs sm:text-[13px] font-bold tracking-wider mt-0.5 sm:mt-1 uppercase transition-colors ${
-                effectiveScrolled ? 'text-[#68625A]' : 'text-white/80'
-              }`}>
-                Design Studio
-              </span>
+            <div className="h-12 sm:h-14 md:h-[60px] aspect-video rounded-xl bg-black border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
+              <BrandLogoVideo className="w-full h-full object-contain scale-[1.30] origin-center" />
             </div>
           </Link>
 

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import BrandLogoVideo from './BrandLogoVideo';
 
 export default function Footer() {
   const navLinks = [
@@ -24,12 +25,8 @@ export default function Footer() {
           {/* Brand & Studio Info (Col 1-5) */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
-              <div className="p-1.5 rounded-2xl bg-white border border-[#9C5427]/30 shadow-md w-fit overflow-hidden">
-                <img
-                  src="/images/kalyan/branding/logo.gif"
-                  alt="Kalyan Design Studio Animated Logo"
-                  className="h-20 sm:h-24 md:h-28 w-auto object-contain"
-                />
+              <div className="h-24 sm:h-24 xl:h-28 aspect-video rounded-2xl bg-black border border-[#9C5427]/40 shadow-md overflow-hidden flex-shrink-0 flex items-center justify-center">
+                <BrandLogoVideo className="w-full h-full object-contain scale-[1.30] origin-center" />
               </div>
               <div className="flex flex-col">
                 <span className="font-playfair font-bold text-2xl text-[#1A1815]">
