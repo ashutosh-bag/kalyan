@@ -26,8 +26,18 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
+// Keep only the first four curated project cards on the landing page
+const LANDING_PROJECT_IDS = new Set([
+  'kyn-proj-hotel-white-sand',
+  'kyn-proj-kaushik-residence',
+  'kyn-proj-shree-villa',
+  'kyn-proj-01',
+]);
+
 export default function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>(PROJECTS);
+  const [projects, setProjects] = useState<Project[]>(() =>
+    PROJECTS.filter((p) => LANDING_PROJECT_IDS.has(p.id))
+  );
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalTab, setModalTab] = useState<'interior' | '3d'>('interior');
@@ -92,7 +102,7 @@ export default function ProjectsSection() {
       setLoading(true);
       try {
         const data = await getProjects(selectedCategory);
-        setProjects(data);
+        setProjects(data.filter((p) => LANDING_PROJECT_IDS.has(p.id)));
       } catch (err) {
         console.error('Error fetching projects:', err);
       } finally {
@@ -151,8 +161,6 @@ export default function ProjectsSection() {
     { label: 'All Projects', value: 'all' },
     { label: 'Hospitality', value: 'hospitality' },
     { label: 'Residential', value: 'residential' },
-    { label: 'Penthouses', value: 'penthouse' },
-    { label: 'Commercial & Gallery', value: 'commercial' },
   ];
 
   return (

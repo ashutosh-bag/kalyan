@@ -124,7 +124,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
-            <div className="h-12 sm:h-14 md:h-[60px] aspect-video rounded-xl bg-black border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="h-12 sm:h-14 md:h-[60px] aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
               <BrandLogoVideo className="w-full h-full object-contain scale-[1.30] origin-center" />
             </div>
           </Link>
