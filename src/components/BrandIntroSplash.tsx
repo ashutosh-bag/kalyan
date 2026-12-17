@@ -70,14 +70,9 @@ export default function BrandIntroSplash() {
         onClick={(e) => e.stopPropagation()}
         style={{
           transform: flyTransform,
-          transition:
-            'transform 650ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 650ms ease, box-shadow 650ms ease',
+          transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`relative z-10 w-full max-w-xl aspect-video bg-[#FAF8F5] border border-[#9C5427]/35 overflow-hidden flex items-center justify-center will-change-transform ${
-          shrinking
-            ? 'rounded-xl shadow-md'
-            : 'rounded-3xl shadow-[0_24px_60px_rgba(26,24,21,0.12)]'
-        }`}
+        className="relative z-10 w-full max-w-xl aspect-video bg-[#FAF8F5] overflow-hidden flex items-center justify-center will-change-transform"
       >
         <BrandLogoVideo
           loop={false}

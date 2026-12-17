@@ -126,13 +126,17 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           >
             <div
               data-navbar-logo
-              className={`aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
+              className={`aspect-video overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                 effectiveScrolled
-                  ? 'h-14 sm:h-16 md:h-[72px]'
-                  : 'h-16 sm:h-20 md:h-[84px] lg:h-[92px]'
+                  ? 'h-14 sm:h-16 md:h-[72px] bg-transparent'
+                  : 'h-16 sm:h-20 md:h-[84px] lg:h-[92px] rounded-xl bg-[#FAF8F5] shadow-md'
               }`}
             >
-              <BrandLogoVideo className="w-full h-full object-contain scale-[1.35] origin-center" />
+              <BrandLogoVideo
+                className={`w-full h-full object-contain scale-[1.35] origin-center ${
+                  effectiveScrolled ? 'mix-blend-multiply' : ''
+                }`}
+              />
             </div>
           </Link>
 
