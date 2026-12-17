@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import BrandLogoVideo from './BrandLogoVideo';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -118,20 +117,18 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           
-          {/* Logo: Kalyan Design Studio (Official Animated Video Logo) */}
+          {/* Logo: Kalyan Design Studio (Crisp Static Navbar Logo) */}
           <Link
             href="/#home"
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
-            <div
-              className={`aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
-                effectiveScrolled
-                  ? 'h-14 sm:h-16 md:h-[72px]'
-                  : 'h-16 sm:h-20 md:h-[84px] lg:h-[92px]'
-              }`}
-            >
-              <BrandLogoVideo className="w-full h-full object-contain scale-[1.35] origin-center" />
+            <div className="h-12 sm:h-14 md:h-[58px] aspect-video rounded-xl bg-[#FAF8F5] px-2 py-1 border border-[#9C5427]/40 shadow-sm overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
+              <img
+                src="/images/kalyan/branding/logo.png"
+                alt="Kalyan Design Studio"
+                className="w-full h-full object-contain"
+              />
             </div>
           </Link>
 

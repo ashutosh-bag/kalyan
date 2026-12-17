@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import BrandLogoVideo from './BrandLogoVideo';
 
 // Smooth counting animation when page is loaded / refreshed
 function AnimatedStatCounter({ target, suffix = '+' }: { target: number; suffix?: string }) {
@@ -130,6 +131,24 @@ export default function AboutSection() {
                 >
                   <path d="M15 38 C 22 15, 30 8, 38 25 C 42 35, 48 40, 56 26 C 62 16, 68 20, 74 28 C 80 36, 85 30, 92 22 C 98 14, 108 20, 116 30 C 122 38, 134 32, 146 24 M 30 38 Q 85 46 150 28" />
                 </svg>
+              </div>
+            </div>
+
+            {/* Large Animated Brand Identity Showcase */}
+            <div className="pt-2 flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 rounded-2xl bg-[#FAF8F5] border border-[#9C5427]/25 shadow-sm">
+              <div className="w-full sm:w-64 md:w-72 aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/25 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                <BrandLogoVideo className="w-full h-full object-contain scale-[1.35] origin-center" />
+              </div>
+              <div className="space-y-1 text-center sm:text-left">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#9C5427] font-bold block">
+                  Official Brand Mark
+                </span>
+                <p className="text-sm font-bold text-[#2C1E16]">
+                  Kalyan Design Studio
+                </p>
+                <p className="text-xs text-[#5C534A] leading-relaxed">
+                  Architecture &bull; Construction &bull; Interior — crafting timeless residential and commercial spaces across Odisha.
+                </p>
               </div>
             </div>
 

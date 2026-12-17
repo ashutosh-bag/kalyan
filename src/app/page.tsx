@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar';
+import BrandIntroSplash from '@/components/BrandIntroSplash';
 import HeroSection from '@/components/HeroSection';
 import PackagesSection from '@/components/PackagesSection';
 import SpatialShowcase from '@/components/SpatialShowcase';
@@ -12,6 +13,9 @@ import Footer from '@/components/Footer';
 export default function Home() {
   return (
     <>
+      {/* Full-Clarity Brand Intro Splash */}
+      <BrandIntroSplash />
+
       {/* Transparent Sticky Navbar with brand logo and quick links */}
       <Navbar />
 
