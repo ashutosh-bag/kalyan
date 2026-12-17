@@ -124,15 +124,21 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
-            <div className="h-12 sm:h-14 md:h-[60px] aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
-              <BrandLogoVideo className="w-full h-full object-contain scale-[1.30] origin-center" />
+            <div
+              className={`aspect-video rounded-xl bg-[#FAF8F5] border border-[#9C5427]/45 shadow-md overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
+                effectiveScrolled
+                  ? 'h-14 sm:h-16 md:h-[72px]'
+                  : 'h-16 sm:h-20 md:h-[84px] lg:h-[92px]'
+              }`}
+            >
+              <BrandLogoVideo className="w-full h-full object-contain scale-[1.35] origin-center" />
             </div>
           </Link>
 
           {/* Center Navigation Links: Home, Services, Projects, Blog, Contact */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center space-x-7 lg:space-x-9 text-xs sm:text-sm font-semibold tracking-wide uppercase"
+            className="hidden md:flex items-center md:space-x-4 lg:space-x-6 xl:space-x-8 text-xs lg:text-sm font-semibold tracking-wide uppercase"
           >
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -173,7 +179,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   onOpenConsultation();
                 }
               }}
-              className={`hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-xs cursor-pointer ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all duration-200 shadow-xs cursor-pointer ${
                 effectiveScrolled
                   ? 'bg-[#9C5427] hover:bg-[#85451D] text-white'
                   : 'bg-white/90 hover:bg-white text-[#1A1815] backdrop-blur-sm'
