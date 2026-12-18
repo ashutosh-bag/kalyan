@@ -8,8 +8,7 @@ interface BrandLogoVideoProps {
   onEnded?: () => void;
 }
 
-const LOGO_VIDEO_SRC =
-  '/images/logo/WhatsApp%20Video%202026-12-16%20at%2010.24.56%20PM.mp4';
+const LOGO_VIDEO_SRC = '/images/logo/kds-logo.webm';
 
 /**
  * Muted, inline, continuously looping brand logo video with autoplay recovery

@@ -25,8 +25,8 @@ export default function Footer() {
           {/* Brand & Studio Info (Col 1-5) */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex flex-col items-start space-y-3">
-              <div className="h-32 sm:h-36 lg:h-40 aspect-video bg-transparent overflow-hidden flex-shrink-0 flex items-center justify-center">
-                <BrandLogoVideo className="w-full h-full object-contain scale-[1.35] origin-center mix-blend-multiply" />
+              <div className="h-32 sm:h-36 lg:h-40 aspect-[138/83] bg-transparent overflow-hidden flex-shrink-0 flex items-center justify-center">
+                <BrandLogoVideo className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <span className="font-playfair font-bold text-2xl text-[#1A1815]">

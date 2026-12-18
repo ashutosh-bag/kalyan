@@ -44,7 +44,7 @@ export default function BrandIntroSplash() {
 
   useEffect(() => {
     // Safety fallback in case video playback is blocked or stalls
-    const fallbackTimer = window.setTimeout(dismiss, 16000);
+    const fallbackTimer = window.setTimeout(dismiss, 18000);
     return () => window.clearTimeout(fallbackTimer);
   }, [dismiss]);
 
@@ -72,12 +72,12 @@ export default function BrandIntroSplash() {
           transform: flyTransform,
           transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className="relative z-10 w-full max-w-xl aspect-video bg-[#FAF8F5] overflow-hidden flex items-center justify-center will-change-transform"
+        className="relative z-10 w-full max-w-xl aspect-[138/83] bg-transparent overflow-hidden flex items-center justify-center will-change-transform"
       >
         <BrandLogoVideo
           loop={false}
           onEnded={dismiss}
-          className="w-full h-full object-contain scale-[1.35] origin-center"
+          className="w-full h-full object-contain"
         />
       </div>
 
