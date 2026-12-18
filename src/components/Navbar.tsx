@@ -109,23 +109,18 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   return (
     <header
       id="main-navigation"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-        effectiveScrolled
-          ? 'bg-[#FAF8F5]/95 backdrop-blur-md py-2 sm:py-2.5 shadow-sm border-b border-[#1A1815]/8'
-          : 'bg-gradient-to-b from-black/55 via-black/20 to-transparent py-2.5 sm:py-3.5'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md py-2 sm:py-2.5 shadow-sm border-b border-[#1A1815]/8 transition-all duration-300 ease-in-out"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           
-          {/* Logo: Kalyan Design Studio (Option 1 Animated Video Logo) */}
+          {/* Logo: Kalyan Design Studio (Transparent WebM inside solid Navbar) */}
           <Link
             href="/#home"
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
             <div
-              data-navbar-logo
               className={`aspect-[138/83] bg-transparent overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                 effectiveScrolled
                   ? 'h-14 sm:h-16 md:h-[72px]'
@@ -148,20 +143,14 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   key={item.name}
                   href={item.href}
                   className={`relative py-1 transition-all duration-200 ${
-                    effectiveScrolled
-                      ? isActive
-                        ? 'text-[#9C5427] font-bold'
-                        : 'text-[#1A1815]/80 hover:text-[#9C5427]'
-                      : isActive
-                      ? 'text-white font-bold drop-shadow-sm'
-                      : 'text-white/85 hover:text-white hover:drop-shadow-sm'
+                    isActive
+                      ? 'text-[#9C5427] font-bold'
+                      : 'text-[#1A1815]/80 hover:text-[#9C5427]'
                   }`}
                 >
                   <span>{item.name}</span>
                   {isActive && (
-                    <span className={`absolute -bottom-1 left-0 right-0 h-[2px] rounded-full transition-all ${
-                      effectiveScrolled ? 'bg-[#9C5427]' : 'bg-white'
-                    }`} />
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#9C5427] transition-all" />
                   )}
                 </Link>
               );
@@ -180,11 +169,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   onOpenConsultation();
                 }
               }}
-              className={`hidden md:inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all duration-200 shadow-xs cursor-pointer ${
-                effectiveScrolled
-                  ? 'bg-[#9C5427] hover:bg-[#85451D] text-white'
-                  : 'bg-white/90 hover:bg-white text-[#1A1815] backdrop-blur-sm'
-              }`}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-full text-[11px] lg:text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all duration-200 shadow-xs cursor-pointer bg-[#9C5427] hover:bg-[#85451D] text-white"
             >
               <span>Schedule Free Site Visit</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -193,11 +178,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             {/* Mobile Toggle Button (< md) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-2 rounded-lg transition-colors focus:outline-none ${
-                effectiveScrolled 
-                  ? 'text-[#1A1815] hover:text-[#9C5427]' 
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="md:hidden p-2 rounded-lg transition-colors focus:outline-none text-[#1A1815] hover:text-[#9C5427]"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

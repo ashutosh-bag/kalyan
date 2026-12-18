@@ -4,8 +4,6 @@ import React, { useEffect, useRef } from 'react';
 
 interface BrandLogoVideoProps {
   className?: string;
-  loop?: boolean;
-  onEnded?: () => void;
 }
 
 const LOGO_VIDEO_SRC = '/images/logo/kds-logo.webm';
@@ -14,11 +12,7 @@ const LOGO_VIDEO_SRC = '/images/logo/kds-logo.webm';
  * Muted, inline, continuously looping brand logo video with autoplay recovery
  * across SSR hydration and browser tab visibility changes.
  */
-export default function BrandLogoVideo({
-  className = '',
-  loop = true,
-  onEnded,
-}: BrandLogoVideoProps) {
+export default function BrandLogoVideo({ className = '' }: BrandLogoVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -54,12 +48,11 @@ export default function BrandLogoVideo({
       ref={videoRef}
       src={LOGO_VIDEO_SRC}
       autoPlay
-      loop={loop}
+      loop
       muted
       playsInline
       preload="auto"
       disablePictureInPicture
-      onEnded={onEnded}
       aria-label="Kalyan Design Studio Animated Logo"
       className={`block pointer-events-none select-none ${className}`}
     />
