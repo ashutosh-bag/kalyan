@@ -71,6 +71,7 @@ export interface Project {
   gallery3D?: string[];
   interiorHero?: string;
   galleryInteriors?: string[];
+  hasFrontElevation?: boolean;
 }
 
 export interface GalleryPhoto {

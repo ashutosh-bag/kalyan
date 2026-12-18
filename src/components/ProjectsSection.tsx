@@ -26,18 +26,34 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
-// Keep only the first four curated project cards on the landing page
-const LANDING_PROJECT_IDS = new Set([
+// Ordered landing projects: front-elevation projects first, then interior-only projects by folder name
+const LANDING_PROJECT_ORDER = [
   'kyn-proj-hotel-white-sand',
   'kyn-proj-kaushik-residence',
+  'kyn-proj-koraput-hotel-3d',
   'kyn-proj-shree-villa',
-  'kyn-proj-01',
-]);
+  'kyn-proj-cuttack-3d-work',
+  'kyn-proj-debabrata-sir-site',
+  'kyn-proj-dinesh-sir-sundargarh',
+  'kyn-proj-sanjay-sir-nageswartangi',
+  'kyn-proj-shashikant-sir-patia',
+  'kyn-proj-shubhashree-maam-jharpada',
+];
+const LANDING_PROJECT_INDEX = new Map(LANDING_PROJECT_ORDER.map((id, idx) => [id, idx]));
+
+function selectLandingProjects(list: Project[]): Project[] {
+  return list
+    .filter((p) => LANDING_PROJECT_INDEX.has(p.id))
+    .sort((a, b) => {
+      const aFront = a.hasFrontElevation ? 0 : 1;
+      const bFront = b.hasFrontElevation ? 0 : 1;
+      if (aFront !== bFront) return aFront - bFront;
+      return (LANDING_PROJECT_INDEX.get(a.id) ?? 999) - (LANDING_PROJECT_INDEX.get(b.id) ?? 999);
+    });
+}
 
 export default function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>(() =>
-    PROJECTS.filter((p) => LANDING_PROJECT_IDS.has(p.id))
-  );
+  const [projects, setProjects] = useState<Project[]>(() => selectLandingProjects(PROJECTS));
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalTab, setModalTab] = useState<'interior' | '3d'>('interior');
@@ -102,7 +118,7 @@ export default function ProjectsSection() {
       setLoading(true);
       try {
         const data = await getProjects(selectedCategory);
-        setProjects(data.filter((p) => LANDING_PROJECT_IDS.has(p.id)));
+        setProjects(selectLandingProjects(data));
       } catch (err) {
         console.error('Error fetching projects:', err);
       } finally {
@@ -174,7 +190,7 @@ export default function ProjectsSection() {
             ATELIER ARCHIVE &amp; PORTFOLIO
           </span>
           <span className="text-xs uppercase tracking-wider text-[#68625A] font-semibold">
-            Bhubaneswar • Cuttack • Puri • Koraput
+            Bhubaneswar • Cuttack • Puri • Koraput • Sundargarh
           </span>
         </div>
 
@@ -185,7 +201,7 @@ export default function ProjectsSection() {
               OUR PROJECTS
             </h2>
             <p className="text-[#5C564E] text-sm sm:text-base max-w-2xl leading-relaxed pt-1">
-              Explore our architectural commissions across Odisha. Each project features authentic <strong>3D building models</strong> on the exterior alongside complete <strong>turnkey interior executions</strong> crafted inside with Italian statuario marble, acoustic millwork, and master joinery.
+              Explore our architectural commissions across Odisha. Projects with <strong>front elevation</strong> views lead our showcase, followed by curated <strong>3D interior visualizations</strong> crafted with custom joinery, lighting, and turnkey finishes.
             </p>
           </div>
 
@@ -294,7 +310,9 @@ export default function ProjectsSection() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {projects.map((proj) => {
-              const currentMode = cardViewMode[proj.id] || '3d';
+              const hasFront = Boolean(proj.hasFrontElevation);
+              const hasDualGallery = Boolean(proj.gallery3D && proj.gallery3D.length > 0);
+              const currentMode = hasDualGallery ? (cardViewMode[proj.id] || '3d') : 'interior';
               const displayImage = currentMode === '3d' 
                 ? (proj.exterior3D || proj.image) 
                 : (proj.interiorHero || proj.image);
@@ -305,12 +323,12 @@ export default function ProjectsSection() {
                   key={proj.id}
                   onClick={() => {
                     setSelectedProject(proj);
-                    setModalTab('interior');
+                    setModalTab(hasFront && currentMode === '3d' ? '3d' : 'interior');
                     setActiveGalleryIndex(0);
                   }}
                   className="snap-start w-[85vw] sm:w-[380px] md:w-[410px] lg:w-[420px] flex-shrink-0 group cursor-pointer rounded-[30px] sm:rounded-[34px] bg-white border border-[#1A1815]/8 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-[0_10px_35px_rgba(26,24,21,0.04)] hover:shadow-xl flex flex-col justify-between p-4 sm:p-5"
                 >
-                  {/* Image Preview with 3D/Interior Flip */}
+                  {/* Image Preview with Front Elevation / Interior Flip */}
                   <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-[#1A1815]/5 mb-4 group/img">
                     <img
                       src={displayImage}
@@ -325,52 +343,59 @@ export default function ProjectsSection() {
                         {currentMode === '3d' ? (
                           <>
                             <Box className="w-3 h-3 text-[#9C5427]" />
-                            <span>3D Structure</span>
+                            <span>{hasFront ? 'Front Elevation' : '3D Interior'}</span>
                           </>
                         ) : (
                           <>
                             <Sparkles className="w-3 h-3 text-[#9C5427]" />
-                            <span>Inside Work</span>
+                            <span>{hasDualGallery ? 'Inside Work' : '3D Interiors'}</span>
                           </>
                         )}
                       </span>
                     </div>
 
-                    {/* Quick Flip Toggle (Top Right) */}
-                    <div className="absolute top-3 right-3 z-20 flex items-center bg-black/65 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-md">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCardViewMode(prev => ({ ...prev, [proj.id]: '3d' }));
-                        }}
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                          currentMode === '3d'
-                            ? 'bg-[#9C5427] text-white shadow-xs'
-                            : 'text-white/75 hover:text-white'
-                        }`}
-                        title="Show 3D Exterior Elevation"
-                      >
-                        <Box className="w-2.5 h-2.5" />
-                        <span>3D</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCardViewMode(prev => ({ ...prev, [proj.id]: 'interior' }));
-                        }}
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
-                          currentMode === 'interior'
-                            ? 'bg-[#9C5427] text-white shadow-xs'
-                            : 'text-white/75 hover:text-white'
-                        }`}
-                        title="Show Real Executed Interiors"
-                      >
+                    {/* Quick Flip Toggle or Photo Count (Top Right) */}
+                    {hasDualGallery ? (
+                      <div className="absolute top-3 right-3 z-20 flex items-center bg-black/65 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-md">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCardViewMode(prev => ({ ...prev, [proj.id]: '3d' }));
+                          }}
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
+                            currentMode === '3d'
+                              ? 'bg-[#9C5427] text-white shadow-xs'
+                              : 'text-white/75 hover:text-white'
+                          }`}
+                          title={hasFront ? 'Show Front Elevation' : 'Show 3D Interior'}
+                        >
+                          <Box className="w-2.5 h-2.5" />
+                          <span>{hasFront ? 'Front' : '3D'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCardViewMode(prev => ({ ...prev, [proj.id]: 'interior' }));
+                          }}
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
+                            currentMode === 'interior'
+                              ? 'bg-[#9C5427] text-white shadow-xs'
+                              : 'text-white/75 hover:text-white'
+                          }`}
+                          title="Show Interior Views"
+                        >
+                          <Eye className="w-2.5 h-2.5" />
+                          <span>Inside ({insideCount})</span>
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="absolute top-3 right-3 z-20 px-3 py-1 bg-black/65 backdrop-blur-md rounded-full border border-white/20 shadow-md text-[10px] font-bold tracking-wider uppercase text-white flex items-center gap-1">
                         <Eye className="w-2.5 h-2.5" />
-                        <span>Inside ({insideCount})</span>
-                      </button>
-                    </div>
+                        <span>{insideCount} Photos</span>
+                      </div>
+                    )}
 
                     {/* Inspect Overlay Trigger */}
                     <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
@@ -480,38 +505,47 @@ export default function ProjectsSection() {
                 </button>
 
                 {/* 3D vs Interior Tab Switcher in Modal */}
-                <div className="flex items-center bg-white border border-[#1A1815]/12 rounded-full p-1 shadow-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setModalTab('3d');
-                      setActiveGalleryIndex(0);
-                    }}
-                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
-                      modalTab === '3d'
-                        ? 'bg-[#9C5427] text-white shadow-xs'
-                        : 'text-[#68625A] hover:text-[#1A1815]'
-                    }`}
-                  >
-                    <Box className="w-3.5 h-3.5" />
-                    <span>3D Model ({selectedProject.gallery3D ? selectedProject.gallery3D.length : 1})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setModalTab('interior');
-                      setActiveGalleryIndex(0);
-                    }}
-                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
-                      modalTab === 'interior'
-                        ? 'bg-[#9C5427] text-white shadow-xs'
-                        : 'text-[#68625A] hover:text-[#1A1815]'
-                    }`}
-                  >
+                {selectedProject.gallery3D && selectedProject.gallery3D.length > 0 ? (
+                  <div className="flex items-center bg-white border border-[#1A1815]/12 rounded-full p-1 shadow-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalTab('3d');
+                        setActiveGalleryIndex(0);
+                      }}
+                      className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                        modalTab === '3d'
+                          ? 'bg-[#9C5427] text-white shadow-xs'
+                          : 'text-[#68625A] hover:text-[#1A1815]'
+                      }`}
+                    >
+                      <Box className="w-3.5 h-3.5" />
+                      <span>
+                        {selectedProject.hasFrontElevation ? 'Front Elevation' : 'Bedroom 3D'} ({selectedProject.gallery3D.length})
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalTab('interior');
+                        setActiveGalleryIndex(0);
+                      }}
+                      className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                        modalTab === 'interior'
+                          ? 'bg-[#9C5427] text-white shadow-xs'
+                          : 'text-[#68625A] hover:text-[#1A1815]'
+                      }`}
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Inside Work ({selectedProject.galleryInteriors ? selectedProject.galleryInteriors.length : selectedProject.gallery.length})</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#9C5427] text-white text-xs font-bold uppercase tracking-wider shadow-xs">
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Inside Work ({selectedProject.galleryInteriors ? selectedProject.galleryInteriors.length : selectedProject.gallery.length})</span>
-                  </button>
-                </div>
+                    <span>3D Interiors ({selectedProject.galleryInteriors ? selectedProject.galleryInteriors.length : selectedProject.gallery.length})</span>
+                  </div>
+                )}
 
                 <button
                   type="button"
