@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ZoomablePhoto from '@/components/ZoomablePhoto';
 import { 
   Maximize2, 
   X, 
@@ -874,19 +875,14 @@ export default function ProjectsPage() {
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-0.5 transition-transform" />
             </button>
 
-            {/* Main Picture with Smooth Scaling */}
+            {/* Main Picture with Interactive Zoom */}
             <div className="relative max-w-5xl max-h-[75vh] w-full h-full flex items-center justify-center">
-              <div className="relative w-full h-full">
-                <Image
-                  key={currentProject.src}
-                  src={currentProject.src}
-                  alt={currentProject.title}
-                  fill
-                  className="object-contain animate-in fade-in zoom-in-95 duration-400 drop-shadow-2xl"
-                  sizes="100vw"
-                  priority
-                />
-              </div>
+              <ZoomablePhoto
+                src={currentProject.src}
+                alt={currentProject.title}
+                className="w-full h-full rounded-2xl"
+                imgClassName="w-full h-full object-contain drop-shadow-2xl"
+              />
             </div>
 
             {/* Slideshow Progress Bar indicator when active */}

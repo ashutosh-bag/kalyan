@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Project } from '@/lib/types';
 import { PROJECTS } from '@/lib/data';
 import { getProjects } from '@/lib/api-client';
+import ZoomablePhoto from './ZoomablePhoto';
 import { 
   X, 
   ArrowRight, 
@@ -65,6 +66,7 @@ export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalTab, setModalTab] = useState<'interior' | '3d'>('interior');
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number>(0);
+  const [isPhotoFullscreen, setIsPhotoFullscreen] = useState(false);
   const [cardViewMode, setCardViewMode] = useState<Record<string, '3d' | 'interior'>>({});
   const [loading, setLoading] = useState(false);
 
@@ -164,7 +166,11 @@ export default function ProjectsSection() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setSelectedProject(null);
+        if (isPhotoFullscreen) {
+          setIsPhotoFullscreen(false);
+        } else {
+          setSelectedProject(null);
+        }
       } else if (e.key === 'ArrowRight') {
         nextModalImage();
       } else if (e.key === 'ArrowLeft') {
@@ -181,7 +187,7 @@ export default function ProjectsSection() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedProject, activeModalImages.length]);
+  }, [selectedProject, isPhotoFullscreen, activeModalImages.length]);
 
   const allLandingProjects = useMemo(() => selectLandingProjects(PROJECTS, 'all'), []);
 
@@ -373,6 +379,7 @@ export default function ProjectsSection() {
                 <div
                   key={proj.id}
                   onClick={() => {
+                    setIsPhotoFullscreen(false);
                     setSelectedProject(proj);
                     setModalTab(hasFront && currentMode === '3d' ? '3d' : 'interior');
                     setActiveGalleryIndex(0);
@@ -629,15 +636,17 @@ export default function ProjectsSection() {
                   {/* Photo Viewer (Col 1-7) */}
                   <div className="lg:col-span-7 flex flex-col space-y-4">
                     <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#1A1815]/15 bg-[#1A1815] shadow-md group">
-                      <img
+                      <ZoomablePhoto
                         src={activeModalImages[activeGalleryIndex] || selectedProject.image}
                         alt={`${selectedProject.title} ${modalTab === '3d' ? '3D Render' : 'Interior'}`}
-                        className="w-full h-full object-cover transition-all duration-300"
+                        className="w-full h-full"
+                        imgClassName="w-full h-full object-contain"
+                        onExpand={() => setIsPhotoFullscreen(true)}
                       />
 
                       {/* Photo Counter Pill */}
-                      <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-mono px-3 py-1 rounded-full border border-white/20">
-                        {modalTab === '3d' ? '3D ARCHITECTURE' : 'INTERIOR EXECUTION'} • {activeGalleryIndex + 1} / {activeModalImages.length}
+                      <div className="pointer-events-none absolute top-3 left-3 z-20 bg-black/70 backdrop-blur-md text-white text-[11px] font-mono px-3 py-1 rounded-full border border-white/20">
+                        {modalTab === '3d' ? (selectedProject.hasFrontElevation ? 'FRONT ELEVATION' : '3D ARCHITECTURE') : 'INTERIOR'} • {activeGalleryIndex + 1} / {activeModalImages.length}
                       </div>
 
                       {/* Navigation Arrows */}
@@ -646,7 +655,7 @@ export default function ProjectsSection() {
                           <button
                             type="button"
                             onClick={prevModalImage}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#9C5427] text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
+                            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#9C5427] text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
                             title="Previous Image (Left Arrow)"
                           >
                             <ChevronLeft className="w-5 h-5" />
@@ -654,7 +663,7 @@ export default function ProjectsSection() {
                           <button
                             type="button"
                             onClick={nextModalImage}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#9C5427] text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-[#9C5427] text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-sm"
                             title="Next Image (Right Arrow)"
                           >
                             <ChevronRight className="w-5 h-5" />
@@ -684,7 +693,7 @@ export default function ProjectsSection() {
 
                     <div className="text-[11px] text-[#7A7369] flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#9C5427]" />
-                      <span>{modalTab === '3d' ? '3D Exterior Render modeled before on-site construction' : 'Authentic on-site executed interior photography across Odisha'}</span>
+                      <span>Click, scroll, or use +/- controls to zoom in &amp; inspect details</span>
                     </div>
                   </div>
 
@@ -758,6 +767,67 @@ export default function ProjectsSection() {
 
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Fullscreen Zoom Lightbox for Active Project Photo */}
+        {selectedProject && isPhotoFullscreen && (
+          <div
+            className="fixed inset-0 z-[70] bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 text-white animate-in fade-in duration-200"
+            onClick={() => setIsPhotoFullscreen(false)}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h4 className="text-sm sm:text-lg font-bold">{selectedProject.title}</h4>
+                <p className="text-xs text-white/60">
+                  Photo {activeGalleryIndex + 1} of {activeModalImages.length} &bull; Click or scroll to zoom
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPhotoFullscreen(false)}
+                className="p-2.5 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                aria-label="Exit fullscreen view"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="relative flex-1 my-4 flex items-center justify-center overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {activeModalImages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={prevModalImage}
+                  className="absolute left-2 sm:left-6 z-30 p-3 rounded-full bg-black/70 hover:bg-[#9C5427] text-white border border-white/15 cursor-pointer"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+              )}
+
+              <ZoomablePhoto
+                src={activeModalImages[activeGalleryIndex] || selectedProject.image}
+                alt={selectedProject.title}
+                className="w-full h-full max-w-6xl max-h-[82vh] rounded-2xl"
+                imgClassName="w-full h-full object-contain"
+                onExpand={() => setIsPhotoFullscreen(false)}
+                isExpanded
+              />
+
+              {activeModalImages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={nextModalImage}
+                  className="absolute right-2 sm:right-6 z-30 p-3 rounded-full bg-black/70 hover:bg-[#9C5427] text-white border border-white/15 cursor-pointer"
+                  aria-label="Next image"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              )}
             </div>
           </div>
         )}

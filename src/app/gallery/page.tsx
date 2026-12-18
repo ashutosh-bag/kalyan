@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ZoomablePhoto from '@/components/ZoomablePhoto';
 import { PROJECTS, GALLERY_PHOTOS, STUDIO_INFO } from '@/lib/data';
 import { Project, GalleryPhoto } from '@/lib/types';
 import { 
@@ -90,6 +91,17 @@ const PROJECT_EXTENDED_SPECS: Record<string, EnhancedProjectSpecs> = {
   },
 };
 
+// Collect all unique photos across front elevation, interior gallery, and legacy fields
+const getAllProjectPhotos = (project: Project): string[] => {
+  const ordered = [
+    ...(project.gallery3D || []),
+    ...(project.galleryInteriors || []),
+    ...(project.gallery || []),
+    project.image,
+  ].filter(Boolean);
+  return Array.from(new Set(ordered));
+};
+
 const STREAM_ROW_1 = [
   { url: '/images/casa-noir/hero-living.jpg', title: 'Curved Lounge & Greenery', loc: 'Bhubaneswar Villa' },
   { url: '/images/casa-noir/bedroom.jpg', title: 'Fluted Acoustic Bed Suite', loc: 'Patia Duplex' },
@@ -144,7 +156,9 @@ export default function GalleryPage() {
   // Categories config
   const categories = [
     { label: 'All Commissions', value: 'all', count: PROJECTS.length },
-    { label: 'Residential Residences', value: 'residential', count: PROJECTS.filter(p => p.category === 'residential').length },
+    { label: 'Front Elevation', value: 'front-elevation', count: PROJECTS.filter(p => p.hasFrontElevation).length },
+    { label: 'Hotels & Hospitality', value: 'hospitality', count: PROJECTS.filter(p => p.category === 'hospitality').length },
+    { label: 'Residential', value: 'residential', count: PROJECTS.filter(p => p.category === 'residential').length },
     { label: 'Penthouses & Duplexes', value: 'penthouse', count: PROJECTS.filter(p => p.category === 'penthouse').length },
     { label: 'Commercial & Retail', value: 'commercial', count: PROJECTS.filter(p => p.category === 'commercial').length },
   ];
@@ -152,7 +166,11 @@ export default function GalleryPage() {
   // Filtered Curated Projects
   const filteredProjects = useMemo(() => {
     return PROJECTS.filter((proj) => {
-      const matchesCategory = selectedCategory === 'all' || proj.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === 'all' ||
+        (selectedCategory === 'front-elevation'
+          ? Boolean(proj.hasFrontElevation)
+          : proj.category === selectedCategory);
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch = 
         !q ||
@@ -177,22 +195,28 @@ export default function GalleryPage() {
 
   // Open Cinema Lightbox for a Curated Project
   const openProjectLightbox = (project: Project, initialIndex = 0) => {
-    const allImages = [project.image, ...(project.gallery || [])];
+    const allImages = getAllProjectPhotos(project);
     setActiveProjectForModal(project);
     setLightboxImagesList(allImages);
     setModalImageIndex(initialIndex);
     setLightboxTitle(project.title);
-    setLightboxSubtitle(`${project.location} • ${project.areaSqFt ? `${project.areaSqFt.toLocaleString()} Sq. Ft.` : ''} • Turnkey Interior`);
+    setLightboxSubtitle(`${project.location} • ${project.areaSqFt ? `${project.areaSqFt.toLocaleString()} Sq. Ft.` : 'Architectural Showcase'} • Click or scroll to zoom`);
     setLightboxOpen(true);
   };
 
   // Open Cinema Lightbox for a generic stream photo
-  const openPhotoLightbox = (photo: GalleryPhoto) => {
+  const openPhotoLightbox = (photo: GalleryPhoto, allPhotosInView?: GalleryPhoto[]) => {
     setActiveProjectForModal(null);
-    setLightboxImagesList([photo.image]);
-    setModalImageIndex(0);
+    if (allPhotosInView && allPhotosInView.length > 0) {
+      const idx = Math.max(0, allPhotosInView.findIndex((p) => p.image === photo.image));
+      setLightboxImagesList(allPhotosInView.map((p) => p.image));
+      setModalImageIndex(idx);
+    } else {
+      setLightboxImagesList([photo.image]);
+      setModalImageIndex(0);
+    }
     setLightboxTitle(photo.title);
-    setLightboxSubtitle('Curated Interior Photography • Kalyan Design Studio');
+    setLightboxSubtitle('Curated Interior Photography • Kalyan Design Studio • Click or scroll to zoom');
     setLightboxOpen(true);
   };
 
@@ -228,11 +252,42 @@ export default function GalleryPage() {
     setModalImageIndex((prev) => (prev - 1 + lightboxImagesList.length) % lightboxImagesList.length);
   };
 
+  // Full photographic archive combining all project photos + studio archive snapshots (deduplicated)
+  const allArchivePhotos = useMemo(() => {
+    const seen = new Set<string>();
+    const combined: GalleryPhoto[] = [];
+    let nextId = 1;
+
+    for (const proj of PROJECTS) {
+      for (const imgUrl of getAllProjectPhotos(proj)) {
+        if (seen.has(imgUrl)) continue;
+        seen.add(imgUrl);
+        combined.push({
+          id: nextId++,
+          image: imgUrl,
+          title: proj.title,
+          category: proj.category,
+        });
+      }
+    }
+
+    for (const photo of GALLERY_PHOTOS) {
+      if (seen.has(photo.image)) continue;
+      seen.add(photo.image);
+      combined.push({
+        ...photo,
+        id: nextId++,
+      });
+    }
+
+    return combined;
+  }, []);
+
   // Categorized stream photos
   const filteredStreamPhotos = useMemo(() => {
-    if (streamCategory === 'all') return GALLERY_PHOTOS;
-    return GALLERY_PHOTOS.filter(p => p.category === streamCategory);
-  }, [streamCategory]);
+    if (streamCategory === 'all') return allArchivePhotos;
+    return allArchivePhotos.filter(p => p.category === streamCategory);
+  }, [streamCategory, allArchivePhotos]);
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1A1815] selection:bg-[#9C5427] selection:text-white">
@@ -514,7 +569,7 @@ export default function GalleryPage() {
               filteredProjects.map((project, index) => {
                 const currentDisplayedImage = activeCardImage[project.id] || project.image;
                 const specs = PROJECT_EXTENDED_SPECS[project.id];
-                const allPhotos = [project.image, ...(project.gallery || [])];
+                const allPhotos = getAllProjectPhotos(project);
                 const isEven = index % 2 === 1;
 
                 return (
@@ -736,7 +791,7 @@ export default function GalleryPage() {
           <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
               {filteredProjects.flatMap(proj => 
-                [proj.image, ...(proj.gallery || [])].map((img, i) => ({
+                getAllProjectPhotos(proj).map((img, i) => ({
                   project: proj,
                   image: img,
                   index: i,
@@ -784,15 +839,14 @@ export default function GalleryPage() {
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-[#1A1815] tracking-tight">
-                CONTINUOUS STREAM OF CURATED INTERIORS.
+                COMPLETE PHOTOGRAPHIC ARCHIVE.
               </h2>
               <p className="text-[#68625A] text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-                28+ Verified high-resolution snapshots capturing bespoke TV units, acoustic coves, modular kitchens, 
-                and master suites finished to luxury standards across Odisha.
+                {allArchivePhotos.length} verified high-resolution images across all front elevations, 3D interior visualizations, and completed turnkey projects. Click any photo to inspect and zoom.
               </p>
             </div>
 
-            {/* Quick Room Type Filters */}
+            {/* Quick Room & Project Category Filters */}
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setStreamCategory('all')}
@@ -802,7 +856,17 @@ export default function GalleryPage() {
                     : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
                 }`}
               >
-                All 28 Photos
+                All {allArchivePhotos.length} Photos
+              </button>
+              <button
+                onClick={() => setStreamCategory('hospitality')}
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  streamCategory === 'hospitality'
+                    ? 'bg-[#9C5427] text-white shadow-xs'
+                    : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
+                }`}
+              >
+                Hotels &amp; Hospitality
               </button>
               <button
                 onClick={() => setStreamCategory('residential')}
@@ -822,7 +886,7 @@ export default function GalleryPage() {
             {filteredStreamPhotos.map((photo) => (
               <div
                 key={photo.id}
-                onClick={() => openPhotoLightbox(photo)}
+                onClick={() => openPhotoLightbox(photo, filteredStreamPhotos)}
                 className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-[#1A1815]/10 shadow-xs cursor-pointer"
               >
                 <img
@@ -950,12 +1014,13 @@ export default function GalleryPage() {
               </button>
             )}
 
-            {/* Displayed Image */}
+            {/* Displayed Zoomable Image */}
             <div className="relative max-w-5xl max-h-[72vh] w-full h-full flex items-center justify-center">
-              <img
+              <ZoomablePhoto
                 src={lightboxImagesList[modalImageIndex]}
                 alt={`${lightboxTitle} view ${modalImageIndex + 1}`}
-                className="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl transition-all duration-300"
+                className="w-full h-full max-h-[72vh] rounded-2xl shadow-2xl"
+                imgClassName="w-full h-full max-h-[72vh] object-contain"
               />
             </div>
 
