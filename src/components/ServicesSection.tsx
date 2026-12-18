@@ -134,48 +134,54 @@ export default function ServicesSection() {
             className="flex items-stretch gap-6 sm:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 px-2 sm:px-3 no-scrollbar"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {SERVICES.map((srv) => (
+            {SERVICES.map((srv, idx) => (
               <div
                 key={srv.id}
-                className="snap-start w-[85vw] sm:w-[420px] md:w-[460px] lg:w-[480px] flex-shrink-0 p-7 sm:p-9 rounded-[30px] sm:rounded-[36px] bg-white border border-[#1A1815]/8 shadow-[0_10px_35px_rgba(26,24,21,0.04)] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+                className="snap-start w-[85vw] sm:w-[400px] md:w-[430px] lg:w-[440px] flex-shrink-0 rounded-2xl bg-white border border-[#1A1815]/10 shadow-[0_8px_30px_rgba(26,24,21,0.04)] hover:shadow-[0_22px_50px_rgba(26,24,21,0.12)] transition-all duration-500 flex flex-col justify-between group hover:-translate-y-1.5 overflow-hidden"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FAF8F5] border border-[#1A1815]/8 flex items-center justify-center text-[#9C5427] group-hover:scale-105 transition-all shadow-xs">
-                      {getIcon(srv.icon)}
-                    </div>
-                    <span className="text-xs uppercase tracking-wider text-[#9C5427] font-bold border border-[#1A1815]/8 px-3.5 py-1 rounded-full bg-[#FAF8F5]">
-                      {srv.metric}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#1A1815] group-hover:text-[#9C5427] transition-colors mb-1">
-                    {srv.title}
-                  </h3>
-                  <h4 className="text-xs uppercase tracking-wider font-semibold text-[#7A7369] mb-4">
-                    {srv.subtitle}
-                  </h4>
-
                   {srv.image && (
-                    <div className="w-full h-48 mb-5 rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#1A1815]/8 relative group/img">
+                    <div className="w-full aspect-[16/10] bg-[#FAF8F5] relative overflow-hidden group/img">
                       <img
                         src={srv.image}
                         alt={srv.title}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1815]/65 via-[#1A1815]/10 to-black/15" />
+
+                      <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                        <span className="px-2 py-1 bg-[#1A1815]/85 backdrop-blur-md text-white text-[10px] font-mono font-bold rounded-md tracking-wider">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="w-8 h-8 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-[#9C5427] shadow-xs">
+                          {getIcon(srv.icon)}
+                        </span>
+                      </div>
+
+                      <span className="absolute top-3.5 right-3.5 text-[10px] uppercase tracking-[0.14em] text-[#1A1815] font-bold px-3 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-xs">
+                        {srv.metric}
+                      </span>
                     </div>
                   )}
 
-                  <p className="text-sm text-[#68625A] leading-relaxed mb-6">
-                    {srv.description}
-                  </p>
+                  <div className="p-6 sm:p-7 pb-0">
+                    <h4 className="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#9C5427] mb-1.5">
+                      {srv.subtitle}
+                    </h4>
+                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1815] group-hover:text-[#9C5427] transition-colors mb-3">
+                      {srv.title}
+                    </h3>
+
+                    <p className="text-sm text-[#68625A] leading-relaxed mb-5">
+                      {srv.description}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Feature items & Action */}
-                <div className="border-t border-[#1A1815]/8 pt-5">
-                  <div className="space-y-2 mb-6">
+                <div className="px-6 sm:px-7 pb-6 sm:pb-7">
+                  <div className="border-t border-[#1A1815]/10 pt-4 space-y-2 mb-5">
                     {srv.features.map((feat, i) => (
                       <div key={i} className="flex items-center space-x-2.5 text-xs sm:text-sm text-[#1A1815]">
                         <CheckCircle2 className="w-4 h-4 text-[#9C5427] flex-shrink-0" />
@@ -186,7 +192,7 @@ export default function ServicesSection() {
 
                   <a
                     href="#packages"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#FAF8F5] hover:bg-[#9C5427] text-[#1A1815] hover:text-white font-medium text-sm transition-all border border-[#1A1815]/8 shadow-xs hover:shadow-sm"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#1A1815] hover:bg-[#9C5427] text-white font-semibold text-xs uppercase tracking-widest transition-colors shadow-xs"
                   >
                     <span>Get Quote on {srv.title}</span>
                     <ArrowRight className="w-4 h-4" />

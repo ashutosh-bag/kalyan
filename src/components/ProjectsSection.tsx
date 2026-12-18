@@ -41,9 +41,16 @@ const LANDING_PROJECT_ORDER = [
 ];
 const LANDING_PROJECT_INDEX = new Map(LANDING_PROJECT_ORDER.map((id, idx) => [id, idx]));
 
-function selectLandingProjects(list: Project[]): Project[] {
+function selectLandingProjects(list: Project[], category = 'all'): Project[] {
   return list
-    .filter((p) => LANDING_PROJECT_INDEX.has(p.id))
+    .filter((p) => {
+      if (!LANDING_PROJECT_INDEX.has(p.id)) return false;
+      if (category === 'front-elevation') return Boolean(p.hasFrontElevation);
+      if (category === 'hospitality' || category === 'residential') {
+        return p.category.toLowerCase() === category;
+      }
+      return true;
+    })
     .sort((a, b) => {
       const aFront = a.hasFrontElevation ? 0 : 1;
       const bFront = b.hasFrontElevation ? 0 : 1;
@@ -53,7 +60,7 @@ function selectLandingProjects(list: Project[]): Project[] {
 }
 
 export default function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>(() => selectLandingProjects(PROJECTS));
+  const [projects, setProjects] = useState<Project[]>(() => selectLandingProjects(PROJECTS, 'all'));
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [modalTab, setModalTab] = useState<'interior' | '3d'>('interior');
@@ -117,10 +124,13 @@ export default function ProjectsSection() {
     async function loadFiltered() {
       setLoading(true);
       try {
-        const data = await getProjects(selectedCategory);
-        setProjects(selectLandingProjects(data));
+        const apiCategory =
+          selectedCategory === 'front-elevation' ? 'all' : selectedCategory;
+        const data = await getProjects(apiCategory);
+        setProjects(selectLandingProjects(data, selectedCategory));
       } catch (err) {
         console.error('Error fetching projects:', err);
+        setProjects(selectLandingProjects(PROJECTS, selectedCategory));
       } finally {
         setLoading(false);
       }
@@ -173,52 +183,76 @@ export default function ProjectsSection() {
     };
   }, [selectedProject, activeModalImages.length]);
 
-  const categories = [
-    { label: 'All Projects', value: 'all' },
-    { label: 'Hospitality', value: 'hospitality' },
-    { label: 'Residential', value: 'residential' },
-  ];
+  const allLandingProjects = useMemo(() => selectLandingProjects(PROJECTS, 'all'), []);
+
+  const categories = useMemo(
+    () => [
+      { label: 'All Works', value: 'all', count: allLandingProjects.length },
+      {
+        label: 'Front Elevation',
+        value: 'front-elevation',
+        count: allLandingProjects.filter((p) => p.hasFrontElevation).length,
+      },
+      {
+        label: 'Hotels & Hospitality',
+        value: 'hospitality',
+        count: allLandingProjects.filter((p) => p.category === 'hospitality').length,
+      },
+      {
+        label: 'Residential',
+        value: 'residential',
+        count: allLandingProjects.filter((p) => p.category === 'residential').length,
+      },
+    ],
+    [allLandingProjects]
+  );
 
   return (
-    <section id="projects" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-[#FAF8F5] border-t border-[#1A1815]/8 relative select-none scroll-mt-24">
+    <section id="projects" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF8F5] border-t border-[#1A1815]/8 relative select-none scroll-mt-24">
       <div className="max-w-7xl mx-auto">
         
-        {/* Top Breadcrumb & Badge */}
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#9C5427]/10 border border-[#9C5427]/25 text-[#9C5427] text-xs font-bold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5 text-[#9C5427]" />
-            ATELIER ARCHIVE &amp; PORTFOLIO
-          </span>
-          <span className="text-xs uppercase tracking-wider text-[#68625A] font-semibold">
-            Bhubaneswar • Cuttack • Puri • Koraput • Sundargarh
+        {/* Top Editorial Eyebrow */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div className="flex items-center gap-2.5">
+            <span className="w-7 h-[1.5px] bg-[#9C5427]" />
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-[#9C5427]">
+              Curated Portfolio Archive
+            </span>
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#68625A] font-medium">
+            Bhubaneswar &bull; Cuttack &bull; Puri &bull; Koraput &bull; Sundargarh
           </span>
         </div>
 
-        {/* Editorial Title & Free Site Assessment Callout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 border-b border-[#1A1815]/10 mb-8">
-          <div className="lg:col-span-8 space-y-4">
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-[#1A1815] tracking-tight leading-[1.05]">
+        {/* Editorial Title & Studio Consultation Callout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8 mb-6">
+          <div className="lg:col-span-8 space-y-3">
+            <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-black uppercase text-[#1A1815] tracking-tight leading-[1.02]">
               OUR PROJECTS
             </h2>
-            <p className="text-[#5C564E] text-sm sm:text-base max-w-2xl leading-relaxed pt-1">
-              Explore our architectural commissions across Odisha. Projects with <strong>front elevation</strong> views lead our showcase, followed by curated <strong>3D interior visualizations</strong> crafted with custom joinery, lighting, and turnkey finishes.
+            <p className="text-[#5C564E] text-sm sm:text-base max-w-2xl leading-relaxed">
+              Step from exterior architecture into bespoke interior spaces. Commissions with{' '}
+              <strong className="text-[#1A1815] font-semibold">front elevation designs</strong> lead our showcase, followed by complete{' '}
+              <strong className="text-[#1A1815] font-semibold">3D interior suites</strong> tailored across Odisha.
             </p>
           </div>
 
-          {/* Quick Consultation Callout */}
-          <div className="lg:col-span-4 flex flex-col justify-end space-y-4">
-            <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[#9C5427]/20 shadow-md">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#9C5427]">Free Site Assessment</span>
+          {/* Minimal Editorial Consultation Card */}
+          <div className="lg:col-span-4">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white/90 backdrop-blur-sm border border-[#1A1815]/10 shadow-[0_8px_30px_rgba(26,24,21,0.04)]">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9C5427]">
+                  Private Site Assessment
+                </span>
                 <Award className="w-4 h-4 text-[#9C5427]" />
               </div>
-              <p className="text-xs text-[#68625A] mb-4">
-                Planning an interior renovation or villa build? Talk directly with our principal interior architect.
+              <p className="text-xs text-[#68625A] leading-relaxed mb-4">
+                Planning a hotel, villa, or residence? Consult directly with our principal architectural designer.
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <Link
                   href="/contact"
-                  className="flex-1 text-center py-2.5 px-4 bg-[#9C5427] hover:bg-[#85451D] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-sm"
+                  className="flex-1 text-center py-2.5 px-4 bg-[#1A1815] hover:bg-[#9C5427] text-white rounded-full text-[11px] font-bold uppercase tracking-widest transition-colors"
                 >
                   Schedule Free Visit
                 </Link>
@@ -226,7 +260,7 @@ export default function ProjectsSection() {
                   href="https://wa.me/917504041040?text=Hi%20Kalyan%20Design%20Studio%2C%20I%20am%20exploring%20your%20projects%20and%20would%20like%20a%20site%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/30 rounded-full transition-colors"
+                  className="p-2.5 bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/25 rounded-full transition-colors"
                   title="Chat on WhatsApp"
                 >
                   <MessageSquare className="w-4 h-4" />
@@ -236,41 +270,57 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Architectural Metrics Ribbon */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 mb-8">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs">
+        {/* Minimal Architectural Ledger Ribbon */}
+        <div className="grid grid-cols-2 md:grid-cols-4 border-y border-[#1A1815]/10 divide-y md:divide-y-0 md:divide-x divide-[#1A1815]/10 mb-8 bg-white/50">
+          <div className="py-4 px-4 sm:px-6">
             <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">46,000+</div>
-            <div className="text-xs uppercase tracking-wider text-[#68625A] font-semibold mt-1">Sq. Ft. Transformed</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Sq. Ft. Transformed</div>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs">
+          <div className="py-4 px-4 sm:px-6">
             <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">100%</div>
-            <div className="text-xs uppercase tracking-wider text-[#68625A] font-semibold mt-1">Turnkey Execution</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Turnkey Execution</div>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs">
+          <div className="py-4 px-4 sm:px-6">
             <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">10-Year</div>
-            <div className="text-xs uppercase tracking-wider text-[#68625A] font-semibold mt-1">Carcass Warranty</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Carcass Warranty</div>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs">
-            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">45-90</div>
-            <div className="text-xs uppercase tracking-wider text-[#68625A] font-semibold mt-1">Days Handover SLA</div>
+          <div className="py-4 px-4 sm:px-6">
+            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">45–90</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Days Handover SLA</div>
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setSelectedCategory(cat.value)}
-              className={`px-4 sm:px-5 py-2 text-xs uppercase tracking-wider rounded-full transition-all duration-300 cursor-pointer ${
-                selectedCategory === cat.value
-                  ? 'bg-[#9C5427] text-white font-semibold shadow-xs'
-                  : 'bg-white text-[#68625A] border border-[#1A1815]/8 hover:border-[#9C5427]/40 hover:text-[#9C5427] font-medium'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Modern Editorial Category Tabs */}
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat.value;
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.value)}
+                  className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2 text-xs uppercase tracking-[0.14em] rounded-full whitespace-nowrap transition-all duration-300 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#1A1815] text-white font-bold shadow-sm'
+                      : 'bg-white/80 text-[#5C564E] border border-[#1A1815]/10 hover:border-[#9C5427]/50 hover:text-[#9C5427] font-semibold'
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                      isSelected ? 'bg-[#9C5427] text-white' : 'bg-[#1A1815]/6 text-[#68625A]'
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.18em] text-[#7A7369] font-medium">
+            Showing {projects.length} {projects.length === 1 ? 'Commission' : 'Commissions'}
+          </span>
         </div>
 
         {/* =================================================================== */}
@@ -309,7 +359,7 @@ export default function ProjectsSection() {
             className="flex items-stretch gap-6 sm:gap-7 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 px-2 sm:px-3 no-scrollbar"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {projects.map((proj) => {
+            {projects.map((proj, idx) => {
               const hasFront = Boolean(proj.hasFrontElevation);
               const hasDualGallery = Boolean(proj.gallery3D && proj.gallery3D.length > 0);
               const currentMode = hasDualGallery ? (cardViewMode[proj.id] || '3d') : 'interior';
@@ -317,6 +367,7 @@ export default function ProjectsSection() {
                 ? (proj.exterior3D || proj.image) 
                 : (proj.interiorHero || proj.image);
               const insideCount = proj.galleryInteriors ? proj.galleryInteriors.length : proj.gallery.length;
+              const indexLabel = String(idx + 1).padStart(2, '0');
 
               return (
                 <div
@@ -326,20 +377,26 @@ export default function ProjectsSection() {
                     setModalTab(hasFront && currentMode === '3d' ? '3d' : 'interior');
                     setActiveGalleryIndex(0);
                   }}
-                  className="snap-start w-[85vw] sm:w-[380px] md:w-[410px] lg:w-[420px] flex-shrink-0 group cursor-pointer rounded-[30px] sm:rounded-[34px] bg-white border border-[#1A1815]/8 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-[0_10px_35px_rgba(26,24,21,0.04)] hover:shadow-xl flex flex-col justify-between p-4 sm:p-5"
+                  className="snap-start w-[85vw] sm:w-[380px] md:w-[400px] lg:w-[410px] flex-shrink-0 group cursor-pointer rounded-2xl bg-white border border-[#1A1815]/10 overflow-hidden transition-all duration-500 hover:-translate-y-1.5 shadow-[0_8px_30px_rgba(26,24,21,0.04)] hover:shadow-[0_22px_50px_rgba(26,24,21,0.12)] flex flex-col justify-between"
                 >
-                  {/* Image Preview with Front Elevation / Interior Flip */}
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-[#1A1815]/5 mb-4 group/img">
+                  {/* Full-Bleed Architectural Media Frame */}
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1815]/5 group/img">
                     <img
                       src={displayImage}
                       alt={proj.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                       loading="lazy"
                     />
 
-                    {/* Mode Tag (Top Left) */}
-                    <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                      <span className="px-3 py-1 bg-white/95 backdrop-blur-md border border-[#1A1815]/10 text-[10px] uppercase tracking-wider font-bold text-[#1A1815] rounded-full shadow-xs flex items-center gap-1.5">
+                    {/* Subtle Architectural Bottom Gradient Scrim */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1815]/80 via-[#1A1815]/10 to-black/20 opacity-85 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
+
+                    {/* Editorial Index + Mode Tag (Top Left) */}
+                    <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 pointer-events-none">
+                      <span className="px-2 py-1 bg-[#1A1815]/85 backdrop-blur-md text-white text-[10px] font-mono font-bold rounded-md tracking-wider">
+                        {indexLabel}
+                      </span>
+                      <span className="px-3 py-1 bg-white/95 backdrop-blur-md border border-[#1A1815]/10 text-[10px] uppercase tracking-[0.14em] font-bold text-[#1A1815] rounded-full shadow-xs flex items-center gap-1.5">
                         {currentMode === '3d' ? (
                           <>
                             <Box className="w-3 h-3 text-[#9C5427]" />
@@ -356,7 +413,7 @@ export default function ProjectsSection() {
 
                     {/* Quick Flip Toggle or Photo Count (Top Right) */}
                     {hasDualGallery ? (
-                      <div className="absolute top-3 right-3 z-20 flex items-center bg-black/65 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-md">
+                      <div className="absolute top-3.5 right-3.5 z-20 flex items-center bg-[#1A1815]/75 backdrop-blur-md rounded-full p-0.5 border border-white/20 shadow-md">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -366,7 +423,7 @@ export default function ProjectsSection() {
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
                             currentMode === '3d'
                               ? 'bg-[#9C5427] text-white shadow-xs'
-                              : 'text-white/75 hover:text-white'
+                              : 'text-white/80 hover:text-white'
                           }`}
                           title={hasFront ? 'Show Front Elevation' : 'Show 3D Interior'}
                         >
@@ -382,7 +439,7 @@ export default function ProjectsSection() {
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer flex items-center gap-1 ${
                             currentMode === 'interior'
                               ? 'bg-[#9C5427] text-white shadow-xs'
-                              : 'text-white/75 hover:text-white'
+                              : 'text-white/80 hover:text-white'
                           }`}
                           title="Show Interior Views"
                         >
@@ -391,32 +448,40 @@ export default function ProjectsSection() {
                         </button>
                       </div>
                     ) : (
-                      <div className="absolute top-3 right-3 z-20 px-3 py-1 bg-black/65 backdrop-blur-md rounded-full border border-white/20 shadow-md text-[10px] font-bold tracking-wider uppercase text-white flex items-center gap-1">
-                        <Eye className="w-2.5 h-2.5" />
+                      <div className="absolute top-3.5 right-3.5 z-20 px-3 py-1 bg-[#1A1815]/75 backdrop-blur-md rounded-full border border-white/20 shadow-md text-[10px] font-bold tracking-wider uppercase text-white flex items-center gap-1">
+                        <Eye className="w-2.5 h-2.5 text-[#E7B88A]" />
                         <span>{insideCount} Photos</span>
                       </div>
                     )}
 
-                    {/* Inspect Overlay Trigger */}
-                    <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                      <div className="px-4 py-2 bg-white/95 backdrop-blur-md border border-[#9C5427]/40 rounded-full text-[#1A1815] text-xs font-bold tracking-wider uppercase flex items-center gap-2 shadow-xl transform scale-95 group-hover/img:scale-100 transition-transform duration-300">
-                        <Eye className="w-4 h-4 text-[#9C5427]" />
-                        <span>See Inside Work ({insideCount} Photos)</span>
-                      </div>
+                    {/* Slide-Up Curiosity "Step Inside" Bar on Hover */}
+                    <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 shadow-lg translate-y-2 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1A1815]">
+                        {hasFront && currentMode === '3d'
+                          ? `Step Inside • ${insideCount} Spaces`
+                          : `Explore All ${insideCount} Views`}
+                      </span>
+                      <span className="w-6 h-6 rounded-full bg-[#9C5427] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
                   </div>
 
-                  {/* Card Meta */}
-                  <div className="p-2 sm:p-3 flex-1 flex flex-col justify-between">
+                  {/* Editorial Card Body */}
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center space-x-2 text-xs text-[#68625A] mb-2">
-                        <MapPin className="w-3.5 h-3.5 text-[#9C5427]" />
-                        <span>{proj.location}</span>
-                        <span>&bull;</span>
-                        <Calendar className="w-3.5 h-3.5 text-[#9C5427]" />
-                        <span>{proj.year}</span>
+                      <div className="flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-[#7A7369] font-semibold mb-2">
+                        <span className="inline-flex items-center gap-1 text-[#9C5427]">
+                          <MapPin className="w-3 h-3" />
+                          <span>{proj.location}</span>
+                        </span>
+                        <span aria-hidden="true">&bull;</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          <span>{proj.year}</span>
+                        </span>
                       </div>
-                      <h3 className="text-xl font-bounce text-[#1A1815] group-hover:text-[#9C5427] transition-colors leading-snug">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#1A1815] group-hover:text-[#9C5427] transition-colors leading-snug">
                         {proj.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#5C564E] mt-2 line-clamp-2 leading-relaxed">
@@ -424,9 +489,9 @@ export default function ProjectsSection() {
                       </p>
                     </div>
 
-                    {/* Structure Badge & Direct Inside CTA */}
-                    <div className="pt-4 mt-4 border-t border-[#1A1815]/10 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1 text-[11px] font-semibold text-[#8B7355] truncate">
+                    {/* Hairline Footer & Direct Action */}
+                    <div className="pt-4 mt-5 border-t border-[#1A1815]/10 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#7A7369] truncate">
                         <Building2 className="w-3.5 h-3.5 text-[#9C5427] flex-shrink-0" />
                         <span className="truncate">{proj.structureType || proj.category}</span>
                       </div>
@@ -439,10 +504,10 @@ export default function ProjectsSection() {
                           setModalTab('interior');
                           setActiveGalleryIndex(0);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#9C5427] bg-[#9C5427]/10 hover:bg-[#9C5427] hover:text-white transition-all cursor-pointer flex-shrink-0"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9C5427] hover:text-[#1A1815] transition-colors cursor-pointer flex-shrink-0 group/btn"
                       >
                         <span>See Inside</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
                       </button>
                     </div>
                   </div>
