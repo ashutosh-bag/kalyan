@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { STUDIO_INFO } from '@/lib/data';
 import { ApiResponse, StudioInfo } from '@/lib/types';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   try {
     return NextResponse.json<ApiResponse<StudioInfo>>({

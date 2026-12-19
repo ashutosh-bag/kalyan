@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import kalyanDatabase from '@/data/kalyan_studio_database.json';
 import { ApiResponse } from '@/lib/types';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   try {
     return NextResponse.json<ApiResponse<typeof kalyanDatabase>>({
