@@ -7,18 +7,18 @@ import {
   ChevronLeft
 } from 'lucide-react';
 
-// Background slides requested by the user: herobg1.png and herobg2.png
+// High-quality interior background slides for the hero showcase
 const HERO_BACKGROUNDS = [
   {
     id: 'slide-1',
-    image: '/images/hero/herobg1.png',
-    title: 'Master Architectural Suite',
+    image: '/images/casa-noir/hero-living.jpg',
+    title: 'Warm Travertine Architectural Living',
     location: 'Patia Villa, Bhubaneswar',
   },
   {
     id: 'slide-2',
     image: '/images/hero/herobg2.png',
-    title: 'Bespoke Scandinavian Living',
+    title: 'Bespoke Scandinavian Suite',
     location: 'Chandrasekharpur Duplex, Cuttack',
   },
 ];
