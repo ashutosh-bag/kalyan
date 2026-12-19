@@ -7,7 +7,7 @@ import {
   ChevronLeft
 } from 'lucide-react';
 
-// High-quality interior background slides for the hero showcase
+// High-quality, watermark-free interior background slides for the hero showcase
 const HERO_BACKGROUNDS = [
   {
     id: 'slide-1',
@@ -17,9 +17,33 @@ const HERO_BACKGROUNDS = [
   },
   {
     id: 'slide-2',
+    image: '/images/casa-noir/urban-wood.jpg',
+    title: 'Solid Oak Dining Sanctuary',
+    location: 'Bhubaneswar Residence',
+  },
+  {
+    id: 'slide-3',
     image: '/images/hero/herobg2.png',
     title: 'Bespoke Scandinavian Suite',
     location: 'Chandrasekharpur Duplex, Cuttack',
+  },
+  {
+    id: 'slide-4',
+    image: '/images/casa-noir/neutral-decor.jpg',
+    title: 'Sculpted Walnut Foyer Console',
+    location: 'Saheed Nagar, Bhubaneswar',
+  },
+  {
+    id: 'slide-5',
+    image: '/images/casa-noir/cozy-living.jpg',
+    title: 'Sunlit Bouclé Reading Lounge',
+    location: 'Puri Coastal Villa',
+  },
+  {
+    id: 'slide-6',
+    image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-01.jpg',
+    title: 'Contemporary Molded Master Bedroom',
+    location: 'Debabrata Sir Site, Odisha',
   },
 ];
 
