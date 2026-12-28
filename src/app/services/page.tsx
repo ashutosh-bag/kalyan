@@ -10,11 +10,16 @@ import {
   RESIDENTIAL_SERVICES,
   COMMERCIAL_SERVICES,
   SERVICE_DIVISIONS,
+  SERVICE_PILLARS,
+  DETAILED_PROCESS_STEPS,
+  SERVICE_PARTNERS,
   PortfolioServiceCategory,
   ServiceDivision,
+  ServicePillar,
 } from '@/lib/services-data';
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   ShieldCheck,
   Clock,
@@ -23,7 +28,32 @@ import {
   Home as HomeIcon,
   Building2,
   Layers,
+  Wrench,
+  Sofa,
+  Lightbulb,
+  Sparkles,
+  KeyRound,
 } from 'lucide-react';
+
+function renderPillarIcon(icon: ServicePillar['icon']) {
+  const cls = 'w-5 h-5 text-[#9C5427]';
+  switch (icon) {
+    case 'home':
+      return <HomeIcon className={cls} />;
+    case 'building':
+      return <Building2 className={cls} />;
+    case 'compass':
+      return <Compass className={cls} />;
+    case 'wrench':
+      return <Wrench className={cls} />;
+    case 'sofa':
+      return <Sofa className={cls} />;
+    case 'lightbulb':
+      return <Lightbulb className={cls} />;
+    case 'sparkles':
+      return <Sparkles className={cls} />;
+  }
+}
 
 export default function ServicesPage() {
   const [selectedDivision, setSelectedDivision] = useState<'all' | ServiceDivision>('all');
@@ -32,7 +62,6 @@ export default function ServicesPage() {
     mediaIndex: number;
   } | null>(null);
 
-  // Form submission state for quick consultation on services page
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -43,11 +72,6 @@ export default function ServicesPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  const totalMediaCount = PORTFOLIO_SERVICES.reduce(
-    (sum, item) => sum + item.media.length,
-    0
-  );
 
   const showResidential =
     selectedDivision === 'all' || selectedDivision === 'residential';
@@ -95,50 +119,181 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#2C1E16] flex flex-col font-sans">
-      {/* 1. Global Navigation */}
       <Navbar />
 
       <main className="flex-1 w-full pt-28 sm:pt-36 pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* =============================================================== */}
-          {/* 2. SERVICES EDITORIAL HEADER                                     */}
+          {/* 1. SERVICES EDITORIAL HEADER                                     */}
           {/* =============================================================== */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 sm:mb-12">
             <div className="lg:col-span-8">
               <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
                 <span className="w-8 h-[1.5px] bg-[#9C5427]" />
                 <span className="text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold text-[#7D6858]">
-                  KALYAN DESIGN STUDIO · PORTFOLIO SERVICES
+                  COMPLETE INTERIOR DESIGN SOLUTIONS · CONCEPT TO EXECUTION
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black uppercase text-[#2C1E16] leading-[1.04] tracking-[-0.03em] mb-4 sm:mb-5">
-                RESIDENTIAL &amp; COMMERCIAL INTERIOR SERVICES.
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black uppercase text-[#2C1E16] leading-[1.04] tracking-[-0.03em] mb-4 sm:mb-5">
+                OUR <span className="text-[#9C5427]">SERVICES</span> &amp; FULL DISCIPLINE CATALOG.
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-[#5C534A] leading-relaxed max-w-2xl">
-                Every service category from our portfolio — presented with multiple real-project photographs, multi-angle 3D renders, and 2D floor plan layouts so you can visualize every detail with clarity.
+                We provide end-to-end interior solutions — structured across all <strong>7 core service pillars</strong> from our portfolio, complete with multi-view 2D layouts, 3D designs, real execution photography, our 7-step process, and trusted brand partners.
               </p>
             </div>
 
             {/* Portfolio Stats Strip */}
             <div className="lg:col-span-4 grid grid-cols-2 gap-3">
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
-                <span className="text-2xl sm:text-3xl font-black text-[#9C5427]">15</span>
+                <span className="text-2xl sm:text-3xl font-black text-[#9C5427]">7</span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  Service Categories
+                  Core Service Pillars
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
                 <span className="text-2xl sm:text-3xl font-black text-[#2C1E16]">
-                  {totalMediaCount}+
+                  {PORTFOLIO_SERVICES.length}
                 </span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  2D, 3D &amp; Real Views
+                  Photo Galleries
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
+                <span className="text-2xl sm:text-3xl font-black text-[#2C1E16]">7-Step</span>
+                <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
+                  Turnkey Process
+                </span>
+              </div>
+              <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
+                <span className="text-2xl sm:text-3xl font-black text-[#9C5427]">
+                  {SERVICE_PARTNERS.length}
+                </span>
+                <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
+                  Service Partners
                 </span>
               </div>
             </div>
           </div>
+
+          {/* =============================================================== */}
+          {/* 2. COMPLETE 7-PILLAR PORTFOLIO MATRIX (Matches PDF Page 03)      */}
+          {/* =============================================================== */}
+          <section id="service-pillars" className="mb-16 sm:mb-20 scroll-mt-28">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
+                  COMPLETE SCOPE OVERVIEW
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#2C1E16] tracking-tight mt-1">
+                  7 Detailed Service Pillars
+                </h2>
+              </div>
+              <a
+                href="#residential-interior-design"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9C5427] hover:text-[#2C1E16] transition-colors"
+              >
+                <span>Jump to Photo Galleries</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {SERVICE_PILLARS.map((pillar) => (
+                <a
+                  key={pillar.id}
+                  href={pillar.targetHref}
+                  className="group bg-white rounded-2xl border border-[#2C1E16]/10 shadow-[0_6px_24px_rgba(26,24,21,0.04)] hover:shadow-[0_18px_40px_rgba(26,24,21,0.1)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                >
+                  <div className="p-5 pb-4">
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3">
+                        <span className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#9C5427]/20 flex items-center justify-center flex-shrink-0">
+                          {renderPillarIcon(pillar.icon)}
+                        </span>
+                        <div>
+                          <span className="block text-[10px] font-mono font-bold text-[#9C5427] tracking-wider">
+                            {pillar.number}
+                          </span>
+                          <h3 className="text-sm sm:text-[15px] font-black uppercase tracking-tight leading-tight text-[#2C1E16] group-hover:text-[#9C5427] transition-colors">
+                            {pillar.title}{' '}
+                            <span className="text-[#9C5427]">{pillar.accentWord}</span>
+                          </h3>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[#7D6858] group-hover:text-[#9C5427] flex-shrink-0 mt-1 transition-colors" />
+                    </div>
+
+                    <ul className="space-y-1.5 border-t border-[#2C1E16]/8 pt-3">
+                      {pillar.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs text-[#4A423A] leading-snug"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#9C5427] flex-shrink-0 mt-1.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="w-full aspect-[16/9] bg-[#1A1815] overflow-hidden">
+                    <img
+                      src={pillar.image}
+                      alt={pillar.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </a>
+              ))}
+
+              {/* 8th Card: End-to-End Turnkey Projects Highlight (Matches PDF Page 03 Bottom Banner!) */}
+              <div className="bg-[#1A1815] text-white rounded-2xl p-6 flex flex-col justify-between shadow-xl border border-[#2C1E16]">
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-[#9C5427]/20 border border-[#9C5427]/50 flex items-center justify-center text-[#E7A97C] mb-4">
+                    <KeyRound className="w-6 h-6" />
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E7A97C]">
+                    SINGLE-POINT DELIVERY
+                  </span>
+                  <h3 className="text-xl font-black uppercase tracking-tight leading-tight mt-1 mb-3">
+                    End-to-End Turnkey Projects
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-5">
+                    We manage everything — from initial idea to final handover, ensuring quality, timelines, and execution are handled seamlessly.
+                  </p>
+
+                  <ul className="space-y-2 border-t border-white/10 pt-4">
+                    {[
+                      'Client-focused approach',
+                      'Modern & practical designs',
+                      'Transparent itemized pricing',
+                      'On-time guaranteed delivery',
+                      'Strong attention to detail',
+                    ].map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-center gap-2 text-xs text-white/90 font-medium"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#E7A97C] flex-shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href="#consultation"
+                  className="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-[#9C5427] hover:bg-[#B86733] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>Start Your Project</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </section>
 
           {/* =============================================================== */}
           {/* 3. DIVISION FILTER PILLS & QUICK CATEGORY JUMP                  */}
@@ -155,7 +310,7 @@ export default function ServicesPage() {
                 }`}
               >
                 <Layers className="w-4 h-4" />
-                <span>All Categories ({PORTFOLIO_SERVICES.length})</span>
+                <span>All Galleries ({PORTFOLIO_SERVICES.length})</span>
               </button>
 
               <button
@@ -168,7 +323,7 @@ export default function ServicesPage() {
                 }`}
               >
                 <HomeIcon className="w-4 h-4" />
-                <span>1. Residential Interior Design ({RESIDENTIAL_SERVICES.length})</span>
+                <span>1. Residential ({RESIDENTIAL_SERVICES.length})</span>
               </button>
 
               <button
@@ -181,11 +336,10 @@ export default function ServicesPage() {
                 }`}
               >
                 <Building2 className="w-4 h-4" />
-                <span>2. Commercial Interior Design ({COMMERCIAL_SERVICES.length})</span>
+                <span>2. Commercial ({COMMERCIAL_SERVICES.length})</span>
               </button>
             </div>
 
-            {/* Quick Jump Chips */}
             <div className="pt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="text-[10px] uppercase tracking-widest font-bold text-[#7D6858] mr-1">
                 Quick Jump:
@@ -208,7 +362,7 @@ export default function ServicesPage() {
           </div>
 
           {/* =============================================================== */}
-          {/* 4. DIVISION 01: RESIDENTIAL INTERIOR DESIGN (7 CATEGORIES)      */}
+          {/* 4. DIVISION 01: RESIDENTIAL INTERIOR DESIGN (7 GALLERIES)       */}
           {/* =============================================================== */}
           {showResidential && (
             <section id="residential-interior-design" className="mb-16 sm:mb-24 scroll-mt-28">
@@ -252,7 +406,7 @@ export default function ServicesPage() {
           )}
 
           {/* =============================================================== */}
-          {/* 5. DIVISION 02: COMMERCIAL INTERIOR DESIGN (8 CATEGORIES)       */}
+          {/* 5. DIVISION 02: COMMERCIAL INTERIOR DESIGN (10 GALLERIES)       */}
           {/* =============================================================== */}
           {showCommercial && (
             <section id="commercial-interior-design" className="scroll-mt-28">
@@ -296,9 +450,88 @@ export default function ServicesPage() {
           )}
 
           {/* =============================================================== */}
-          {/* 6. STUDIO TRUST & TURNKEY GUARANTEES BAR                         */}
+          {/* 6. OUR 7-STEP PROCESS (Matches PDF Page 10 / Slide 19)          */}
           {/* =============================================================== */}
-          <div className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-[32px] sm:rounded-[40px] bg-[#2C1E16] text-white">
+          <section id="our-process" className="mt-20 sm:mt-24 scroll-mt-28">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
+                A SEAMLESS JOURNEY · EXCEPTIONAL RESULTS
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#2C1E16] tracking-tight mt-2">
+                Our <span className="text-[#9C5427]">7-Step</span> Process
+              </h2>
+              <p className="text-sm sm:text-base text-[#5C534A] mt-2">
+                From concept to completion, we keep every stage transparent, structured, and stress-free.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+              {DETAILED_PROCESS_STEPS.map((step) => (
+                <div
+                  key={step.number}
+                  className="bg-white rounded-2xl border border-[#2C1E16]/10 p-5 flex flex-col items-start shadow-xs hover:border-[#9C5427]/40 hover:shadow-md transition-all"
+                >
+                  <span className="px-2.5 py-1 rounded-full bg-[#9C5427] text-white text-[11px] font-mono font-bold mb-3">
+                    {step.number}
+                  </span>
+                  <h3 className="text-xs sm:text-[13px] font-black uppercase tracking-tight text-[#2C1E16] leading-snug mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-[#5C534A] leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* =============================================================== */}
+          {/* 7. SERVICE PARTNERS (Matches PDF Page 09 / Slide 18)            */}
+          {/* =============================================================== */}
+          <section id="service-partners" className="mt-16 sm:mt-20 scroll-mt-28">
+            <div className="bg-white rounded-[32px] border border-[#2C1E16]/10 p-7 sm:p-10 lg:p-12 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
+                    STRONG PARTNERSHIPS · SUPERIOR SPACES
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#2C1E16] tracking-tight mt-1">
+                    Trusted Service Partners
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-[#5C534A] max-w-md">
+                  We collaborate with India&apos;s most trusted material, hardware, lighting, and sanitaryware brands for lasting quality.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+                {SERVICE_PARTNERS.map((brand) => (
+                  <div
+                    key={brand.name}
+                    title={`${brand.name} — ${brand.category}`}
+                    className="rounded-2xl bg-white border border-[#2C1E16]/10 p-3 flex flex-col items-center justify-center h-28 shadow-2xs hover:border-[#9C5427]/45 hover:shadow-md transition-all"
+                  >
+                    <div className="w-full h-16 flex items-center justify-center">
+                      <img
+                        src={brand.logo}
+                        alt={`${brand.name} logo`}
+                        loading="lazy"
+                        className="max-w-full max-h-full w-auto h-auto object-contain"
+                      />
+                    </div>
+                    <span className="block text-[9px] uppercase tracking-wider font-semibold text-[#7D6858] mt-1">
+                      {brand.category}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =============================================================== */}
+          {/* 8. STUDIO TRUST & TURNKEY GUARANTEES BAR                         */}
+          {/* =============================================================== */}
+          <div className="mt-16 sm:mt-20 p-8 sm:p-12 rounded-[32px] sm:rounded-[40px] bg-[#2C1E16] text-white">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0 text-[#C49B7E]">
@@ -359,11 +592,11 @@ export default function ServicesPage() {
           </div>
 
           {/* =============================================================== */}
-          {/* 7. BOOK A CONSULTATION DIRECTLY ON SERVICES PAGE                 */}
+          {/* 9. BOOK A CONSULTATION DIRECTLY ON SERVICES PAGE                 */}
           {/* =============================================================== */}
           <div
             id="consultation"
-            className="mt-16 sm:mt-24 p-8 sm:p-12 lg:p-16 rounded-[32px] sm:rounded-[40px] bg-white border border-[#2C1E16]/8 shadow-xl scroll-mt-28"
+            className="mt-16 sm:mt-20 p-8 sm:p-12 lg:p-16 rounded-[32px] sm:rounded-[40px] bg-white border border-[#2C1E16]/8 shadow-xl scroll-mt-28"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-5 space-y-5">
@@ -491,6 +724,23 @@ export default function ServicesPage() {
                               </option>
                             ))}
                           </optgroup>
+                          <optgroup label="3. Specialized & Turnkey Disciplines">
+                            <option value="Design & Planning (2D/3D)">
+                              Design &amp; Planning (2D/3D)
+                            </option>
+                            <option value="Execution & Turnkey Projects">
+                              Execution &amp; Turnkey Projects
+                            </option>
+                            <option value="Custom Furniture & Detail Work">
+                              Custom Furniture &amp; Detail Work
+                            </option>
+                            <option value="Lighting & Styling">
+                              Lighting &amp; Styling
+                            </option>
+                            <option value="Vastu & Renovation Makeover">
+                              Vastu &amp; Renovation Makeover
+                            </option>
+                          </optgroup>
                         </select>
                       </div>
                     </div>
@@ -501,7 +751,7 @@ export default function ServicesPage() {
                       </label>
                       <textarea
                         rows={3}
-                        placeholder="Tell us about your home, villa, restaurant, office, hotel, salon, school, or commercial project..."
+                        placeholder="Tell us about your home, villa, restaurant, office, hotel, hospital, showroom, salon, school, or commercial project..."
                         value={formData.message}
                         onChange={(e) =>
                           setFormData({ ...formData, message: e.target.value })
@@ -532,9 +782,6 @@ export default function ServicesPage() {
         </div>
       </main>
 
-      {/* =================================================================== */}
-      {/* 8. FULL MULTI-VIEW LIGHTBOX MODAL                                   */}
-      {/* =================================================================== */}
       <ServiceDetailModal
         service={modalState?.service || null}
         initialMediaIndex={modalState?.mediaIndex || 0}
@@ -542,7 +789,6 @@ export default function ServicesPage() {
         onBookService={handleBookFromModal}
       />
 
-      {/* 9. Global Footer */}
       <Footer />
     </div>
   );

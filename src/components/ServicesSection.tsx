@@ -7,17 +7,44 @@ import {
   Home as HomeIcon,
   Building2,
   Layers,
+  Compass,
+  Wrench,
+  Sofa,
+  Lightbulb,
+  Sparkles,
 } from 'lucide-react';
 import {
   PORTFOLIO_SERVICES,
   RESIDENTIAL_SERVICES,
   COMMERCIAL_SERVICES,
   SERVICE_DIVISIONS,
+  SERVICE_PILLARS,
   PortfolioServiceCategory,
   ServiceDivision,
+  ServicePillar,
 } from '@/lib/services-data';
 import ServiceCategoryCard from './ServiceCategoryCard';
 import ServiceDetailModal from './ServiceDetailModal';
+
+function renderSmallIcon(icon: ServicePillar['icon']) {
+  const cls = 'w-3.5 h-3.5 text-[#9C5427]';
+  switch (icon) {
+    case 'home':
+      return <HomeIcon className={cls} />;
+    case 'building':
+      return <Building2 className={cls} />;
+    case 'compass':
+      return <Compass className={cls} />;
+    case 'wrench':
+      return <Wrench className={cls} />;
+    case 'sofa':
+      return <Sofa className={cls} />;
+    case 'lightbulb':
+      return <Lightbulb className={cls} />;
+    case 'sparkles':
+      return <Sparkles className={cls} />;
+  }
+}
 
 export default function ServicesSection() {
   const [activeDivision, setActiveDivision] = useState<'all' | ServiceDivision>('residential');
@@ -45,11 +72,11 @@ export default function ServicesSection() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
           <div className="flex items-center justify-center gap-2.5 mb-3">
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-              COMPLETE PORTFOLIO SERVICES · 2D, 3D &amp; EXECUTION
+              7 CORE DISCIPLINES · CONCEPT TO TURNKEY EXECUTION
             </span>
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
           </div>
@@ -57,8 +84,24 @@ export default function ServicesSection() {
             OUR SIGNATURE SERVICES.
           </h2>
           <p className="text-[#68625A] text-sm sm:text-base leading-relaxed">
-            Explore all <strong>15 specialized disciplines</strong> across Residential and Commercial Interior Design — complete with multiple real-project photographs, 3D renders, and 2D floor plans.
+            End-to-end interior solutions across <strong>{PORTFOLIO_SERVICES.length} specialized categories</strong> — covering Residential, Commercial, Design &amp; Planning, Execution &amp; Turnkey, Custom Work, Lighting &amp; Styling, and Specialized Services.
           </p>
+        </div>
+
+        {/* Compact 7-Pillar Overview Strip (Matches Portfolio Page 03) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-10">
+          {SERVICE_PILLARS.map((pillar) => (
+            <Link
+              key={pillar.id}
+              href={`/services${pillar.targetHref}`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-[#1A1815]/10 hover:border-[#9C5427] text-[11px] font-bold uppercase tracking-wider text-[#1A1815] hover:text-[#9C5427] shadow-2xs transition-all"
+            >
+              {renderSmallIcon(pillar.icon)}
+              <span>
+                {pillar.title} {pillar.accentWord}
+              </span>
+            </Link>
+          ))}
         </div>
 
         {/* Clean Division Switcher Tabs */}
@@ -117,7 +160,7 @@ export default function ServicesSection() {
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>View All Services</span>
+            <span>View All Galleries</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 activeDivision === 'all'
@@ -173,7 +216,7 @@ export default function ServicesSection() {
             href="/services"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#1A1815] hover:bg-[#9C5427] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all hover:gap-4 cursor-pointer"
           >
-            <span>Explore Full Services Gallery &amp; Specifications</span>
+            <span>Explore Full 7-Pillar Breakdown, Process &amp; Partners</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

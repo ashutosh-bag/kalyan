@@ -820,25 +820,65 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     ],
   },
   {
-    id: 'com-other',
-    slug: 'other-commercial-interior-projects',
+    id: 'com-hospital',
+    slug: 'hospital-clinic-interior-design',
     division: 'commercial',
-    title: 'Other Commercial Interior Projects',
-    shortTitle: 'Other Commercial',
-    subtitle: 'Hospitals, Clinics, Showrooms & Retail Boutiques',
+    title: 'Hospital & Clinic Interior Design',
+    shortTitle: 'Hospital & Clinic',
+    subtitle: 'Receptions, OPD Rooms, Patient Suites & Pharmacies',
     description:
-      'Specialized commercial fit-outs straight from our portfolio — including modern hospitals & clinics, car and bike showrooms, jewellery boutiques, and retail concept stores.',
+      'Hygienic, patient-centric healthcare interiors designed for smooth clinical workflow, calm waiting environments, clear wayfinding, and easy-to-sanitize durability.',
     fullDescription:
-      'Beyond hospitality and offices, Kalyan Design Studio designs purpose-built commercial environments tailored to patient comfort, product storytelling, and high-traffic retail performance — backed by transparent BOQs and single-point turnkey execution.',
-    timeline: '30 – 60 Days Turnkey',
-    badge: 'Hospital + Showrooms',
+      'Featured directly from our portfolio healthcare spread — we design modern hospitals, diagnostic centers, dental/specialty clinics, OPD consultation rooms, patient IPD suites, pharmacies, and laboratories that lower patient stress and support medical staff efficiency.',
+    timeline: '35 – 60 Days Turnkey',
+    badge: 'Healthcare Specialist',
     media: [
       {
         src: '/images/services/other-commercial/hospital-reception.jpg',
         alt: 'Modern hospital reception desk with wayfinding signage and waiting area',
-        caption: 'Healthcare — Modern Hospital Reception & Wayfinding',
+        caption: 'Main Hospital Reception, Wayfinding & Patient Waiting Area',
         type: 'Healthcare',
       },
+      {
+        src: '/images/services/hd/office-modern-reception-hd.jpg',
+        alt: 'Clean minimalist clinic reception foyer and visitor seating lounge',
+        caption: 'Minimalist Clinic Reception & Visitor Seating Lounge',
+        type: 'Reception',
+      },
+      {
+        src: '/images/services/hd/bathroom-vanity-hd.jpg',
+        alt: 'Hygienic modern washroom vanity and tall concealed medical storage',
+        caption: 'Hygienic Washroom, Backlit Mirror & Concealed Storage',
+        type: 'Completed Photo',
+      },
+    ],
+    highlights: [
+      'OPD consultation rooms, IPD patient suites & waiting lounges',
+      'Pharmacy counters, diagnostic labs & clear wayfinding signage',
+      'Anti-bacterial, stain-resistant & easy-sanitize surfaces',
+      'Calm warm lighting, acoustic privacy & accessible circulation',
+    ],
+    materials: [
+      'Anti-bacterial hygienic wall cladding & seamless vinyl/tile',
+      'Medical-grade laminate joinery & easy-clean quartz counters',
+      'Warm glare-free recessed LED lighting & sound insulation',
+      'Durable ergonomic commercial seating & stainless fixtures',
+    ],
+  },
+  {
+    id: 'com-showroom',
+    slug: 'showroom-retail-interior-design',
+    division: 'commercial',
+    title: 'Showroom & Retail Interior Design',
+    shortTitle: 'Showroom & Retail',
+    subtitle: 'Car, Bike, Jewellery & Concept Store Displays',
+    description:
+      'Brand-centric commercial showrooms engineered with dramatic product lighting, modular display vitrines, and inviting customer journeys that turn footfall into sales.',
+    fullDescription:
+      'Featured directly from our portfolio showroom showcase — we craft high-impact interiors for automobile and motorcycle showrooms, luxury jewellery boutiques, floral/bouquet galleries, and specialty retail stores tailored to highlight every product.',
+    timeline: '25 – 50 Days Turnkey',
+    badge: '4 Showroom Types',
+    media: [
       {
         src: '/images/services/hd/showroom-car-hd.jpg',
         alt: 'Luxury car showroom with sleek linear ceiling lighting',
@@ -865,16 +905,62 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
       },
     ],
     highlights: [
-      'Hospitals, OPD consultation rooms, pharmacies & laboratories',
-      'Automobile & motorcycle showrooms with dramatic linear lighting',
-      'Luxury jewellery, bouquet & fashion retail display interiors',
-      'Wayfinding signage, hygiene-first surfaces & brand storytelling',
+      'Automobile & motorcycle showrooms with dramatic track lighting',
+      'Luxury jewellery, bridal & bouquet boutique display interiors',
+      'Modular backlit wall shelving, cash counters & brand focal walls',
+      'High-CRI (>95) product spotlights & smooth customer circulation',
     ],
     materials: [
-      'Anti-bacterial hygienic hospital wall & floor finishes',
-      'High-gloss reflective showroom tiles & linear track LEDs',
-      'Toughened lockable jewellery glass counters & brass trims',
-      'Custom backlit retail display millwork & brand signage',
+      'High-gloss reflective showroom tiles & dark acoustic ceilings',
+      'Toughened lockable jewellery glass vitrines & brass trims',
+      'Linear LED ceiling strips, track spots & warm display coves',
+      'Custom modular wood/laminate display fixtures & signage',
+    ],
+  },
+  {
+    id: 'com-other',
+    slug: 'other-commercial-interior-projects',
+    division: 'commercial',
+    title: 'Other Commercial Interior Projects',
+    shortTitle: 'Other Commercial',
+    subtitle: 'Reception Areas, Clinics, Studios & Brand Spaces',
+    description:
+      'Tailored turnkey interiors for specialized commercial spaces — including experiential reception foyers, boutique studios, lounges, and custom business environments.',
+    fullDescription:
+      'Have a unique commercial requirement beyond standard categories? Kalyan Design Studio designs and executes bespoke reception halls, waiting areas, coaching institutes, wellness studios, and multi-purpose commercial fit-outs with full BOQ clarity.',
+    timeline: '25 – 55 Days Turnkey',
+    badge: 'Custom Commercial',
+    media: [
+      {
+        src: '/images/services/hd/office-modern-reception-hd.jpg',
+        alt: 'Minimalist corporate reception foyer and visitor waiting lounge',
+        caption: 'Corporate Reception Foyer & Visitor Waiting Lounge',
+        type: 'Reception',
+      },
+      {
+        src: '/images/services/other-commercial/hospital-reception.jpg',
+        alt: 'Modern commercial reception desk with clean signage wall',
+        caption: 'Service Reception & Wayfinding Signage Wall',
+        type: 'Healthcare',
+      },
+      {
+        src: '/images/services/hd/showroom-boutique-shop-hd.jpg',
+        alt: 'Warm illuminated retail boutique and display studio interior',
+        caption: 'Boutique Studio & Illuminated Display Concept',
+        type: 'Retail Shop',
+      },
+    ],
+    highlights: [
+      'Reception & waiting areas built for strong first impressions',
+      'Boutique studios, coaching hubs & specialty service spaces',
+      'Custom signage, acoustic comfort & fire-compliant layouts',
+      'Single-point turnkey coordination from 3D concept to handover',
+    ],
+    materials: [
+      'Commercial-grade vitrified tiles, acoustic panels & veneers',
+      'Custom reception counters in marble, wood louvers & brass',
+      'Toughened glass dividers & structured concealed wiring',
+      'High-durability washable paints & brand lighting features',
     ],
   },
 ];
@@ -886,3 +972,224 @@ export const RESIDENTIAL_SERVICES = PORTFOLIO_SERVICES.filter(
 export const COMMERCIAL_SERVICES = PORTFOLIO_SERVICES.filter(
   (s) => s.division === 'commercial'
 );
+
+// =========================================================================
+// DETAILED 7-PILLAR PORTFOLIO CATEGORIZATION (Matching Portfolio Page 03)
+// =========================================================================
+export interface ServicePillar {
+  id: string;
+  number: string;
+  title: string;
+  accentWord: string;
+  icon: 'home' | 'building' | 'compass' | 'wrench' | 'sofa' | 'lightbulb' | 'sparkles';
+  image: string;
+  imageAlt: string;
+  items: string[];
+  targetHref: string;
+}
+
+export const SERVICE_PILLARS: ServicePillar[] = [
+  {
+    id: 'pillar-residential',
+    number: '01',
+    title: 'Residential',
+    accentWord: 'Interior Design',
+    icon: 'home',
+    image: '/images/services/living-room/living-hero-tv-wall.jpg',
+    imageAlt: 'Residential living room interior by Kalyan Design Studio',
+    items: [
+      'Living Room Design',
+      'Bedroom Design',
+      'Modular & Custom Kitchens',
+      'Bathroom & Wash Area Design',
+      'Dining Spaces',
+      'Balcony & Terrace Design',
+      'Front Elevation Design',
+      'Core House Design (2D/3D)',
+      'False Ceiling & Lighting',
+      'Wardrobes & Storage Solutions',
+    ],
+    targetHref: '#residential-interior-design',
+  },
+  {
+    id: 'pillar-commercial',
+    number: '02',
+    title: 'Commercial',
+    accentWord: 'Interior Design',
+    icon: 'building',
+    image: '/images/services/salon/salon-avenr-main.jpg',
+    imageAlt: 'Commercial salon and retail interior by Kalyan Design Studio',
+    items: [
+      'Salons & Spas',
+      'Cafés & Restaurants',
+      'Hotels & Hospitality',
+      'Offices & Workspaces',
+      'Hospitals & Clinics',
+      'Retail Stores & Showrooms',
+      'Schools & Institutions',
+      'Industrial Facilities',
+      'Reception & Waiting Areas',
+    ],
+    targetHref: '#commercial-interior-design',
+  },
+  {
+    id: 'pillar-design-planning',
+    number: '03',
+    title: 'Design &',
+    accentWord: 'Planning',
+    icon: 'compass',
+    image: '/images/services/core-house/core-3d-isometric.jpg',
+    imageAlt: '3D isometric space planning and layout design',
+    items: [
+      'Space Planning & Layout Design',
+      '2D Drawings & Technical Layouts',
+      '3D Visualization & Rendering',
+      'Mood Boards & Concept Development',
+      'Color & Theme Consultation',
+    ],
+    targetHref: '#core-house-design',
+  },
+  {
+    id: 'pillar-execution-turnkey',
+    number: '04',
+    title: 'Execution &',
+    accentWord: 'Turnkey',
+    icon: 'wrench',
+    image: '/images/ourprojects/kaushik-house/3d-hero.jpg',
+    imageAlt: 'Completed turnkey villa execution by Kalyan Design Studio',
+    items: [
+      'Complete Project Execution',
+      'Site Supervision',
+      'Civil Work & Renovation',
+      'Electrical & Plumbing Work',
+      'Flooring & Tiling',
+      'Painting & Polishing',
+      'Wall Treatments & Wallpapers',
+    ],
+    targetHref: '#consultation',
+  },
+  {
+    id: 'pillar-custom-detail',
+    number: '05',
+    title: 'Custom &',
+    accentWord: 'Detail Work',
+    icon: 'sofa',
+    image: encodeURI('/images/ourprojects/DEBABRATA SIR SITE/extracted/img-13.jpg'),
+    imageAlt: 'Custom modular kitchen cabinetry and woodwork',
+    items: [
+      'Custom Furniture Design',
+      'Modular Furniture',
+      'Carpentry & Woodwork',
+      'Glass & Metal Work',
+      'Decorative Elements',
+    ],
+    targetHref: '#modular-kitchen-design',
+  },
+  {
+    id: 'pillar-lighting-styling',
+    number: '06',
+    title: 'Lighting &',
+    accentWord: 'Styling',
+    icon: 'lightbulb',
+    image: '/images/ourprojects/hotel-white-sand/interior-5.jpg',
+    imageAlt: 'Architectural false ceiling and decorative chandelier lighting',
+    items: [
+      'Ambient, Task & Accent Lighting',
+      'Decorative Lighting',
+      'Curtains & Soft Furnishings',
+      'Wall Art & Accessories',
+      'Indoor Plants & Styling',
+    ],
+    targetHref: '#false-ceiling-design',
+  },
+  {
+    id: 'pillar-specialized',
+    number: '07',
+    title: 'Specialized',
+    accentWord: 'Services',
+    icon: 'sparkles',
+    image: '/images/ourprojects/kaushik-house/interior-1.jpg',
+    imageAlt: 'Luxury bespoke master suite interior styling',
+    items: [
+      'Vastu-Based Design (if required)',
+      'Budget Planning & Optimization',
+      'Renovation & Makeovers',
+      'Luxury Interior Styling',
+      'Minimal & Modern Concepts',
+    ],
+    targetHref: '#bedroom-design',
+  },
+];
+
+// =========================================================================
+// 7-STEP PROCESS (Matching Portfolio Page 10 / Slide 19)
+// =========================================================================
+export interface DetailedProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const DETAILED_PROCESS_STEPS: DetailedProcessStep[] = [
+  {
+    number: '01',
+    title: 'Consultation & Brief',
+    description: 'We listen, understand your needs, lifestyle, and vision to create the right roadmap.',
+  },
+  {
+    number: '02',
+    title: 'Concept & Design',
+    description: 'Our team creates innovative concepts, 2D layouts, and 3D visuals tailored to your space.',
+  },
+  {
+    number: '03',
+    title: 'Planning & Estimation',
+    description: 'We finalize the design, material palette, timeline, and provide a detailed itemized quote.',
+  },
+  {
+    number: '04',
+    title: 'Execution & Management',
+    description: 'Our experts manage every detail on-site with skilled execution and regular updates.',
+  },
+  {
+    number: '05',
+    title: 'Finishing & Installation',
+    description: 'Quality checks, finishes, and modular installations are completed with precision and care.',
+  },
+  {
+    number: '06',
+    title: 'Quality Check & Review',
+    description: 'We conduct a thorough multi-point inspection to ensure every corner is perfect.',
+  },
+  {
+    number: '07',
+    title: 'Handover & Aftercare',
+    description: 'We hand over your dream space and remain with you for continued aftercare support.',
+  },
+];
+
+// =========================================================================
+// SERVICE PARTNERS (Matching Portfolio Page 09 / Slide 18)
+// =========================================================================
+export const SERVICE_PARTNERS: { name: string; category: string; logo: string }[] = [
+  { name: 'Greenply', category: 'Marine Plywood', logo: '/images/partners/greenply.png' },
+  { name: 'CenturyPly', category: 'Plywood & Laminates', logo: '/images/partners/centuryply.png' },
+  { name: 'Fevicol', category: 'Adhesives', logo: '/images/partners/fevicol.png' },
+  { name: 'Godrej', category: 'Locking Systems', logo: '/images/partners/godrej.png' },
+  { name: 'Häfele', category: 'Hardware', logo: '/images/partners/hafele.png' },
+  { name: 'Asian Paints', category: 'Paints & Finishes', logo: '/images/partners/asian-paints.png' },
+  { name: 'Saint-Gobain', category: 'Gypsum & Glass', logo: '/images/partners/saint-gobain.png' },
+  { name: 'Jaquar', category: 'Bath & Lighting', logo: '/images/partners/jaquar.png' },
+  { name: 'Cera', category: 'Sanitaryware & Tiles', logo: '/images/partners/cera.png' },
+  { name: 'Ebco', category: 'Modular Fittings', logo: '/images/partners/ebco.png' },
+  { name: 'Hettich', category: 'Precision Hinges', logo: '/images/partners/hettich.png' },
+  { name: 'KAFF', category: 'Kitchen Appliances', logo: '/images/partners/kaff.png' },
+  { name: 'Legrand', category: 'Electricals', logo: '/images/partners/legrand.png' },
+  { name: 'Schneider Electric', category: 'Switchgear', logo: '/images/partners/schneider-electric.png' },
+  { name: 'Philips Lighting', category: 'LED & Luminaires', logo: '/images/partners/philips-lighting.png' },
+  { name: 'Polycab', category: 'Wiring & Cables', logo: '/images/partners/polycab.png' },
+  { name: 'Tata Pravesh', category: 'Steel Doors', logo: '/images/partners/tata-pravesh.png' },
+  { name: 'UltraTech Cement', category: 'Construction', logo: '/images/partners/ultratech-cement.png' },
+  { name: 'Anchor by Panasonic', category: 'Electricals', logo: '/images/partners/anchor-panasonic.png' },
+  { name: 'Sylvánply', category: 'Engineered Ply', logo: '/images/partners/sylvanply.png' },
+];

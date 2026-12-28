@@ -7,6 +7,7 @@ import ApartmentTestimonials360 from '@/components/ApartmentTestimonials360';
 import AboutSection from '@/components/AboutSection';
 import ServicesSection from '@/components/ServicesSection';
 import GoogleReviewsSection from '@/components/GoogleReviewsSection';
+import ServicePartnersSection from '@/components/ServicePartnersSection';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -40,6 +41,9 @@ export default function Home() {
 
         {/* Real Verified Google Reviews of Kalyan Design Studio */}
         <GoogleReviewsSection />
+
+        {/* Authorized Service Partners Logo Marquee */}
+        <ServicePartnersSection />
       </main>
 
       {/* Corporate Footer with Newsletter & Links */}

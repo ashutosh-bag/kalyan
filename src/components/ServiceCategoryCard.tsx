@@ -231,9 +231,9 @@ export default function ServiceCategoryCard({
 
       {/* Footer Row */}
       <div className={compact ? 'px-5 pb-5 pt-1' : 'px-6 pb-6 pt-1'}>
-        <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#1A1815]/8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#1A1815]/8">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#68625A]">
-            <Clock className="w-3.5 h-3.5 text-[#9C5427]" />
+            <Clock className="w-3.5 h-3.5 text-[#9C5427] flex-shrink-0" />
             <span>{service.timeline}</span>
           </span>
 
