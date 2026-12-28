@@ -32,7 +32,7 @@ export default function ContactPage() {
     email: '',
     phone: '',
     projectType: 'Full Turnkey Home Interior Package',
-    budgetRange: '₹4.5L – ₹8.5L (Executive Duplex)',
+    budgetRange: '₹5.6L – ₹8.5L (Executive Duplex)',
     timeline: 'Immediate (45-Day Turnkey Guarantee)',
     message: '',
   });
@@ -119,7 +119,7 @@ export default function ContactPage() {
           email: '',
           phone: '',
           projectType: 'Full Turnkey Home Interior Package',
-          budgetRange: '₹4.5L – ₹8.5L (Executive Duplex)',
+          budgetRange: '₹5.6L – ₹8.5L (Executive Duplex)',
           timeline: 'Immediate (45-Day Turnkey Guarantee)',
           message: '',
         });
@@ -357,8 +357,8 @@ export default function ContactPage() {
                       onChange={handleChange}
                       className="w-full bg-[#FAF7F2] border border-[#2C1E16]/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-[#2C1E16] focus:outline-none focus:border-[#9C5427] focus:bg-white transition-colors cursor-pointer"
                     >
-                      <option value="₹2.5L – ₹4.5L (Turnkey 2BHK/3BHK)">₹2.5L – ₹4.5L (Turnkey 2BHK/3BHK)</option>
-                      <option value="₹4.5L – ₹8.5L (Executive Duplex)">₹4.5L – ₹8.5L (Executive Duplex)</option>
+                      <option value="₹3.5L – ₹5.6L (Turnkey 1BHK/2BHK/3BHK)">₹3.5L – ₹5.6L (Turnkey 1BHK/2BHK/3BHK)</option>
+                      <option value="₹5.6L – ₹8.5L (Executive Duplex)">₹5.6L – ₹8.5L (Executive Duplex)</option>
                       <option value="₹8.5L – ₹15L (Luxury Villa)">₹8.5L – ₹15L (Luxury Villa)</option>
                       <option value="₹15L+ (Estate Masterpiece)">₹15L+ (Estate Masterpiece)</option>
                     </select>

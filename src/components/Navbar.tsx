@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
@@ -10,13 +10,23 @@ interface NavbarProps {
   onOpenConsultation?: () => void;
 }
 
+const normalizePath = (p: string | null) => {
+  if (!p) return '/';
+  const cleaned = p.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+};
+
 export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const pathname = usePathname();
-  const isServicesPage = pathname === '/services';
-  const isAboutPage = pathname === '/about';
-  const isProjectsPage = pathname === '/projects';
-  const isGalleryPage = pathname === '/gallery';
-  const isContactPage = pathname === '/contact';
+  const currentPath = normalizePath(pathname);
+
+  const isServicesPage = currentPath === '/services' || currentPath.startsWith('/services/');
+  const isAboutPage = currentPath === '/about' || currentPath.startsWith('/about/');
+  const isProjectsPage = currentPath === '/projects' || currentPath.startsWith('/projects/');
+  const isGalleryPage = currentPath === '/gallery' || currentPath.startsWith('/gallery/');
+  const isContactPage = currentPath === '/contact' || currentPath.startsWith('/contact/');
+  const isHomePage = currentPath === '/';
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollSection, setScrollSection] = useState('home');
@@ -33,67 +43,103 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     ? 'services'
     : scrollSection;
 
-  const effectiveScrolled = isScrolled || isServicesPage || isAboutPage || isProjectsPage || isGalleryPage || isContactPage;
+  const effectiveScrolled =
+    isScrolled ||
+    isServicesPage ||
+    isAboutPage ||
+    isProjectsPage ||
+    isGalleryPage ||
+    isContactPage;
 
-  useEffect(() => {
-    if (isContactPage || isGalleryPage || isProjectsPage || isAboutPage || isServicesPage) {
+  const updateScrollSpy = useCallback(() => {
+    if (!isHomePage) return;
+
+    const scrollY = window.scrollY;
+    setIsScrolled(scrollY > 40);
+
+    if (scrollY < 100) {
+      setScrollSection('home');
       return;
     }
 
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    // Check if user is scrolled near the bottom of the homepage
+    if (
+      window.innerHeight + scrollY >=
+      document.documentElement.scrollHeight - 80
+    ) {
+      setScrollSection('360-view');
+      return;
+    }
 
-      if (window.scrollY < 120) {
-        setScrollSection('home');
-        return;
-      }
+    // Ordered bottom-to-top so the deepest visible section passing triggerY wins
+    const sectionFlow: { id: string; navId: string }[] = [
+      { id: 'google-reviews', navId: '360-view' },
+      { id: '360-view', navId: '360-view' },
+      { id: 'testimonials-360', navId: '360-view' },
+      { id: 'spatial-showcase', navId: 'projects' },
+      { id: 'projects', navId: 'projects' },
+      { id: 'packages', navId: 'services' },
+      { id: 'services', navId: 'services' },
+      { id: 'about', navId: 'about' },
+      { id: 'home', navId: 'home' },
+    ];
 
-      // Check if user is scrolled near bottom of page
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+    const headerEl = document.getElementById('main-navigation');
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 96;
+    const triggerY = Math.min(headerHeight + 120, window.innerHeight * 0.38);
+
+    let matchedNav: string | null = null;
+    for (const item of sectionFlow) {
+      const el = document.getElementById(item.id);
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        matchedNav = item.navId;
+        break;
+      }
+    }
+
+    setScrollSection(matchedNav || 'home');
+  }, [isHomePage]);
+
+  useEffect(() => {
+    if (!isHomePage) {
+      setIsScrolled(true);
+      return;
+    }
+
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === '360-view' || hash === 'testimonials-360') {
         setScrollSection('360-view');
-        return;
+      } else if (hash === 'projects' || hash === 'spatial-showcase') {
+        setScrollSection('projects');
+      } else if (hash === 'services' || hash === 'packages') {
+        setScrollSection('services');
+      } else if (hash === 'about') {
+        setScrollSection('about');
+      } else if (hash === 'home') {
+        setScrollSection('home');
       }
-
-      // Ordered list of section IDs in page flow and their target navbar item id
-      const sectionFlow: { id: string; navId: string }[] = [
-        { id: '360-view', navId: '360-view' },
-        { id: 'testimonials-360', navId: '360-view' },
-        { id: 'spatial-showcase', navId: 'projects' },
-        { id: 'projects', navId: 'projects' },
-        { id: 'packages', navId: 'services' },
-        { id: 'services', navId: 'services' },
-        { id: 'about', navId: 'about' },
-        { id: 'home', navId: 'home' },
-      ];
-
-      // Trigger line in viewport: 260px from top (comfortably below navbar)
-      const triggerY = 260;
-      let matchedNav: string | null = null;
-
-      for (const item of sectionFlow) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= triggerY && rect.bottom > triggerY) {
-            matchedNav = item.navId;
-            break;
-          }
-        }
-      }
-
-      if (matchedNav) {
-        setScrollSection(matchedNav);
-      }
+      requestAnimationFrame(updateScrollSpy);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isServicesPage, isAboutPage, isProjectsPage, isGalleryPage, isContactPage]);
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+    window.addEventListener('resize', updateScrollSpy, { passive: true });
+    window.addEventListener('hashchange', handleHashChange);
+
+    // Run immediately and after layout settles (covers client-side nav back to /)
+    updateScrollSpy();
+    handleHashChange();
+    const timer = window.setTimeout(updateScrollSpy, 150);
+
+    return () => {
+      window.removeEventListener('scroll', updateScrollSpy);
+      window.removeEventListener('resize', updateScrollSpy);
+      window.removeEventListener('hashchange', handleHashChange);
+      window.clearTimeout(timer);
+    };
+  }, [isHomePage, updateScrollSpy]);
 
   // Primary navigation items
   const navItems = [
@@ -113,10 +159,10 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-          
           {/* Logo: Kalyan Design Studio (Transparent WebM inside solid Navbar) */}
           <Link
             href="/#home"
+            onClick={() => isHomePage && setScrollSection('home')}
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
@@ -131,7 +177,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             </div>
           </Link>
 
-          {/* Center Navigation Links: Home, Services, Projects, Blog, Contact */}
+          {/* Center Navigation Links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center md:space-x-4 lg:space-x-6 xl:space-x-8 text-xs lg:text-sm font-semibold tracking-wide uppercase"
@@ -142,6 +188,12 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                 <Link
                   key={item.name}
                   href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => {
+                    if (isHomePage && (item.id === 'home' || item.id === '360-view')) {
+                      setScrollSection(item.id);
+                    }
+                  }}
                   className={`relative py-1 transition-all duration-200 ${
                     isActive
                       ? 'text-[#9C5427] font-bold'
@@ -149,9 +201,11 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   }`}
                 >
                   <span>{item.name}</span>
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#9C5427] transition-all" />
-                  )}
+                  <span
+                    className={`absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#9C5427] transition-all duration-200 origin-center ${
+                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                    }`}
+                  />
                 </Link>
               );
             })}
@@ -159,8 +213,6 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
 
           {/* Right Action: Quick Site Visit CTA + Mobile Toggle */}
           <div className="flex items-center space-x-3 sm:space-x-4 flex-shrink-0">
-            
-            {/* Quick Contact / Schedule Free Site Visit Pill CTA */}
             <Link
               href="/contact"
               onClick={(e) => {
@@ -175,8 +227,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
 
-            {/* Mobile Toggle Button (< md) */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg transition-colors focus:outline-none text-[#1A1815] hover:text-[#9C5427]"
               aria-label="Toggle Navigation Menu"
@@ -184,7 +236,6 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
         </div>
       </div>
 
@@ -192,19 +243,38 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#FAF8F5] border-t border-[#1A1815]/10 mt-3 px-6 py-6 transition-all duration-300 animate-in fade-in slide-in-from-top-4 shadow-2xl">
           <div className="flex flex-col space-y-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between text-base font-bold text-[#1A1815] py-2.5 border-b border-[#1A1815]/6 hover:text-[#9C5427] uppercase tracking-wide"
-              >
-                <span>{item.name}</span>
-                <ArrowUpRight className="w-4 h-4 opacity-50" />
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (isHomePage && (item.id === 'home' || item.id === '360-view')) {
+                      setScrollSection(item.id);
+                    }
+                  }}
+                  className={`flex items-center justify-between text-base font-bold py-2.5 border-b border-[#1A1815]/6 uppercase tracking-wide transition-colors ${
+                    isActive
+                      ? 'text-[#9C5427]'
+                      : 'text-[#1A1815] hover:text-[#9C5427]'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    {isActive && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#9C5427]" />
+                    )}
+                    <span>{item.name}</span>
+                  </span>
+                  <ArrowUpRight
+                    className={`w-4 h-4 ${isActive ? 'opacity-100 text-[#9C5427]' : 'opacity-50'}`}
+                  />
+                </Link>
+              );
+            })}
 
-            {/* Mobile Estimate Button */}
             <div className="pt-2">
               <Link
                 href="/contact"
