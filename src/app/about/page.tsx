@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -15,7 +16,14 @@ import {
   Compass, 
   PhoneCall, 
   Sparkles,
-  Award
+  Award,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Ruler,
+  Users,
+  MessageSquareText
 } from 'lucide-react';
 
 // Smooth counting animation when page is loaded / refreshed
@@ -111,6 +119,73 @@ export default function AboutPage() {
     },
   ];
 
+  const [activePosterIdx, setActivePosterIdx] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const siteStories = [
+    {
+      step: '01',
+      eyebrow: 'On-Site Vision & Review',
+      title: 'Ideas Discussed. Spaces Designed.',
+      image: '/images/kalyan/team/site-ideas-discussed.jpg',
+      alt: 'Kalyan Design Studio team reviewing architectural plans on-site with a tablet',
+      description:
+        'Before execution begins, our designers meet right inside the raw space to review 3D plans, refine sightlines, and align every finish with how your family actually lives.',
+      highlights: ['Discuss client vision on-site', 'Review technical details', 'Plan seamless execution'],
+      icon: <MessageSquareText className="w-4 h-4 text-[#9C5427]" />,
+    },
+    {
+      step: '02',
+      eyebrow: 'Interdisciplinary Huddle',
+      title: 'Group Discussion. Clear Details. Better Execution.',
+      image: '/images/kalyan/team/site-group-discussion.jpg',
+      alt: 'Kalyan Design Studio architects and designers collaborating during an on-site group discussion',
+      description:
+        'Great interiors are built on conversations. Our design, civil, and site execution teams coordinate directly on the floor — noting every corner, lighting point, and practical requirement in real time.',
+      highlights: ['Aligned team walkthroughs', 'Zero miscommunication', 'Real-time detail logging'],
+      icon: <Users className="w-4 h-4 text-[#9C5427]" />,
+    },
+    {
+      step: '03',
+      eyebrow: 'Precision Engineering',
+      title: 'Measure Right. Design Better. Build Perfect.',
+      image: '/images/kalyan/team/site-measure-right.jpg',
+      alt: 'Kalyan Design Studio team taking precise measurements on-site',
+      description:
+        'Every modular kitchen, floor-to-ceiling wardrobe, and acoustic ceiling starts with verified millimeter-accurate site measurements — eliminating guesswork between CAD drawings and final handover.',
+      highlights: ['Verified on-site dimensions', 'Factory-ready accuracy', 'Clean turnkey handover'],
+      icon: <Ruler className="w-4 h-4 text-[#9C5427]" />,
+    },
+  ];
+
+  useEffect(() => {
+    if (activePosterIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActivePosterIdx(null);
+      if (e.key === 'ArrowLeft') {
+        setActivePosterIdx((prev) =>
+          prev === null ? null : (prev - 1 + siteStories.length) % siteStories.length
+        );
+      }
+      if (e.key === 'ArrowRight') {
+        setActivePosterIdx((prev) =>
+          prev === null ? null : (prev + 1) % siteStories.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activePosterIdx, siteStories.length]);
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#2C1E16] flex flex-col font-sans select-none">
       
@@ -196,7 +271,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* Signature & Studio Mark */}
-                <div className="pt-6 mt-6 border-t border-[#2C1E16]/10 flex items-center justify-between">
+                <div className="pt-6 mt-6 border-t border-[#2C1E16]/10 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] uppercase tracking-widest text-[#7D6858] font-medium block">
                       Design Studio
@@ -206,24 +281,106 @@ export default function AboutPage() {
                     </span>
                   </div>
 
-                  {/* Elegant Artistic Signature Flourish */}
+                  {/* Authentic Founder Signature */}
                   <div className="relative flex items-center">
-                    <svg 
-                      className="w-28 sm:w-32 h-10 text-[#2C1E16]/80 fill-none stroke-current" 
-                      viewBox="0 0 160 50" 
-                      strokeWidth="2.2" 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M15 38 C 22 15, 30 8, 38 25 C 42 35, 48 40, 56 26 C 62 16, 68 20, 74 28 C 80 36, 85 30, 92 22 C 98 14, 108 20, 116 30 C 122 38, 134 32, 146 24 M 30 38 Q 85 46 150 28" />
-                    </svg>
+                    <img
+                      src="/images/kalyan/branding/founder-signature.png"
+                      alt="Debakalyan Mohanty signature"
+                      className="h-16 sm:h-20 md:h-24 w-auto max-w-[180px] sm:max-w-[230px] object-contain opacity-95 select-none pointer-events-none"
+                    />
                   </div>
                 </div>
               </div>
 
             </div>
           </div>
+
+          {/* =============================================================== */}
+          {/* 4. ON-SITE COLLABORATION & PRECISION EDITORIAL SHOWCASE          */}
+          {/* =============================================================== */}
+          <section id="on-site-process" className="mb-20 sm:mb-28 scroll-mt-28">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12">
+              <div className="max-w-3xl">
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="w-8 h-[1.5px] bg-[#9C5427]" />
+                  <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#9C5427]">
+                    BEHIND THE SCENES &bull; ON-SITE EXCELLENCE
+                  </span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase text-[#2C1E16] tracking-[-0.02em] leading-[1.06]">
+                  FROM CONVERSATIONS &amp; MEASUREMENTS TO DREAM SPACES.
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-[15px] text-[#5C534A] leading-relaxed max-w-md">
+                Every home and commercial project we deliver begins on the bare floor — with honest listening, coordinated team huddles, and exact millimeter measurements before fabrication ever starts.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 items-start">
+              {siteStories.map((story, idx) => (
+                <article
+                  key={story.step}
+                  className={`group bg-white rounded-[28px] border border-[#2C1E16]/10 shadow-[0_12px_36px_rgba(44,30,22,0.06)] hover:shadow-[0_24px_56px_rgba(44,30,22,0.14)] transition-all duration-500 overflow-hidden hover:-translate-y-1.5 ${
+                    idx === 1 ? 'md:mt-8' : ''
+                  }`}
+                >
+                  {/* Crisp Full 3:4 Portrait Poster Frame (Zero Cropping!) */}
+                  <div
+                    onClick={() => setActivePosterIdx(idx)}
+                    className="relative w-full aspect-[3/4] bg-[#2C1E16] p-2 pb-0 overflow-hidden cursor-pointer"
+                  >
+                    <div className="relative w-full h-full rounded-t-[20px] overflow-hidden bg-[#1A1815]">
+                      <img
+                        src={story.image}
+                        alt={story.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 hover:bg-[#9C5427] text-white backdrop-blur-md flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+                      >
+                        <Maximize2 className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Editorial Narrative Footer */}
+                  <div className="p-6 sm:p-7 space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] font-bold text-[#9C5427]">
+                        {story.icon}
+                        <span>{story.eyebrow}</span>
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#7D6858]">
+                        {story.step}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-black uppercase tracking-tight text-[#2C1E16] leading-snug group-hover:text-[#9C5427] transition-colors">
+                      {story.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-[#5C534A] leading-relaxed">
+                      {story.description}
+                    </p>
+
+                    <div className="pt-3 border-t border-[#2C1E16]/8 flex flex-wrap gap-1.5">
+                      {story.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#2C1E16]/8 text-[10px] font-semibold text-[#2C1E16] tracking-wide"
+                        >
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
           {/* =============================================================== */}
           {/* 5. PROVEN 4-STEP METHODOLOGY (EXACT FROM OFFICIAL SITE)          */}
@@ -356,6 +513,83 @@ export default function AboutPage() {
 
         </div>
       </main>
+
+      {/* Fullscreen Lightbox for On-Site Team Posters */}
+      {mounted &&
+        activePosterIdx !== null &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
+            onClick={() => setActivePosterIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={siteStories[activePosterIdx].title}
+          >
+            <div
+              className="relative w-full max-w-4xl max-h-[94vh] overflow-y-auto bg-white rounded-[24px] sm:rounded-[28px] shadow-2xl border border-[#2C1E16]/10 text-[#2C1E16]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-5 py-3.5 bg-white/95 backdrop-blur-md border-b border-[#2C1E16]/10">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#9C5427] block">
+                    {siteStories[activePosterIdx].eyebrow} &bull; {activePosterIdx + 1} / {siteStories.length}
+                  </span>
+                  <h3 className="text-sm sm:text-lg font-black uppercase tracking-tight text-[#2C1E16] truncate">
+                    {siteStories[activePosterIdx].title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePosterIdx(null)}
+                  aria-label="Close poster preview"
+                  className="w-9 h-9 rounded-full bg-[#2C1E16] hover:bg-[#9C5427] text-white flex items-center justify-center transition-colors cursor-pointer flex-shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="relative w-full bg-[#171512] flex items-center justify-center p-3 sm:p-5">
+                <img
+                  src={siteStories[activePosterIdx].image}
+                  alt={siteStories[activePosterIdx].alt}
+                  className="max-h-[70vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+                />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePosterIdx((prev) =>
+                      prev === null ? null : (prev - 1 + siteStories.length) % siteStories.length
+                    )
+                  }
+                  aria-label="Previous poster"
+                  className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#9C5427] text-[#1A1815] hover:text-white flex items-center justify-center shadow-lg cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePosterIdx((prev) =>
+                      prev === null ? null : (prev + 1) % siteStories.length
+                    )
+                  }
+                  aria-label="Next poster"
+                  className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#9C5427] text-[#1A1815] hover:text-white flex items-center justify-center shadow-lg cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-5 sm:p-6 bg-[#FAF7F2]">
+                <p className="text-xs sm:text-sm text-[#5C534A] leading-relaxed">
+                  {siteStories[activePosterIdx].description}
+                </p>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* 9. Global Footer */}
       <Footer />
