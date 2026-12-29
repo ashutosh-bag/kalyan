@@ -109,7 +109,7 @@ export default function AboutSection() {
             </p>
 
             {/* Signature Flourish */}
-            <div className="pt-4 flex items-center justify-between border-t border-[#2C1E16]/10">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#2C1E16]/10">
               <div>
                 <span className="text-[10px] uppercase tracking-widest text-[#7D6858] font-bold block">
                   Founder&apos;s Signature
@@ -119,17 +119,12 @@ export default function AboutSection() {
                 </span>
               </div>
 
-              <div className="relative flex items-center pr-2">
-                <svg 
-                  className="w-32 sm:w-36 h-10 text-[#2C1E16]/80 fill-none stroke-current" 
-                  viewBox="0 0 160 50" 
-                  strokeWidth="2.2" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 38 C 22 15, 30 8, 38 25 C 42 35, 48 40, 56 26 C 62 16, 68 20, 74 28 C 80 36, 85 30, 92 22 C 98 14, 108 20, 116 30 C 122 38, 134 32, 146 24 M 30 38 Q 85 46 150 28" />
-                </svg>
+              <div className="relative flex items-center pr-1 sm:pr-2">
+                <img
+                  src="/images/kalyan/branding/founder-signature.png"
+                  alt="Debakalyan Mohanty signature"
+                  className="h-20 sm:h-24 md:h-28 w-auto max-w-[220px] sm:max-w-[290px] md:max-w-[330px] object-contain opacity-95 select-none pointer-events-none"
+                />
               </div>
             </div>
 
