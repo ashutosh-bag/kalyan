@@ -943,6 +943,24 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   { id: 26, image: '/images/kalyan/gallery/photo26.png', title: 'Guest Suite Powder Room', category: 'residential' },
   { id: 27, image: '/images/kalyan/gallery/photo27.png', title: 'Terrace Lounge & Sitting Area', category: 'residential' },
   { id: 28, image: '/images/kalyan/gallery/photo28.png', title: 'Modern Puja Room Mandir Design', category: 'residential' },
+  // Recent Commercial, Corporate & Showroom Works (Deduplicated)
+  { id: 29, image: '/images/recent/PHOTO-2026-11-18-12-56-30.jpeg', title: 'Birla Tyres Reception & Client Lounge', category: 'commercial' },
+  { id: 30, image: '/images/recent/046913d2-f468-4584-a599-70f829bd815e.jpeg', title: 'Birla Tyres Showroom Lounge & Tyre Display', category: 'commercial' },
+  { id: 31, image: '/images/recent/c802d1bf-3c5f-4b61-9657-63ad4d6b6201.jpeg', title: 'Birla Tyres Feature Wall — Backlit Tyre Displays', category: 'commercial' },
+  { id: 32, image: encodeURI('/images/recent/13dd881a-c711-482b-a5af-92931ac2d090 (1).jpeg'), title: 'Executive Director Cabin — Teak Panelling & Lounge', category: 'commercial' },
+  { id: 33, image: encodeURI('/images/recent/54649b92-676e-40e3-bc61-dee03105c084 (1).jpeg'), title: 'Wide Executive Suite — Dual Credenza & Cove Ceiling', category: 'commercial' },
+  { id: 34, image: '/images/recent/478ba5a1-29c7-40e2-98ad-cf152725e244.jpeg', title: 'Managing Director Cabin — Marble Desk & Accent Wall', category: 'commercial' },
+  { id: 35, image: '/images/recent/c106aa04-0467-4a39-87fc-e0eb29e69d66.jpeg', title: 'Executive Office — Fluted Divider & Marble Desk', category: 'commercial' },
+  { id: 36, image: '/images/recent/f8125287-268f-4555-8824-4cd56582e29a.jpeg', title: 'Senior Director Desk — Wood & Marble Partition Wall', category: 'commercial' },
+  { id: 37, image: '/images/recent/95a433ed-4f59-4a57-8390-c90ae3b827d0.jpeg', title: 'Contemporary Cabin — Custom Artwork & Bookshelf', category: 'commercial' },
+  { id: 38, image: encodeURI('/images/recent/2738332c-b041-44fe-a0a4-32013dd8d34e (1).jpeg'), title: 'Executive Cabin Waiting Lounge & Cove Ceiling', category: 'commercial' },
+  { id: 39, image: '/images/recent/22c11cdc-fdf9-4a4a-b2af-4a2836d2943a.jpeg', title: 'Corporate Boardroom — Fluted Acoustic Walls & Walnut Table', category: 'commercial' },
+  { id: 40, image: encodeURI('/images/recent/88c824ce-4109-4aa0-9c81-6e8c7ffc3217 (1).jpeg'), title: 'Conference Room — Linear LED Profile & AV Display Wall', category: 'commercial' },
+  { id: 41, image: encodeURI('/images/recent/9d6138b9-72b6-4bf7-9870-00bc8cd0d408 (1).jpeg'), title: 'Boardroom Perspective — 10-Seater Walnut Conference Table', category: 'commercial' },
+  { id: 42, image: '/images/recent/4397e08d-b2ce-4b5b-88a0-afc1379e3efb.jpeg', title: 'Minimal Fluted Boardroom Backdrop & Recessed Lighting', category: 'commercial' },
+  { id: 43, image: '/images/recent/PHOTO-2026-11-17-15-25-55.jpeg', title: 'Compact Office Pantry — Warm Timber Cabinetry', category: 'commercial' },
+  { id: 44, image: encodeURI('/images/recent/PHOTO-2026-11-17-15-25-55 2.jpeg'), title: 'Modern Oak Pantry — Entry & Under-Cabinet Lighting', category: 'commercial' },
+  { id: 45, image: '/images/recent/PHOTO-2026-11-17-15-26-59.jpeg', title: 'L-Shaped Oak Pantry & Coffee Station Corner', category: 'commercial' },
 ];
 
 export const INTERIOR_PACKAGES: InteriorPackage[] = [

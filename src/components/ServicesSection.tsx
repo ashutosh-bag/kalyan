@@ -116,7 +116,7 @@ export default function ServicesSection() {
             }`}
           >
             <HomeIcon className="w-4 h-4" />
-            <span>Residential Interior</span>
+            <span>Residential Interior Services</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 activeDivision === 'residential'
@@ -138,7 +138,7 @@ export default function ServicesSection() {
             }`}
           >
             <Building2 className="w-4 h-4" />
-            <span>Commercial Interior</span>
+            <span>Commercial Interior Services</span>
             <span
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 activeDivision === 'commercial'

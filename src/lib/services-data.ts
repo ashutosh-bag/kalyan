@@ -68,7 +68,7 @@ export const SERVICE_DIVISIONS: {
   {
     id: 'residential',
     number: '01',
-    title: 'Residential Interior',
+    title: 'Residential Interior Services',
     subtitle: 'Homes, Villas, Apartments & Turnkey Living Spaces',
     description:
       'Complete home interior solutions — from modular kitchens, living rooms, bedrooms, and bathrooms to front elevations, 2D/3D core house planning, and designer false ceilings.',
@@ -76,7 +76,7 @@ export const SERVICE_DIVISIONS: {
   {
     id: 'commercial',
     number: '02',
-    title: 'Commercial Interior',
+    title: 'Commercial Interior Services',
     subtitle: 'Hospitality, Wellness, Workspaces, Institutions & Retail',
     description:
       'Brand-focused commercial spaces engineered for workflow, durability, and memorable customer experiences — covering restaurants, spas, salons, schools, industrial facilities, hotels, offices, hospitals, and showrooms.',
@@ -91,7 +91,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-modular-kitchen',
     slug: 'modular-kitchen-design',
     division: 'residential',
-    title: 'Modular Kitchen',
+    title: 'Modular Kitchen Services',
     shortTitle: 'Modular Kitchen',
     subtitle: 'Ergonomic Culinary Centers & Smart Storage',
     description:
@@ -149,7 +149,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-living-room',
     slug: 'living-room-design',
     division: 'residential',
-    title: 'Living Room',
+    title: 'Living Room Services',
     shortTitle: 'Living Room',
     subtitle: 'Signature Lounges, TV Units & Open Dining Flows',
     description:
@@ -201,7 +201,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-bedroom',
     slug: 'bedroom-design',
     division: 'residential',
-    title: 'Bedroom',
+    title: 'Bedroom Services',
     shortTitle: 'Bedroom',
     subtitle: 'Restful Master Suites, Wardrobes & Study Nooks',
     description:
@@ -253,7 +253,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-bathroom',
     slug: 'bathroom-design',
     division: 'residential',
-    title: 'Bathroom',
+    title: 'Bathroom Services',
     shortTitle: 'Bathroom',
     subtitle: 'Spa-Inspired Wet/Dry Zones & Modern Vanities',
     description:
@@ -305,7 +305,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-front-elevation',
     slug: 'front-elevation-design',
     division: 'residential',
-    title: 'Front Elevation',
+    title: 'Front Elevation Services',
     shortTitle: 'Front Elevation',
     subtitle: 'Striking Architectural Facades & Exterior 3D Views',
     description:
@@ -363,8 +363,8 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-core-house',
     slug: 'core-house-design',
     division: 'residential',
-    title: 'Core House',
-    shortTitle: 'Core House',
+    title: 'Core House Services',
+    shortTitle: 'Core House Services',
     subtitle: '2D Architectural Layouts & 3D Isometric Cutaways',
     description:
       'Complete structural and spatial planning — combining Vastu-aligned 2D floor plans, dimensioned CAD blueprints, and photorealistic 3D cutaway house layouts.',
@@ -403,7 +403,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-false-ceiling',
     slug: 'false-ceiling-design',
     division: 'residential',
-    title: 'False Ceiling',
+    title: 'False Ceiling Services',
     shortTitle: 'False Ceiling',
     subtitle: 'Gypsum, Timber Slatted & Ambient Cove Systems',
     description:
@@ -414,22 +414,34 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     badge: 'Multiple Styles',
     media: [
       {
+        src: '/images/services/false-ceiling/ceiling-bedroom-curved-led.jpg',
+        alt: 'Curved tray gypsum false ceiling with recessed linear LED profiles, perimeter glow, and warm cove lighting above bedroom',
+        caption: 'Curved Tray Gypsum Ceiling with Linear LED Profiles',
+        type: 'Completed Photo',
+      },
+      {
         src: '/images/ourprojects/hotel-white-sand/interior-5.jpg',
         alt: 'High-resolution coffered white gypsum ceiling with timber louvers and crystal chandeliers',
         caption: 'Coffered Gypsum Ceiling, Timber Louvers & Chandeliers',
         type: 'Completed Photo',
       },
       {
-        src: '/images/services/living-room/living-hero-tv-wall.jpg',
-        alt: 'Warm recessed cove false ceiling with perimeter LED lighting in modern living room',
-        caption: 'Perimeter Warm Cove & Recessed LED Living Ceiling',
+        src: '/images/services/false-ceiling/ceiling-living-chandelier-cove.jpg',
+        alt: 'Rounded cove false ceiling with tiered crystal chandelier, ceiling fan, and recessed warm downlights in living hall',
+        caption: 'Rounded Cove Ceiling with Tiered Crystal Chandelier',
         type: 'Completed Photo',
       },
       {
-        src: encodeURI('/images/ourprojects/KORAPUT HOTEL PROJECT 3D/extracted/img-24.jpg'),
-        alt: 'Modern recessed linear profile ceiling above master suite bedroom',
-        caption: 'Linear Profile & Timber-Framed Bedroom Ceiling',
-        type: '3D Render',
+        src: '/images/services/false-ceiling/ceiling-kitchen-cove.jpg',
+        alt: 'Minimal recessed rectangular cove false ceiling with warm perimeter LED lighting above sage green modular kitchen',
+        caption: 'Recessed Warm Cove Ceiling for Modular Kitchen',
+        type: 'Completed Photo',
+      },
+      {
+        src: '/images/services/false-ceiling/ceiling-brass-trim-cove.jpg',
+        alt: 'Curved gypsum false ceiling featuring brushed brass inner trim, warm indirect cove glow, and wooden ceiling fan',
+        caption: 'Curved Cove Ceiling with Brushed Brass Trim',
+        type: 'Completed Photo',
       },
       {
         src: '/images/services/hd/ceiling-geometric-led-hd.jpg',
@@ -459,7 +471,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-restaurant',
     slug: 'restaurant-interior-design',
     division: 'commercial',
-    title: 'Restaurant Interior',
+    title: 'Restaurant Interior Services',
     shortTitle: 'Restaurant Interior',
     subtitle: 'Dining Halls, Cafés, Private Dining & Rooftops',
     description:
@@ -467,7 +479,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     fullDescription:
       'From lush ceiling-hung botanical dining rooms and specialty coffee bars to dramatic fine-dining halls and evening rooftop lounges, we design hospitality interiors where lighting, acoustics, and brand storytelling turn every meal into an experience.',
     timeline: '30 – 55 Days Turnkey',
-    badge: '5 Multi-Zone Views',
+    badge: '12 Multi-Zone Views',
     media: [
       {
         src: '/images/services/restaurant/restaurant-main-hall.jpg',
@@ -494,10 +506,52 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
         type: 'Cafe View',
       },
       {
-        src: '/images/services/hd/restaurant-cafe-counter-hd.jpg',
-        alt: 'Warm artisanal café bar counter with hanging Edison lamps',
-        caption: 'Artisanal Café Counter & Display Bar',
+        src: '/images/services/restaurant/cafe-dining-arches-main.jpg',
+        alt: 'Completed boutique café dining hall with backlit jazz art arches, ribbed timber wall, patterned geometric tiles, and floral pendant lamps',
+        caption: 'Boutique Dining Hall — Backlit Art Arches & Patterned Tile Floor',
+        type: 'Completed Photo',
+      },
+      {
+        src: '/images/services/restaurant/cafe-dining-arch-wall.jpg',
+        alt: 'Completed restaurant interior featuring backlit curved arch wall, coffered ceiling panel, brass chandelier, and marble-top tables',
+        caption: 'Feature Arch Wall, Coffered Ceiling & Marble Dining Tables',
+        type: 'Dining View',
+      },
+      {
+        src: '/images/services/restaurant/cafe-booth-art-arches.jpg',
+        alt: 'Cozy upholstered booth seating beside twin illuminated mural arches and patterned accent chairs',
+        caption: 'Twin Backlit Mural Arches & Booth Seating Zone',
+        type: 'Dining View',
+      },
+      {
+        src: '/images/services/restaurant/cafe-jazz-wall-perspective.jpg',
+        alt: 'Side perspective of jazz silhouette backlit arch, fluted wood paneling, linear LED ceiling profile, and marble café tables',
+        caption: 'Jazz Mural Alcove, Fluted Timber Panel & Linear Lighting',
         type: 'Cafe View',
+      },
+      {
+        src: '/images/services/restaurant/covered-corridor-mural-dining.jpg',
+        alt: 'Covered outdoor restaurant dining gallery with hand-painted food mural, patterned porcelain tiles, and warm pendant lights',
+        caption: 'Covered Semi-Outdoor Dining Corridor & Custom Mural Wall',
+        type: 'Dining View',
+      },
+      {
+        src: '/images/services/restaurant/outdoor-courtyard-walkway.jpg',
+        alt: 'Illuminated stone-paved restaurant walkway linking outdoor dining area to warm indoor hall under evening sky',
+        caption: 'Evening Courtyard Walkway & Ambient String Lighting',
+        type: 'Completed Photo',
+      },
+      {
+        src: '/images/services/restaurant/outdoor-courtyard-seating.jpg',
+        alt: 'Open-air evening restaurant courtyard with exposed brick kitchen kiosk and warm fairy string lights',
+        caption: 'Open-Air Courtyard Seating & Brick Serving Kiosk',
+        type: 'Rooftop View',
+      },
+      {
+        src: '/images/services/restaurant/outdoor-entrance-string-lights.jpg',
+        alt: 'Evening entrance view of outdoor garden restaurant seating illuminated by overhead canopy of warm string lights',
+        caption: 'Outdoor Garden Dining Entrance & Fairy Light Canopy',
+        type: 'Rooftop View',
       },
     ],
     highlights: [
@@ -517,7 +571,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-spa',
     slug: 'spa-interior-design',
     division: 'commercial',
-    title: 'Spa Interior',
+    title: 'Spa Interior Services',
     shortTitle: 'Spa Interior',
     subtitle: 'Tranquil Therapy Suites, Pedicure & Wellness Zones',
     description:
@@ -563,7 +617,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-salon',
     slug: 'salon-interior-design',
     division: 'commercial',
-    title: 'Salon Interior',
+    title: 'Salon Interior Services',
     shortTitle: 'Salon Interior',
     subtitle: 'Luxury Parlours, Styling Stations & Manicure Bars',
     description:
@@ -615,7 +669,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-school',
     slug: 'school-interior-design',
     division: 'commercial',
-    title: 'School Interior',
+    title: 'School Interior Services',
     shortTitle: 'School Interior',
     subtitle: 'Classrooms, Libraries & 3D Campus Wing Planning',
     description:
@@ -661,7 +715,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-industrial',
     slug: 'industrial-interior-design',
     division: 'commercial',
-    title: 'Industrial Interior',
+    title: 'Industrial Interior Services',
     shortTitle: 'Industrial Interior',
     subtitle: 'Loft Studios, Mezzanines & Experience Centers',
     description:
@@ -707,7 +761,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-hotel',
     slug: 'hotel-interior-design',
     division: 'commercial',
-    title: 'Hotel Interior',
+    title: 'Hotel Interior Services',
     shortTitle: 'Hotel Interior',
     subtitle: 'Receptions, Lobby Lounges, Suites & 3D Elevations',
     description:
@@ -765,7 +819,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-office',
     slug: 'office-interior-design',
     division: 'commercial',
-    title: 'Office Interior',
+    title: 'Office Interior Services',
     shortTitle: 'Office Interior',
     subtitle: 'Corporate Receptions, Cabins & Open Workstations',
     description:
@@ -823,7 +877,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-hospital',
     slug: 'hospital-clinic-interior-design',
     division: 'commercial',
-    title: 'Hospital & Clinic Interior',
+    title: 'Hospital & Clinic Interior Services',
     shortTitle: 'Hospital & Clinic',
     subtitle: 'Receptions, OPD Rooms, Patient Suites & Pharmacies',
     description:
@@ -869,7 +923,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-showroom',
     slug: 'showroom-retail-interior-design',
     division: 'commercial',
-    title: 'Showroom & Retail Interior',
+    title: 'Showroom & Retail Interior Services',
     shortTitle: 'Showroom & Retail',
     subtitle: 'Car, Bike, Jewellery & Concept Store Displays',
     description:
@@ -993,19 +1047,19 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'pillar-residential',
     number: '01',
     title: 'Residential',
-    accentWord: 'Interior',
+    accentWord: 'Interior Services',
     icon: 'home',
     image: '/images/services/living-room/living-hero-tv-wall.jpg',
     imageAlt: 'Residential living room interior by Kalyan Design Studio',
     items: [
-      'Living Room',
-      'Bedroom',
+      'Living Room Services',
+      'Bedroom Services',
       'Modular & Custom Kitchens',
-      'Bathroom & Wash Area',
+      'Bathroom & Wash Area Services',
       'Dining Spaces',
-      'Balcony & Terrace',
-      'Front Elevation',
-      'Core House (2D/3D)',
+      'Balcony & Terrace Services',
+      'Front Elevation Services',
+      'Core House Services (2D/3D)',
       'False Ceiling & Lighting',
       'Wardrobes & Storage Solutions',
     ],
@@ -1015,7 +1069,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'pillar-commercial',
     number: '02',
     title: 'Commercial',
-    accentWord: 'Interior',
+    accentWord: 'Interior Services',
     icon: 'building',
     image: '/images/services/salon/salon-avenr-main.jpg',
     imageAlt: 'Commercial salon and retail interior by Kalyan Design Studio',

@@ -67,7 +67,7 @@ export default function ServicesPage() {
     name: '',
     phone: '',
     email: '',
-    service: 'Modular Kitchen',
+    service: 'Modular Kitchen Services',
     location: 'Bhubaneswar',
     message: '',
   });
@@ -107,7 +107,7 @@ export default function ServicesPage() {
           name: '',
           phone: '',
           email: '',
-          service: 'Modular Kitchen',
+          service: 'Modular Kitchen Services',
           location: 'Bhubaneswar',
           message: '',
         });
@@ -719,14 +719,14 @@ export default function ServicesPage() {
                           }
                           className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#2C1E16]/15 text-sm focus:outline-none focus:border-[#9C5427] transition-colors"
                         >
-                          <optgroup label="1. Residential Interior">
+                          <optgroup label="1. Residential Interior Services">
                             {RESIDENTIAL_SERVICES.map((s) => (
                               <option key={s.id} value={s.title}>
                                 {s.title}
                               </option>
                             ))}
                           </optgroup>
-                          <optgroup label="2. Commercial Interior">
+                          <optgroup label="2. Commercial Interior Services">
                             {COMMERCIAL_SERVICES.map((s) => (
                               <option key={s.id} value={s.title}>
                                 {s.title}

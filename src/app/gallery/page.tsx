@@ -252,11 +252,21 @@ export default function GalleryPage() {
     setModalImageIndex((prev) => (prev - 1 + lightboxImagesList.length) % lightboxImagesList.length);
   };
 
-  // Full photographic archive combining all project photos + studio archive snapshots (deduplicated)
+  // Full photographic archive combining newest recent photos + all project photos + studio archive snapshots (deduplicated)
   const allArchivePhotos = useMemo(() => {
     const seen = new Set<string>();
     const combined: GalleryPhoto[] = [];
     let nextId = 1;
+
+    // Show newest recent uploads first so they are immediately visible in the archive
+    for (const photo of GALLERY_PHOTOS.filter((p) => p.image.startsWith('/images/recent/'))) {
+      if (seen.has(photo.image)) continue;
+      seen.add(photo.image);
+      combined.push({
+        ...photo,
+        id: nextId++,
+      });
+    }
 
     for (const proj of PROJECTS) {
       for (const imgUrl of getAllProjectPhotos(proj)) {
@@ -878,6 +888,16 @@ export default function GalleryPage() {
               >
                 Residences &amp; Suites
               </button>
+              <button
+                onClick={() => setStreamCategory('commercial')}
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  streamCategory === 'commercial'
+                    ? 'bg-[#9C5427] text-white shadow-xs'
+                    : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
+                }`}
+              >
+                Commercial &amp; Offices
+              </button>
             </div>
           </div>
 
@@ -894,6 +914,7 @@ export default function GalleryPage() {
                   alt={photo.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-108"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-end text-white">
                   <span className="text-[9px] uppercase tracking-widest font-semibold text-[#B86835]">
