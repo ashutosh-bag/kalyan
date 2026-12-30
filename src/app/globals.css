@@ -107,7 +107,7 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 p, span, h1, h2, h3, h4, h5, h6, button, input, textarea, select {

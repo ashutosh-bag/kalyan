@@ -27,6 +27,130 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
+// Smooth animated counter triggered on load/refresh (and once visible if scrolled down after refresh)
+function AnimatedMetric({
+  target,
+  suffix = '',
+  formatComma = false,
+  duration = 1800,
+}: {
+  target: number;
+  suffix?: string;
+  formatComma?: boolean;
+  duration?: number;
+}) {
+  const [value, setValue] = useState(0);
+  const [started, setStarted] = useState(false);
+  const spanRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setStarted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+    let rafId = 0;
+    let startTs: number | null = null;
+    const step = (ts: number) => {
+      if (startTs === null) startTs = ts;
+      const progress = Math.min((ts - startTs) / duration, 1);
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setValue(Math.round(ease * target));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setValue(target);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [started, target, duration]);
+
+  const formatted = formatComma ? value.toLocaleString('en-US') : String(value);
+  return (
+    <span ref={spanRef} className="tabular-nums">
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
+function AnimatedRangeMetric({
+  minTarget,
+  maxTarget,
+  duration = 1800,
+}: {
+  minTarget: number;
+  maxTarget: number;
+  duration?: number;
+}) {
+  const [vals, setVals] = useState({ min: 0, max: 0 });
+  const [started, setStarted] = useState(false);
+  const spanRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setStarted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+    let rafId = 0;
+    let startTs: number | null = null;
+    const step = (ts: number) => {
+      if (startTs === null) startTs = ts;
+      const progress = Math.min((ts - startTs) / duration, 1);
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setVals({
+        min: Math.round(ease * minTarget),
+        max: Math.round(ease * maxTarget),
+      });
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setVals({ min: minTarget, max: maxTarget });
+      }
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [started, minTarget, maxTarget, duration]);
+
+  return (
+    <span ref={spanRef} className="tabular-nums">
+      {vals.min}–{vals.max}
+    </span>
+  );
+}
+
 // Ordered landing projects: front-elevation projects first, then interior-only projects by folder name
 const LANDING_PROJECT_ORDER = [
   'kyn-proj-hotel-white-sand',
@@ -222,7 +346,7 @@ export default function ProjectsSection() {
           <div className="flex items-center gap-2.5">
             <span className="w-7 h-[1.5px] bg-[#9C5427]" />
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-[#9C5427]">
-              Curated Portfolio Archive
+              Our Projects Archive
             </span>
           </div>
           <span className="text-[11px] uppercase tracking-[0.2em] text-[#68625A] font-medium">
@@ -279,19 +403,27 @@ export default function ProjectsSection() {
         {/* Minimal Architectural Ledger Ribbon */}
         <div className="grid grid-cols-2 md:grid-cols-4 border-y border-[#1A1815]/10 divide-y md:divide-y-0 md:divide-x divide-[#1A1815]/10 mb-8 bg-white/50">
           <div className="py-4 px-4 sm:px-6">
-            <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">46,000+</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">
+              <AnimatedMetric target={46000} suffix="+" formatComma />
+            </div>
             <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Sq. Ft. Transformed</div>
           </div>
           <div className="py-4 px-4 sm:px-6">
-            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">100%</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">
+              <AnimatedMetric target={100} suffix="%" />
+            </div>
             <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Turnkey Execution</div>
           </div>
           <div className="py-4 px-4 sm:px-6">
-            <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">10-Year</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">
+              <AnimatedMetric target={10} suffix="-Year" />
+            </div>
             <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Carcass Warranty</div>
           </div>
           <div className="py-4 px-4 sm:px-6">
-            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">45–90</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">
+              <AnimatedRangeMetric minTarget={45} maxTarget={90} />
+            </div>
             <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Days Handover SLA</div>
           </div>
         </div>

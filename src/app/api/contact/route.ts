@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       email: email.trim().toLowerCase(),
       phone: phone?.trim() || 'Not provided',
       projectType: projectType || 'Residential Architecture',
-      budgetRange: budgetRange || '$100k - $250k',
+      budgetRange: budgetRange || 'Not specified',
       timeline: timeline || 'Within 6 months',
       message: message.trim(),
       createdAt: new Date().toISOString(),
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json<ApiResponse<null>>(
       {
         success: false,
-        error: 'An internal server error occurred while processing your request. Please try again or contact us directly at inquiries@kynstudio.com.',
+        error: 'An internal server error occurred while processing your request. Please try again or contact us directly at info@kalyandesignstudio.com.',
       },
       { status: 500 }
     );

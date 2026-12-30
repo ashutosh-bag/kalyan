@@ -216,7 +216,7 @@ export default function GalleryPage() {
       setModalImageIndex(0);
     }
     setLightboxTitle(photo.title);
-    setLightboxSubtitle('Curated Interior Photography • Kalyan Design Studio • Click or scroll to zoom');
+    setLightboxSubtitle('Our Projects Photography • Kalyan Design Studio • Click or scroll to zoom');
     setLightboxOpen(true);
   };
 
@@ -556,7 +556,7 @@ export default function GalleryPage() {
                 <Sparkles className="w-10 h-10 text-[#9C5427] mx-auto mb-3 opacity-60" />
                 <h3 className="text-xl font-bold text-[#1A1815]">No commissions matched your search</h3>
                 <p className="text-sm text-[#68625A] mt-1 max-w-md mx-auto">
-                  Try adjusting your search terms or select "All Commissions" to view all 8 curated turnkey projects.
+                  Try adjusting your search terms or select "All Commissions" to view all 8 turnkey projects.
                 </p>
                 <button
                   onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}

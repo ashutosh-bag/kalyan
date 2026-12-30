@@ -491,7 +491,7 @@ export default function SpatialShowcase() {
                 /* MODE 1 AFTER: ROOM FILLED WITH LUXURY INTERIOR DESIGN */
                 <div className="relative w-full h-full overflow-hidden">
                   <img
-                    src="/images/hero/after.png"
+                    src="/images/hero/after.webp"
                     alt="After: Room Filled with Luxury Interior Design"
                     className="w-full h-full object-cover object-center"
                   />
@@ -544,7 +544,7 @@ export default function SpatialShowcase() {
                   /* MODE 1 BEFORE: EMPTY BARE-SHELL ROOM */
                   <>
                     <img
-                      src="/images/hero/before.png"
+                      src="/images/hero/before.webp"
                       alt="Before: Empty Bare-Shell Room"
                       className="w-full h-full object-cover object-center"
                     />

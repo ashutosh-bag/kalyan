@@ -86,6 +86,7 @@ export default function ServiceCategoryCard({
             src={activeMedia.src}
             alt={activeMedia.alt}
             loading="lazy"
+            decoding="async"
             ref={(img) => {
               if (img && img.complete) markRatio(activeMedia.src, img);
             }}
@@ -179,6 +180,7 @@ export default function ServiceCategoryCard({
                     src={item.src}
                     alt={item.caption}
                     loading="lazy"
+            decoding="async"
                     className={`w-full h-full object-center ${
                       isLightBackgroundPlan(item.type) ? 'object-contain bg-white p-0.5' : 'object-cover'
                     }`}

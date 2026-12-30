@@ -6,12 +6,13 @@ import BrandLogoVideo from './BrandLogoVideo';
 
 export default function Footer() {
   const navLinks = [
-    { name: 'Home', href: '/#home' },
+    { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Projects', href: '/projects' },
     { name: 'Gallery', href: '/gallery' },
     { name: '360° View', href: '/#360-view' },
+    { name: 'Q&A', href: '/qa' },
     { name: 'Contact', href: '/contact' },
   ];
 

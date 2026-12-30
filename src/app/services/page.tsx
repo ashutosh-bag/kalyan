@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ServiceCategoryCard from '@/components/ServiceCategoryCard';
 import ServiceDetailModal from '@/components/ServiceDetailModal';
+import { submitContactInquiry } from '@/lib/api-client';
 import {
   PORTFOLIO_SERVICES,
   RESIDENTIAL_SERVICES,
@@ -66,12 +67,13 @@ export default function ServicesPage() {
     name: '',
     phone: '',
     email: '',
-    service: 'Modular Kitchen Design',
+    service: 'Modular Kitchen',
     location: 'Bhubaneswar',
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const showResidential =
     selectedDivision === 'all' || selectedDivision === 'residential';
@@ -90,25 +92,32 @@ export default function ServicesPage() {
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      const res = await submitContactInquiry({
+        fullName: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        projectType: formData.service,
+        message: formData.message || `Consultation request for ${formData.service} (${formData.location})`,
       });
-      if (res.ok) {
+      if (res.success) {
         setSubmitSuccess(true);
         setFormData({
           name: '',
           phone: '',
           email: '',
-          service: 'Modular Kitchen Design',
+          service: 'Modular Kitchen',
           location: 'Bhubaneswar',
           message: '',
         });
+      } else {
+        setSubmitError(
+          res.error || 'Submission failed. Please call +91 75040 41040 or try again.'
+        );
       }
-    } catch (err) {
-      console.error('Submission failed', err);
+    } catch {
+      setSubmitError('Network error. Please call +91 75040 41040 or email info@kalyandesignstudio.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -710,14 +719,14 @@ export default function ServicesPage() {
                           }
                           className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#2C1E16]/15 text-sm focus:outline-none focus:border-[#9C5427] transition-colors"
                         >
-                          <optgroup label="1. Residential Interior Design">
+                          <optgroup label="1. Residential Interior">
                             {RESIDENTIAL_SERVICES.map((s) => (
                               <option key={s.id} value={s.title}>
                                 {s.title}
                               </option>
                             ))}
                           </optgroup>
-                          <optgroup label="2. Commercial Interior Design">
+                          <optgroup label="2. Commercial Interior">
                             {COMMERCIAL_SERVICES.map((s) => (
                               <option key={s.id} value={s.title}>
                                 {s.title}
@@ -759,6 +768,12 @@ export default function ServicesPage() {
                         className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#2C1E16]/15 text-sm focus:outline-none focus:border-[#9C5427] transition-colors resize-none"
                       />
                     </div>
+
+                    {submitError && (
+                      <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                        {submitError}
+                      </div>
+                    )}
 
                     <button
                       type="submit"

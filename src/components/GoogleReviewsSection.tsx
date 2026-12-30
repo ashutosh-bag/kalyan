@@ -120,7 +120,7 @@ const REVIEW_ROOM_GALLERIES: Record<string, RoomShowcasePhoto[]> = {
       caption: 'Fluted Walnut Commercial Reception & Brand Wall',
     },
     {
-      src: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/2.png'),
+      src: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/2.webp'),
       label: 'Executive Cabin',
       caption: 'Timber Slat Ceiling & Backlit Display Shelving',
     },
@@ -333,6 +333,7 @@ function HappyHomeCard({
             src={activeRoom.src}
             alt={activeRoom.caption}
             loading="lazy"
+            decoding="async"
             ref={(img) => {
               if (img && img.complete) checkRatio(activeRoom.src, img);
             }}

@@ -225,7 +225,7 @@ export default function AboutPage() {
               <div className="lg:col-span-4 w-full">
                 <div className="relative w-full rounded-2xl sm:rounded-3xl shadow-[0_16px_40px_rgba(44,30,22,0.08)] border border-[#2C1E16]/10 bg-white p-1 sm:p-1.5 transition-shadow duration-300 hover:shadow-2xl">
                   <img
-                    src="/images/hero/vision.PNG"
+                    src="/images/hero/vision.webp"
                     alt="Kalyan Design Studio - Bedroom Interiors Commission at Assotech, Cuttack"
                     width={1199}
                     height={1312}

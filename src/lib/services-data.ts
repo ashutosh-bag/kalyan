@@ -68,7 +68,7 @@ export const SERVICE_DIVISIONS: {
   {
     id: 'residential',
     number: '01',
-    title: 'Residential Interior Design',
+    title: 'Residential Interior',
     subtitle: 'Homes, Villas, Apartments & Turnkey Living Spaces',
     description:
       'Complete home interior solutions — from modular kitchens, living rooms, bedrooms, and bathrooms to front elevations, 2D/3D core house planning, and designer false ceilings.',
@@ -76,7 +76,7 @@ export const SERVICE_DIVISIONS: {
   {
     id: 'commercial',
     number: '02',
-    title: 'Commercial Interior Design',
+    title: 'Commercial Interior',
     subtitle: 'Hospitality, Wellness, Workspaces, Institutions & Retail',
     description:
       'Brand-focused commercial spaces engineered for workflow, durability, and memorable customer experiences — covering restaurants, spas, salons, schools, industrial facilities, hotels, offices, hospitals, and showrooms.',
@@ -91,7 +91,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-modular-kitchen',
     slug: 'modular-kitchen-design',
     division: 'residential',
-    title: 'Modular Kitchen Design',
+    title: 'Modular Kitchen',
     shortTitle: 'Modular Kitchen',
     subtitle: 'Ergonomic Culinary Centers & Smart Storage',
     description:
@@ -149,7 +149,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-living-room',
     slug: 'living-room-design',
     division: 'residential',
-    title: 'Living Room Design',
+    title: 'Living Room',
     shortTitle: 'Living Room',
     subtitle: 'Signature Lounges, TV Units & Open Dining Flows',
     description:
@@ -201,7 +201,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-bedroom',
     slug: 'bedroom-design',
     division: 'residential',
-    title: 'Bedroom Design',
+    title: 'Bedroom',
     shortTitle: 'Bedroom',
     subtitle: 'Restful Master Suites, Wardrobes & Study Nooks',
     description:
@@ -253,7 +253,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-bathroom',
     slug: 'bathroom-design',
     division: 'residential',
-    title: 'Bathroom Design',
+    title: 'Bathroom',
     shortTitle: 'Bathroom',
     subtitle: 'Spa-Inspired Wet/Dry Zones & Modern Vanities',
     description:
@@ -305,7 +305,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-front-elevation',
     slug: 'front-elevation-design',
     division: 'residential',
-    title: 'Front Elevation Design',
+    title: 'Front Elevation',
     shortTitle: 'Front Elevation',
     subtitle: 'Striking Architectural Facades & Exterior 3D Views',
     description:
@@ -363,8 +363,8 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-core-house',
     slug: 'core-house-design',
     division: 'residential',
-    title: 'Core House Design',
-    shortTitle: 'Core House Design',
+    title: 'Core House',
+    shortTitle: 'Core House',
     subtitle: '2D Architectural Layouts & 3D Isometric Cutaways',
     description:
       'Complete structural and spatial planning — combining Vastu-aligned 2D floor plans, dimensioned CAD blueprints, and photorealistic 3D cutaway house layouts.',
@@ -403,7 +403,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'res-false-ceiling',
     slug: 'false-ceiling-design',
     division: 'residential',
-    title: 'False Ceiling Design',
+    title: 'False Ceiling',
     shortTitle: 'False Ceiling',
     subtitle: 'Gypsum, Timber Slatted & Ambient Cove Systems',
     description:
@@ -459,7 +459,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-restaurant',
     slug: 'restaurant-interior-design',
     division: 'commercial',
-    title: 'Restaurant Interior Design',
+    title: 'Restaurant Interior',
     shortTitle: 'Restaurant Interior',
     subtitle: 'Dining Halls, Cafés, Private Dining & Rooftops',
     description:
@@ -517,7 +517,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-spa',
     slug: 'spa-interior-design',
     division: 'commercial',
-    title: 'Spa Interior Design',
+    title: 'Spa Interior',
     shortTitle: 'Spa Interior',
     subtitle: 'Tranquil Therapy Suites, Pedicure & Wellness Zones',
     description:
@@ -563,7 +563,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-salon',
     slug: 'salon-interior-design',
     division: 'commercial',
-    title: 'Salon Interior Design',
+    title: 'Salon Interior',
     shortTitle: 'Salon Interior',
     subtitle: 'Luxury Parlours, Styling Stations & Manicure Bars',
     description:
@@ -615,7 +615,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-school',
     slug: 'school-interior-design',
     division: 'commercial',
-    title: 'School Interior Design',
+    title: 'School Interior',
     shortTitle: 'School Interior',
     subtitle: 'Classrooms, Libraries & 3D Campus Wing Planning',
     description:
@@ -661,7 +661,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-industrial',
     slug: 'industrial-interior-design',
     division: 'commercial',
-    title: 'Industrial Interior Design',
+    title: 'Industrial Interior',
     shortTitle: 'Industrial Interior',
     subtitle: 'Loft Studios, Mezzanines & Experience Centers',
     description:
@@ -707,7 +707,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-hotel',
     slug: 'hotel-interior-design',
     division: 'commercial',
-    title: 'Hotel Interior Design',
+    title: 'Hotel Interior',
     shortTitle: 'Hotel Interior',
     subtitle: 'Receptions, Lobby Lounges, Suites & 3D Elevations',
     description:
@@ -765,7 +765,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-office',
     slug: 'office-interior-design',
     division: 'commercial',
-    title: 'Office Interior Design',
+    title: 'Office Interior',
     shortTitle: 'Office Interior',
     subtitle: 'Corporate Receptions, Cabins & Open Workstations',
     description:
@@ -782,7 +782,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
         type: 'Reception',
       },
       {
-        src: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/2.png'),
+        src: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/2.webp'),
         alt: 'High-resolution executive director cabin wall with slatted wood ceiling and backlit shelves',
         caption: 'Executive Cabin — Timber Slat Ceiling & Feature Shelving',
         type: 'Executive Cabin',
@@ -823,7 +823,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-hospital',
     slug: 'hospital-clinic-interior-design',
     division: 'commercial',
-    title: 'Hospital & Clinic Interior Design',
+    title: 'Hospital & Clinic Interior',
     shortTitle: 'Hospital & Clinic',
     subtitle: 'Receptions, OPD Rooms, Patient Suites & Pharmacies',
     description:
@@ -869,7 +869,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     id: 'com-showroom',
     slug: 'showroom-retail-interior-design',
     division: 'commercial',
-    title: 'Showroom & Retail Interior Design',
+    title: 'Showroom & Retail Interior',
     shortTitle: 'Showroom & Retail',
     subtitle: 'Car, Bike, Jewellery & Concept Store Displays',
     description:
@@ -993,19 +993,19 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'pillar-residential',
     number: '01',
     title: 'Residential',
-    accentWord: 'Interior Design',
+    accentWord: 'Interior',
     icon: 'home',
     image: '/images/services/living-room/living-hero-tv-wall.jpg',
     imageAlt: 'Residential living room interior by Kalyan Design Studio',
     items: [
-      'Living Room Design',
-      'Bedroom Design',
+      'Living Room',
+      'Bedroom',
       'Modular & Custom Kitchens',
-      'Bathroom & Wash Area Design',
+      'Bathroom & Wash Area',
       'Dining Spaces',
-      'Balcony & Terrace Design',
-      'Front Elevation Design',
-      'Core House Design (2D/3D)',
+      'Balcony & Terrace',
+      'Front Elevation',
+      'Core House (2D/3D)',
       'False Ceiling & Lighting',
       'Wardrobes & Storage Solutions',
     ],
@@ -1015,7 +1015,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     id: 'pillar-commercial',
     number: '02',
     title: 'Commercial',
-    accentWord: 'Interior Design',
+    accentWord: 'Interior',
     icon: 'building',
     image: '/images/services/salon/salon-avenr-main.jpg',
     imageAlt: 'Commercial salon and retail interior by Kalyan Design Studio',

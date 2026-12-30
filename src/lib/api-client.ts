@@ -2,21 +2,33 @@ import { ContactSubmission, Project, ApiResponse } from './types';
 import { PROJECTS } from './data';
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
+const CONTACT_ENDPOINT =
+  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || `${BASE_URL}/send-mail.php`;
 
 export async function submitContactInquiry(data: ContactSubmission): Promise<ApiResponse<{ submissionId: string }>> {
   try {
-    const res = await fetch(`${BASE_URL}/api/contact`, {
+    const res = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
 
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return {
+        success: false,
+        error:
+          'Mail server is not active on this preview host. Once uploaded to Hostinger with mail-config.php, inquiries will deliver straight to info@kalyandesignstudio.com.',
+      };
+    }
+
     const result = await res.json();
     return result;
-  } catch (error) {
+  } catch {
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Network error occurred. Please try again.',
+      error:
+        'Network error while sending your inquiry. Please call +91 75040 41040 or email info@kalyandesignstudio.com.',
     };
   }
 }

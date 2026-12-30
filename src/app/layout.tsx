@@ -3,12 +3,13 @@ import { Lato } from "next/font/google";
 import "./globals.css";
 import FloatingWidgets from "@/components/FloatingWidgets";
 import SocialBookletTabs from "@/components/SocialBookletTabs";
+import ScrollPersistence from "@/components/ScrollPersistence";
 
 const lato = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
   display: "swap",
-  weight: ["100", "300", "400", "700", "900"],
+  weight: ["400", "700", "900"],
 });
 
 export const viewport: Viewport = {
@@ -125,6 +126,17 @@ export default function RootLayout({
       className={`${lato.variable} scroll-smooth antialiased`}
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/casa-noir/hero-living.jpg"
+          fetchPriority="high"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var r=n&&n.type==='reload';if(!r)return;var p=(location.pathname||'/').replace(/\\/+$/,'')||'/';var v=sessionStorage.getItem('kds_scroll:'+p);var y=v!==null?Number(v):NaN;if(isFinite(y)&&y>0){window.__KDS_RESTORE_Y__=y;if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -134,6 +146,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[#FAF8F5] text-[#1A1815] flex flex-col font-lato selection:bg-[#9C5427] selection:text-white"
       >
+        <ScrollPersistence />
         {children}
         <SocialBookletTabs />
         <FloatingWidgets />

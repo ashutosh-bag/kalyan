@@ -153,7 +153,7 @@ export default function ContactPage() {
           {/* =============================================================== */}
           <div className="mb-4">
             <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs uppercase tracking-wider text-[#7A7369]">
-              <Link href="/#home" className="hover:text-[#9C5427] transition-colors">Home</Link>
+              <Link href="/" className="hover:text-[#9C5427] transition-colors">Home</Link>
               <span>/</span>
               <span className="text-[#9C5427] font-bold">Contact &amp; Site Visit</span>
             </nav>

@@ -23,7 +23,7 @@ const HERO_BACKGROUNDS = [
   },
   {
     id: 'slide-3',
-    image: '/images/hero/herobg2.png',
+    image: '/images/hero/herobg2.webp',
     title: 'Bespoke Scandinavian Suite',
     location: 'Chandrasekharpur Duplex, Cuttack',
   },
@@ -49,6 +49,16 @@ const HERO_BACKGROUNDS = [
 
 export default function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<number[]>([0]);
+
+  // Progressively preload the next slide smoothly instead of downloading all 6 eagerly on initial load
+  useEffect(() => {
+    const nextIdx = (activeSlide + 1) % HERO_BACKGROUNDS.length;
+    const preloader = window.setTimeout(() => {
+      setLoadedSlides((prev) => (prev.includes(nextIdx) ? prev : [...prev, nextIdx]));
+    }, 1500);
+    return () => window.clearTimeout(preloader);
+  }, [activeSlide]);
 
   // Auto-advance backgrounds smoothly every 6 seconds
   useEffect(() => {
@@ -60,11 +70,15 @@ export default function HeroSection() {
   }, []);
 
   const nextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % HERO_BACKGROUNDS.length);
+    const next = (activeSlide + 1) % HERO_BACKGROUNDS.length;
+    setLoadedSlides((prev) => (prev.includes(next) ? prev : [...prev, next]));
+    setActiveSlide(next);
   };
 
   const prevSlide = () => {
-    setActiveSlide((prev) => (prev - 1 + HERO_BACKGROUNDS.length) % HERO_BACKGROUNDS.length);
+    const prevIdx = (activeSlide - 1 + HERO_BACKGROUNDS.length) % HERO_BACKGROUNDS.length;
+    setLoadedSlides((prev) => (prev.includes(prevIdx) ? prev : [...prev, prevIdx]));
+    setActiveSlide(prevIdx);
   };
 
   return (
@@ -77,11 +91,13 @@ export default function HeroSection() {
         className="relative w-full min-h-[100svh] flex flex-col justify-between select-none overflow-hidden bg-[#1A1815] text-white"
       >
         {/* =================================================================== */}
-        {/* 1. SMOOTH CROSSFADING BACKGROUND IMAGES (herobg1.png & herobg2.png) */}
+        {/* 1. SMOOTH CROSSFADING BACKGROUND IMAGES (LAZY PRELOADED) */}
         {/* =================================================================== */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           {HERO_BACKGROUNDS.map((bg, idx) => {
             const isActive = activeSlide === idx;
+            const shouldMount = isActive || loadedSlides.includes(idx);
+            if (!shouldMount) return null;
             return (
               <div
                 key={bg.id}
@@ -92,6 +108,9 @@ export default function HeroSection() {
                 <img
                   src={bg.image}
                   alt={bg.title}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding={idx === 0 ? 'sync' : 'async'}
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   className={`w-full h-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
                     isActive ? 'scale-105' : 'scale-100'
                   }`}

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # large raw source pdfs in public
 public/images/ourprojects/*.pdf
+
+# private Hostinger SMTP credentials (never commit!)
+public/mail-config.php

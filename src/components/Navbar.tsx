@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import BrandLogoVideo from './BrandLogoVideo';
+import { clearSavedScroll } from './ScrollPersistence';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
@@ -25,6 +26,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const isProjectsPage = currentPath === '/projects' || currentPath.startsWith('/projects/');
   const isGalleryPage = currentPath === '/gallery' || currentPath.startsWith('/gallery/');
   const isContactPage = currentPath === '/contact' || currentPath.startsWith('/contact/');
+  const isQaPage = currentPath === '/qa' || currentPath.startsWith('/qa/');
   const isHomePage = currentPath === '/';
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,6 +35,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
 
   const activeSection = isContactPage
     ? 'contact'
+    : isQaPage
+    ? 'qa'
     : isGalleryPage
     ? 'gallery'
     : isProjectsPage
@@ -49,6 +53,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     isAboutPage ||
     isProjectsPage ||
     isGalleryPage ||
+    isQaPage ||
     isContactPage;
 
   const updateScrollSpy = useCallback(() => {
@@ -143,14 +148,27 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
 
   // Primary navigation items
   const navItems = [
-    { name: 'Home', href: '/#home', id: 'home' },
+    { name: 'Home', href: '/', id: 'home' },
     { name: 'About', href: '/about', id: 'about' },
     { name: 'Services', href: '/services', id: 'services' },
     { name: 'Projects', href: '/projects', id: 'projects' },
     { name: 'Gallery', href: '/gallery', id: 'gallery' },
     { name: '360° View', href: '/#360-view', id: '360-view' },
+    { name: 'Q&A', href: '/qa', id: 'qa' },
     { name: 'Contact', href: '/contact', id: 'contact' },
   ];
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    clearSavedScroll('/');
+    if (isHomePage) {
+      e.preventDefault();
+      setScrollSection('home');
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <header
@@ -161,8 +179,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
         <div className="flex items-center justify-between gap-4">
           {/* Logo: Kalyan Design Studio (Transparent WebM inside solid Navbar) */}
           <Link
-            href="/#home"
-            onClick={() => isHomePage && setScrollSection('home')}
+            href="/"
+            onClick={handleHomeClick}
             className="group flex items-center focus:outline-none flex-shrink-0"
             aria-label="Kalyan Design Studio Home"
           >
@@ -180,7 +198,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           {/* Center Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center md:space-x-4 lg:space-x-6 xl:space-x-8 text-xs lg:text-sm font-semibold tracking-wide uppercase"
+            className="hidden md:flex items-center md:space-x-3 lg:space-x-5 xl:space-x-7 text-[11px] lg:text-[13px] xl:text-sm font-semibold tracking-wide uppercase whitespace-nowrap"
           >
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -189,8 +207,12 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   key={item.name}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => {
-                    if (isHomePage && (item.id === 'home' || item.id === '360-view')) {
+                  onClick={(e) => {
+                    if (item.id === 'home') {
+                      handleHomeClick(e);
+                      return;
+                    }
+                    if (isHomePage && item.id === '360-view') {
                       setScrollSection(item.id);
                     }
                   }}
@@ -250,9 +272,13 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   key={item.name}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => {
+                  onClick={(e) => {
                     setMobileMenuOpen(false);
-                    if (isHomePage && (item.id === 'home' || item.id === '360-view')) {
+                    if (item.id === 'home') {
+                      handleHomeClick(e);
+                      return;
+                    }
+                    if (isHomePage && item.id === '360-view') {
                       setScrollSection(item.id);
                     }
                   }}

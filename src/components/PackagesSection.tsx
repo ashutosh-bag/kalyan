@@ -63,7 +63,7 @@ const PACKAGES: PackageData[] = [
     title: '1 BHK Complete Interior',
     price: 'RS. 3.5 LAKH',
     rawPrice: 350000,
-    image: '/images/kalyan/assets/newimg10-DwGVxI1Z.png',
+    image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-02.jpg',
     features: [
       'Upto 5 years warranty',
       '45 Days delivery',
@@ -85,7 +85,7 @@ const PACKAGES: PackageData[] = [
     rawPrice: 450000,
     popular: true,
     badge: 'MOST POPULAR',
-    image: '/images/kalyan/assets/newimg9-XV0W4WBw.png',
+    image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-12.jpg',
     features: [
       'Upto 5 years warranty',
       '45 Days delivery',
@@ -108,7 +108,7 @@ const PACKAGES: PackageData[] = [
     price: 'RS. 5.6 LAKH',
     rawPrice: 560000,
     badge: 'BEST VALUE',
-    image: '/images/kalyan/assets/newimg8-BqfkerF6.png',
+    image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-11.jpg',
     features: [
       'Upto 5 years warranty',
       '45 Days delivery',
@@ -132,7 +132,7 @@ const PACKAGES: PackageData[] = [
     price: 'RS. 6.5 LAKH',
     rawPrice: 650000,
     badge: 'PREMIUM LUXURY',
-    image: '/images/kalyan/assets/oo5-D62wu78I.png',
+    image: '/images/kalyan/assets/oo5-D62wu78I.webp',
     features: [
       'Upto 10 years warranty',
       '50 Days delivery guarantee',
@@ -155,7 +155,7 @@ const PACKAGES: PackageData[] = [
     price: 'RS. 8.5 LAKH',
     rawPrice: 850000,
     badge: 'ARCHITECTURAL',
-    image: '/images/hero/herobg2.png',
+    image: '/images/hero/herobg2.webp',
     features: [
       '10-Year Comprehensive Carcass Warranty',
       'Turnkey 60-Day Handover with Penalty Clause',

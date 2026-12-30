@@ -137,16 +137,16 @@ export default function ServiceDetailModal({
             />
           )}
 
-          {/* Primary Crisp Full Image — NEVER cropped, NEVER flex-squashed */}
+          {/* Primary Crisp Full Image — NEVER cropped, NEVER flex-squashed, NEVER over-stretched past crispness */}
           <div className="relative z-10 w-full h-full flex items-center justify-center p-3 sm:p-5">
             <img
               key={activeMedia.src}
               src={activeMedia.src}
               alt={activeMedia.alt}
-              className={`max-w-full max-h-full w-full h-full object-contain rounded-xl transition-opacity duration-200 ${
+              className={`max-w-full max-h-full w-auto h-auto object-contain rounded-xl transition-opacity duration-200 ${
                 lightStage
-                  ? 'drop-shadow-[0_12px_28px_rgba(26,24,21,0.12)]'
-                  : 'drop-shadow-[0_16px_40px_rgba(0,0,0,0.55)]'
+                  ? 'shadow-[0_12px_28px_rgba(26,24,21,0.12)] bg-white'
+                  : 'shadow-[0_16px_40px_rgba(0,0,0,0.55)]'
               }`}
             />
           </div>

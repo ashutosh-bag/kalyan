@@ -10,7 +10,7 @@ const LOGO_VIDEO_SRC = '/images/logo/kds-logo.webm';
 
 /**
  * Muted, inline, continuously looping brand logo video with autoplay recovery
- * across SSR hydration and browser tab visibility changes.
+ * and IntersectionObserver pause when scrolled offscreen to save GPU/battery.
  */
 export default function BrandLogoVideo({ className = '' }: BrandLogoVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -19,27 +19,39 @@ export default function BrandLogoVideo({ className = '' }: BrandLogoVideoProps) 
     const el = videoRef.current;
     if (!el) return;
 
-    // Enforce muted properties on the DOM node so browsers allow autoplay reliably
     el.defaultMuted = true;
     el.muted = true;
 
-    const ensurePlaying = () => {
-      if (el.paused) {
-        void el.play().catch(() => {});
+    let isVisible = true;
+
+    const syncPlayback = () => {
+      if (isVisible && !document.hidden) {
+        if (el.paused) {
+          void el.play().catch(() => {});
+        }
+      } else if (!el.paused) {
+        el.pause();
       }
     };
 
-    ensurePlaying();
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting;
+              syncPlayback();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
 
-    const handleVisibility = () => {
-      if (!document.hidden) {
-        ensurePlaying();
-      }
-    };
+    observer?.observe(el);
+    syncPlayback();
 
-    document.addEventListener('visibilitychange', handleVisibility);
+    document.addEventListener('visibilitychange', syncPlayback);
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
     };
   }, []);
 
@@ -51,7 +63,7 @@ export default function BrandLogoVideo({ className = '' }: BrandLogoVideoProps) 
       loop
       muted
       playsInline
-      preload="auto"
+      preload="metadata"
       disablePictureInPicture
       aria-label="Kalyan Design Studio Animated Logo"
       className={`block pointer-events-none select-none ${className}`}

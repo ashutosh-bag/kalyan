@@ -46,18 +46,18 @@ export const STUDIO_INFO: StudioInfo = {
     logo: '/images/kalyan/branding/logo.gif',
     logoWebp: '/images/kalyan/blog/LOGO.webp',
     footerBg: '/images/kalyan/branding/footer.png',
-    contactBg: '/images/kalyan/assets/contactbackg-D9XEOEFC.png',
+    contactBg: '/images/kalyan/assets/contactbackg-D9XEOEFC.webp',
   },
 };
 
 export const HERO_LETTER_IMAGES = {
   K: [
     {
-      url: '/images/kalyan/assets/oo4-DLB_pEqh.png',
+      url: '/images/kalyan/assets/oo4-DLB_pEqh.webp',
       title: 'Bespoke Architectural Living Room — Kalyan Studio',
     },
     {
-      url: '/images/kalyan/assets/oo2-rS0nPjmx.png',
+      url: '/images/kalyan/assets/oo2-rS0nPjmx.webp',
       title: 'Master Bedroom Aesthetic Suite — Kalyan Design Studio',
     },
     {
@@ -107,7 +107,7 @@ export const HERO_LETTER_IMAGES = {
   ],
   Y: [
     {
-      url: '/images/kalyan/assets/oo5-D62wu78I.png',
+      url: '/images/kalyan/assets/oo5-D62wu78I.webp',
       title: 'Double Height Luxury Villa Living Space',
     },
     {
@@ -460,12 +460,12 @@ export const PROJECTS: Project[] = [
     hasFrontElevation: false,
     location: 'Sundargarh, Odisha',
     year: 2026,
-    image: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/1.png'),
-    interiorHero: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/1.png'),
+    image: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/1.webp'),
+    interiorHero: encodeURI('/images/ourprojects/Dinesh sir 3D work Sundargarh/1.webp'),
     galleryInteriors: ourProjectPaths('Dinesh sir 3D work Sundargarh', [
-      '1.png',
-      '2.png',
-      '3.png',
+      '1.webp',
+      '2.webp',
+      '3.webp',
       'WhatsApp Image 2026-12-18 at 2.58.08 PM.jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.09 PM.jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.09 PM (1).jpeg',
@@ -480,9 +480,9 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.58.15 PM.jpeg',
     ]),
     gallery: ourProjectPaths('Dinesh sir 3D work Sundargarh', [
-      '1.png',
-      '2.png',
-      '3.png',
+      '1.webp',
+      '2.webp',
+      '3.webp',
       'WhatsApp Image 2026-12-18 at 2.58.08 PM.jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.09 PM.jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.09 PM (1).jpeg',

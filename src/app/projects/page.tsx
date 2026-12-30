@@ -46,7 +46,7 @@ const PROJECT_GALLERY: ProjectImage[] = [
     categoryLabel: 'Living & Lounges',
     location: 'Falcon Crest, Patia',
     year: '2024',
-    src: '/images/hero/herobg1.png',
+    src: '/images/hero/herobg1.webp',
     aspect: 'wide',
     dimensions: '3,800 Sq. Ft.',
   },
@@ -68,7 +68,7 @@ const PROJECT_GALLERY: ProjectImage[] = [
     categoryLabel: 'Living & Lounges',
     location: 'Utkal Kanika Galleria, Kalpana',
     year: '2024',
-    src: '/images/hero/after.png',
+    src: '/images/hero/after.webp',
     aspect: 'landscape',
     dimensions: '2,900 Sq. Ft.',
   },
@@ -112,7 +112,7 @@ const PROJECT_GALLERY: ProjectImage[] = [
     categoryLabel: 'Villas & Penthouses',
     location: 'Private Villa, Khandagiri',
     year: '2024',
-    src: '/images/hero/herobg2.png',
+    src: '/images/hero/herobg2.webp',
     aspect: 'wide',
     dimensions: '5,200 Sq. Ft.',
   },
@@ -145,7 +145,7 @@ const PROJECT_GALLERY: ProjectImage[] = [
     categoryLabel: 'Commercial & Retail',
     location: 'Corporate HQ, Janpath',
     year: '2024',
-    src: '/images/kalyan/assets/oo5-D62wu78I.png',
+    src: '/images/kalyan/assets/oo5-D62wu78I.webp',
     aspect: 'square',
     dimensions: '2,200 Sq. Ft.',
   },
@@ -571,7 +571,7 @@ export default function ProjectsPage() {
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-[#2C1E16] tracking-tight leading-none uppercase">
-                CURATED <span className="font-semibold italic font-serif">PROJECTS</span>
+                OUR <span className="font-semibold italic font-serif">PROJECTS</span>
               </h1>
               <p className="mt-3 text-[#5C534A] text-sm sm:text-base max-w-xl font-normal leading-relaxed">
                 Pure interior photography from our completed residences, luxury villas, and boutique spaces across Odisha.
@@ -579,7 +579,7 @@ export default function ProjectsPage() {
             </div>
 
             {/* Quick Actions & View Controls */}
-            <div className="flex items-center gap-3 self-start md:self-end">
+            <div className="flex flex-wrap items-center gap-3 self-start md:self-end">
               
               {/* Slideshow Trigger Button */}
               <button
