@@ -654,10 +654,10 @@ export default function GoogleReviewsSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black tracking-tight text-[#1A1815] mb-3">
-            150+ Happy Homes
+            350+ Happy Homes
           </h2>
           <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed">
-            Real stories and real-time Google reviews from families &amp; businesses across Bhubaneswar, Cuttack &amp; Puri — paired with our completed interiors.
+            Real reviews from homeowners and businesses across Odisha, taken from our Google Business Profile.
           </p>
 
           {/* Compact Live Sync & Google Actions */}
@@ -678,7 +678,7 @@ export default function GoogleReviewsSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#1A1815]/10 text-xs font-semibold text-[#1A1815] transition-colors"
             >
-              <span>View on Google Maps</span>
+              <span>Read All Reviews on Google</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#9C5427]" />
             </a>
 

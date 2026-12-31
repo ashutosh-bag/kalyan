@@ -155,12 +155,12 @@ export default function GalleryPage() {
 
   // Categories config
   const categories = [
-    { label: 'All Commissions', value: 'all', count: PROJECTS.length },
-    { label: 'Front Elevation', value: 'front-elevation', count: PROJECTS.filter(p => p.hasFrontElevation).length },
-    { label: 'Hotels & Hospitality', value: 'hospitality', count: PROJECTS.filter(p => p.category === 'hospitality').length },
+    { label: 'All Projects', value: 'all', count: PROJECTS.length },
     { label: 'Residential', value: 'residential', count: PROJECTS.filter(p => p.category === 'residential').length },
     { label: 'Penthouses & Duplexes', value: 'penthouse', count: PROJECTS.filter(p => p.category === 'penthouse').length },
+    { label: 'Hotels & Hospitality', value: 'hospitality', count: PROJECTS.filter(p => p.category === 'hospitality').length },
     { label: 'Commercial & Retail', value: 'commercial', count: PROJECTS.filter(p => p.category === 'commercial').length },
+    { label: 'Front Elevation', value: 'front-elevation', count: PROJECTS.filter(p => p.hasFrontElevation).length },
   ];
 
   // Filtered Curated Projects
@@ -315,7 +315,7 @@ export default function GalleryPage() {
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#9C5427]/10 border border-[#9C5427]/25 text-[#9C5427] text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5 text-[#9C5427]" />
-              ATELIER ARCHIVE &amp; PORTFOLIO
+              PHOTO GALLERY
             </span>
             <span className="text-xs uppercase tracking-wider text-[#68625A] font-semibold">
               Bhubaneswar • Cuttack • Puri • Koraput
@@ -328,14 +328,14 @@ export default function GalleryPage() {
               <div className="flex items-center gap-2.5 mb-2">
                 <span className="w-6 h-[1.5px] bg-[#9C5427]" />
                 <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-                  KINETIC PORTFOLIO STREAM
+                  PHOTO GALLERY
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-[#1A1815] tracking-tight leading-tight">
                 GALLERY
               </h1>
               <p className="text-xs sm:text-sm text-[#5C564E] mt-1.5 max-w-xl">
-                Live portfolio filmstrip of turnkey apartments, penthouses, and bespoke villas across Odisha.
+                Browse photos of apartments, penthouses, villas, hotels and offices we have designed and built across Odisha.
               </p>
             </div>
 
@@ -566,7 +566,7 @@ export default function GalleryPage() {
                 <Sparkles className="w-10 h-10 text-[#9C5427] mx-auto mb-3 opacity-60" />
                 <h3 className="text-xl font-bold text-[#1A1815]">No commissions matched your search</h3>
                 <p className="text-sm text-[#68625A] mt-1 max-w-md mx-auto">
-                  Try adjusting your search terms or select "All Commissions" to view all 8 turnkey projects.
+                  Try adjusting your search terms or select &ldquo;All Projects&rdquo; to view all {PROJECTS.length} turnkey projects.
                 </p>
                 <button
                   onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
@@ -738,7 +738,7 @@ export default function GalleryPage() {
                               >
                                 <span className="flex items-center gap-2">
                                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#9C5427]" />
-                                  Turnkey Scope &amp; Craft Details
+                                  Scope &amp; Materials
                                 </span>
                                 <span className="text-sm font-semibold">{expandedSpecs[project.id] ? '−' : '+'}</span>
                               </button>
@@ -774,14 +774,14 @@ export default function GalleryPage() {
                             className="px-5 py-3 rounded-full bg-[#1A1815] hover:bg-[#9C5427] text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center gap-2 shadow-sm cursor-pointer"
                           >
                             <Maximize2 className="w-3.5 h-3.5" />
-                            <span>Inspect 4K Gallery ({allPhotos.length} Views)</span>
+                            <span>View Photos ({allPhotos.length})</span>
                           </button>
 
                           <Link
                             href="/contact"
                             className="px-5 py-3 rounded-full bg-[#FAF7F2] hover:bg-white text-[#9C5427] border border-[#9C5427]/30 hover:border-[#9C5427] text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 cursor-pointer shadow-xs"
                           >
-                            <span>Consult Similar Design</span>
+                            <span>Get a Similar Design</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
@@ -845,14 +845,14 @@ export default function GalleryPage() {
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-6 h-[1.5px] bg-[#9C5427]" />
                 <span className="text-xs font-bold uppercase tracking-widest text-[#9C5427]">
-                  FULL PHOTOGRAPHIC ARCHIVE
+                  FULL PHOTO ARCHIVE
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-[#1A1815] tracking-tight">
-                COMPLETE PHOTOGRAPHIC ARCHIVE.
+                COMPLETE PHOTO ARCHIVE.
               </h2>
               <p className="text-[#68625A] text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-                {allArchivePhotos.length} verified high-resolution images across all front elevations, 3D interior visualizations, and completed turnkey projects. Click any photo to inspect and zoom.
+                {allArchivePhotos.length} photos of front elevations, 3D interior designs and completed turnkey projects.
               </p>
             </div>
 
@@ -866,7 +866,7 @@ export default function GalleryPage() {
                     : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
                 }`}
               >
-                All {allArchivePhotos.length} Photos
+                All Photos ({allArchivePhotos.length})
               </button>
               <button
                 onClick={() => setStreamCategory('hospitality')}
@@ -886,7 +886,7 @@ export default function GalleryPage() {
                     : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
                 }`}
               >
-                Residences &amp; Suites
+                Homes &amp; Suites
               </button>
               <button
                 onClick={() => setStreamCategory('commercial')}
@@ -896,7 +896,7 @@ export default function GalleryPage() {
                     : 'bg-white text-[#68625A] border border-[#1A1815]/10 hover:text-[#9C5427]'
                 }`}
               >
-                Commercial &amp; Offices
+                Offices &amp; Commercial
               </button>
             </div>
           </div>

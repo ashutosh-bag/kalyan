@@ -58,8 +58,8 @@ function AnimatedStatCounter({ target, suffix = '+' }: { target: number; suffix?
   }, [target]);
 
   return (
-    <span>
-      {count}
+    <span className="tabular-nums">
+      {count.toLocaleString('en-IN')}
       {suffix}
     </span>
   );
@@ -67,55 +67,55 @@ function AnimatedStatCounter({ target, suffix = '+' }: { target: number; suffix?
 
 export default function AboutPage() {
   const stats = [
-    { target: 65250, suffix: '+', label: 'Sq. Ft. Designed & Crafted' },
-    { target: 23160, suffix: '+', label: 'Hours of Craftsmanship' },
-    { target: 150, suffix: '+', label: 'Turnkey Homes Delivered' },
-    { target: 20, suffix: '+', label: 'Years of Combined Mastery' },
+    { target: 46000, suffix: '+', label: 'Sq. Ft. Designed & Built' },
+    { target: 350, suffix: '+', label: 'Homes Handed Over' },
+    { target: 36, suffix: '+', label: 'Featured Projects' },
+    { target: 10, suffix: '-Year', label: 'Carcass Warranty' },
   ];
 
   const processSteps = [
     {
       step: '01',
       title: 'BRIEFING',
-      desc: 'We begin with an exhaustive questionnaire to fully grasp the vision, needs and expectations of the Client. Getting the brief right is key to success of the project.',
+      desc: 'We understand your needs, budget and style through a detailed conversation and site visit.',
     },
     {
       step: '02',
       title: 'DESIGN',
-      desc: 'Translating the brief into the design blueprint is the next step. We start with a 2-D floor plan followed by 3-D visualisation of the space. This helps paint a vivid picture of the eventual look and feel of the interiors for the client.',
+      desc: 'We prepare 2D floor plans and photo-realistic 3D designs, and revise them until you approve.',
     },
     {
       step: '03',
       title: 'EXECUTION',
-      desc: 'This is where the design comes to life. We undertake only end-to-end projects and aim for perfection in every inch. Along with our handpicked team of craftsmen and vendors from across the world, we deliver a globally-inspired functional work of art.',
+      desc: 'Our craftsmen and site supervisors build everything to the approved design, with progress updates on WhatsApp.',
     },
     {
       step: '04',
       title: 'HANDOVER',
-      desc: 'This marks the culmination of an exciting journey for both the client and us as we handover the keys to their new home. A space all set to delight the occupants for years to come.',
+      desc: 'We check every fitting, clean the site and hand over your keys, usually within 45 days.',
     },
   ];
 
   const pillars = [
     {
       icon: <Gem className="w-5 h-5 text-[#9C5427]" />,
-      title: 'Material Honesty & Craft',
-      desc: 'Natural Khandagiri sandstone, seasoned Indian teakwood, unlacquered brass, and moisture-resistant marine ply engineered for tropical longevity.',
+      title: 'Honest Materials',
+      desc: 'Branded, certified boards, hardware and finishes, named in your quote, alongside Odisha materials such as Khandagiri stone and teak.',
     },
     {
       icon: <Layers className="w-5 h-5 text-[#9C5427]" />,
-      title: 'Tropical Spatial Flow',
-      desc: 'Reinterpreting the traditional Odia courtyard (angan) and natural cross-ventilation with razor-sharp modernist geometry and open volumes.',
+      title: "Designed for Odisha's Climate",
+      desc: 'Layouts that allow cross-ventilation and natural light, and materials that resist humidity and termites.',
     },
     {
       icon: <Sun className="w-5 h-5 text-[#9C5427]" />,
-      title: 'Circadian Illumination',
-      desc: 'Concealed linear architectural lighting calibrated to solar cycles, sculpting serene warmth from morning light until midnight.',
+      title: 'Light That Feels Right',
+      desc: 'Warm and cool lighting planned for each room and each time of day.',
     },
     {
       icon: <ShieldCheck className="w-5 h-5 text-[#9C5427]" />,
-      title: 'Turnkey Rigor in Odisha',
-      desc: 'End-to-end execution across Bhubaneswar, Cuttack, and Puri — from structural compliance and custom joinery to guaranteed 45-day handover.',
+      title: 'Turnkey Discipline',
+      desc: 'One team, one BOQ and a committed handover date, usually 45 days.',
     },
   ];
 
@@ -129,35 +129,35 @@ export default function AboutPage() {
   const siteStories = [
     {
       step: '01',
-      eyebrow: 'On-Site Vision & Review',
+      eyebrow: 'On-Site Review',
       title: 'Ideas Discussed. Spaces Designed.',
       image: '/images/kalyan/team/site-ideas-discussed.jpg',
       alt: 'Kalyan Design Studio team reviewing architectural plans on-site with a tablet',
       description:
-        'Before execution begins, our designers meet right inside the raw space to review 3D plans, refine sightlines, and align every finish with how your family actually lives.',
-      highlights: ['Discuss client vision on-site', 'Review technical details', 'Plan seamless execution'],
+        'Our designers review the 3D plan with you at the site, so every detail is agreed before work begins.',
+      highlights: ['Discuss your needs on site', 'Check technical details', 'Plan a smooth execution'],
       icon: <MessageSquareText className="w-4 h-4 text-[#9C5427]" />,
     },
     {
       step: '02',
-      eyebrow: 'Interdisciplinary Huddle',
-      title: 'Group Discussion. Clear Details. Better Execution.',
+      eyebrow: 'Team Coordination',
+      title: 'One Team. Clear Details. Better Execution.',
       image: '/images/kalyan/team/site-group-discussion.jpg',
       alt: 'Kalyan Design Studio architects and designers collaborating during an on-site group discussion',
       description:
-        'Great interiors are built on conversations. Our design, civil, and site execution teams coordinate directly on the floor — noting every corner, lighting point, and practical requirement in real time.',
-      highlights: ['Aligned team walkthroughs', 'Zero miscommunication', 'Real-time detail logging'],
+        'Design, civil and site teams meet on the floor and work from the same drawings.',
+      highlights: ['Joint site walkthroughs', 'No miscommunication', 'Every change recorded'],
       icon: <Users className="w-4 h-4 text-[#9C5427]" />,
     },
     {
       step: '03',
-      eyebrow: 'Precision Engineering',
+      eyebrow: 'Precision Measurement',
       title: 'Measure Right. Design Better. Build Perfect.',
       image: '/images/kalyan/team/site-measure-right.jpg',
       alt: 'Kalyan Design Studio team taking precise measurements on-site',
       description:
-        'Every modular kitchen, floor-to-ceiling wardrobe, and acoustic ceiling starts with verified millimeter-accurate site measurements — eliminating guesswork between CAD drawings and final handover.',
-      highlights: ['Verified on-site dimensions', 'Factory-ready accuracy', 'Clean turnkey handover'],
+        'We laser-measure every wall before making kitchens, wardrobes and ceilings, so everything fits the first time.',
+      highlights: ['Verified site dimensions', 'Factory-accurate fittings', 'Clean handover'],
       icon: <Ruler className="w-4 h-4 text-[#9C5427]" />,
     },
   ];
@@ -202,16 +202,16 @@ export default function AboutPage() {
             <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
               <span className="w-8 h-[1.5px] bg-[#9C5427]" />
               <span className="text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold text-[#7D6858]">
-                STUDIO ETHOS &amp; HERITAGE
+                ABOUT KALYAN DESIGN STUDIO
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[58px] font-black uppercase text-[#2C1E16] leading-[1.04] tracking-[-0.03em] mb-6">
-              DELIVERING TIMELESS AESTHETICS &amp; ARCHITECTURAL EXCELLENCE ACROSS ODISHA.
+              DESIGNING HOMES AND WORKSPACES ACROSS ODISHA.
             </h1>
 
             <p className="text-base sm:text-lg text-[#5C534A] leading-relaxed max-w-3xl font-normal">
-              With our projects spanning over the spheres of residential, commercial and corporate construction, we, at <strong className="text-[#2C1E16] font-semibold">Kalyan Design Studio</strong>, aim to deliver excellence and timeless aesthetics. Our skillful interdisciplinary team works closely with our clients and engages in a diverse array of design styles from contemporary, modern, and classical to Scandinavian or baroque — truly a one-of-its-kind service.
+              We are an interior design and turnkey execution studio based in Bhubaneswar. Our designers, site engineers and craftsmen plan and build apartments, villas, hotels and offices in styles from classic to contemporary, always with practical layouts and materials that last in Odisha&apos;s climate.
             </p>
           </div>
 
@@ -226,7 +226,7 @@ export default function AboutPage() {
                 <div className="relative w-full rounded-2xl sm:rounded-3xl shadow-[0_16px_40px_rgba(44,30,22,0.08)] border border-[#2C1E16]/10 bg-white p-1 sm:p-1.5 transition-shadow duration-300 hover:shadow-2xl">
                   <img
                     src="/images/hero/vision.webp"
-                    alt="Kalyan Design Studio - Bedroom Interiors Commission at Assotech, Cuttack"
+                    alt="Bedroom interior by Kalyan Design Studio at Assotech, Cuttack"
                     width={1199}
                     height={1312}
                     className="w-full h-auto object-contain rounded-xl sm:rounded-2xl block"
@@ -241,11 +241,11 @@ export default function AboutPage() {
                   ABOUT US
                 </span>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] font-black uppercase text-[#2C1E16] leading-[1.02] tracking-[-0.03em] font-sans">
-                  <span className="block">WE&apos;RE</span>
-                  <span className="block">COMMITTED TO</span>
-                  <span className="block">TURNING YOUR</span>
-                  <span className="block">VISION INTO</span>
-                  <span className="block">REALITY</span>
+                  <span className="block">WE TURN</span>
+                  <span className="block">YOUR IDEAS</span>
+                  <span className="block">INTO A HOME</span>
+                  <span className="block">YOU CAN</span>
+                  <span className="block">LIVE IN</span>
                 </h2>
               </div>
 
@@ -253,20 +253,16 @@ export default function AboutPage() {
               <div className="lg:col-span-4 flex flex-col justify-between pt-1 sm:pt-3">
                 <div className="space-y-4 text-[#5C534A] text-sm sm:text-[15px] leading-relaxed font-normal">
                   <p>
-                    Our full service, residential offering covers every detail of your house&apos;s interior designs. From space planning to furnishings, and everything between, we will transform your space into something that is individual to you.
+                    Kalyan Design Studio offers complete residential and commercial interior design, from space planning and 3D design to furniture, lighting and final handover.
                   </p>
                   <p>
-                    At Interiors by Kalyan Design Studio, we aspire to create cohesive and beautiful environments that are as individual as the clients themselves. Our portfolio allows us the opportunity to put our best foot forward. If you are interested in learning more, please get in touch or visit our{' '}
-                    <Link
-                      href="/contact"
-                      className="text-[#2C1E16] font-semibold underline underline-offset-4 decoration-[#9C5427] hover:text-[#9C5427] transition-colors"
-                    >
-                      Contact
-                    </Link>{' '}
-                    page.
+                    Every home we design is planned around the family that lives in it: how you cook, store, pray, work and relax. That is why no two Kalyan homes look the same.
                   </p>
                   <p>
-                    Our home interior design services are comprehensive and include everything - from space planning to custom furniture design, lighting design, material selection, and more. Our team works closely with you to create spaces that resonate a sense of comfort, luxury, and, most importantly, belongingness.
+                    Our services include space planning, 2D and 3D design, modular kitchens and wardrobes, custom furniture, false ceilings, lighting, civil and electrical work, and material selection.
+                  </p>
+                  <p>
+                    One team handles your project from the first visit to the last fitting, so you deal with one point of contact, one quote and one handover date.
                   </p>
                 </div>
 
@@ -274,10 +270,10 @@ export default function AboutPage() {
                 <div className="pt-6 mt-6 border-t border-[#2C1E16]/10 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] uppercase tracking-widest text-[#7D6858] font-medium block">
-                      Design Studio
+                      Signature
                     </span>
                     <span className="text-sm font-bold text-[#2C1E16]">
-                      Kalyan Studio
+                      Debakalyan Mohanty, Founder
                     </span>
                   </div>
 
@@ -304,16 +300,16 @@ export default function AboutPage() {
                 <div className="flex items-center gap-2.5 mb-2.5">
                   <span className="w-8 h-[1.5px] bg-[#9C5427]" />
                   <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#9C5427]">
-                    BEHIND THE SCENES &bull; ON-SITE EXCELLENCE
+                    BEHIND THE SCENES &bull; ON SITE
                   </span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase text-[#2C1E16] tracking-[-0.02em] leading-[1.06]">
-                  FROM CONVERSATIONS &amp; MEASUREMENTS TO DREAM SPACES.
+                  FROM FIRST CONVERSATION TO FINISHED SPACE.
                 </h2>
               </div>
 
               <p className="text-sm sm:text-[15px] text-[#5C534A] leading-relaxed max-w-md">
-                Every home and commercial project we deliver begins on the bare floor — with honest listening, coordinated team huddles, and exact millimeter measurements before fabrication ever starts.
+                Every project starts at your site. We listen, measure and walk through the plan with you before anything is made.
               </p>
             </div>
 
@@ -390,15 +386,15 @@ export default function AboutPage() {
               <div className="flex items-center justify-center gap-2.5 mb-2">
                 <span className="w-6 h-[1.5px] bg-[#9C5427]" />
                 <span className="text-xs uppercase tracking-widest font-bold text-[#9C5427]">
-                  EXECUTION BLUEPRINT
+                  HOW WE WORK
                 </span>
                 <span className="w-6 h-[1.5px] bg-[#9C5427]" />
               </div>
               <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#2C1E16] tracking-tight">
-                OUR PROVEN 4-STEP PROCESS.
+                OUR 4-STEP PROCESS.
               </h2>
               <p className="text-xs sm:text-sm text-[#7D6858] mt-1">
-                How we turn raw spaces into works of art across Bhubaneswar, Cuttack &amp; Puri.
+                How we turn a bare flat into a finished home in Bhubaneswar, Cuttack and Puri.
               </p>
             </div>
 
@@ -428,7 +424,7 @@ export default function AboutPage() {
           </div>
 
           {/* =============================================================== */}
-          {/* 6. ANIMATED METRICS ROW (65250+, 23160+, 150+, 20+)              */}
+          {/* 6. ANIMATED METRICS ROW (46,000+, 350+, 36+, 10-Year)          */}
           {/* =============================================================== */}
           <div className="mb-20 sm:mb-28 p-8 sm:p-12 rounded-[32px] sm:rounded-[40px] bg-[#2C1E16] text-white shadow-xl">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
@@ -451,10 +447,10 @@ export default function AboutPage() {
           <div className="mb-20 sm:mb-28">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="text-xs uppercase tracking-widest font-bold text-[#9C5427] block mb-2">
-                MATERIAL HONESTY &amp; STANDARDS
+                OUR PRINCIPLES
               </span>
               <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#2C1E16] tracking-tight">
-                OUR ARCHITECTURAL PILLARS.
+                WHAT EVERY KALYAN PROJECT STANDS ON.
               </h2>
             </div>
 
@@ -484,13 +480,13 @@ export default function AboutPage() {
           <div className="p-8 sm:p-12 lg:p-16 rounded-[34px] sm:rounded-[44px] bg-[#F5EFEB] border border-[#2C1E16]/8 text-[#2C1E16] flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="max-w-2xl">
               <span className="text-xs uppercase tracking-widest font-bold text-[#9C5427] block mb-2">
-                READY TO BEGIN YOUR JOURNEY?
+                READY TO BEGIN?
               </span>
               <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight leading-tight mb-3">
-                LET&apos;S CREATE A HOME THAT FEELS INDIVIDUAL TO YOU.
+                LET&apos;S CREATE A HOME THAT FEELS LIKE YOU.
               </h2>
               <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed">
-                Connect directly with Debakalyan Mohanty and our principal architectural team. Schedule a complimentary on-site laser measurement and 3D consultation across Bhubaneswar, Cuttack, or Puri.
+                Book a free site visit with laser measurement and a 3D design consultation at your home.
               </p>
             </div>
 

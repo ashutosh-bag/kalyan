@@ -319,9 +319,9 @@ export default function ProjectsSection() {
     () => [
       { label: 'All Works', value: 'all', count: allLandingProjects.length },
       {
-        label: 'Front Elevation',
-        value: 'front-elevation',
-        count: allLandingProjects.filter((p) => p.hasFrontElevation).length,
+        label: 'Residential',
+        value: 'residential',
+        count: allLandingProjects.filter((p) => p.category === 'residential').length,
       },
       {
         label: 'Hotels & Hospitality',
@@ -329,9 +329,9 @@ export default function ProjectsSection() {
         count: allLandingProjects.filter((p) => p.category === 'hospitality').length,
       },
       {
-        label: 'Residential',
-        value: 'residential',
-        count: allLandingProjects.filter((p) => p.category === 'residential').length,
+        label: 'Front Elevation',
+        value: 'front-elevation',
+        count: allLandingProjects.filter((p) => p.hasFrontElevation).length,
       },
     ],
     [allLandingProjects]
@@ -361,9 +361,7 @@ export default function ProjectsSection() {
               OUR PROJECTS
             </h2>
             <p className="text-[#5C564E] text-sm sm:text-base max-w-2xl leading-relaxed">
-              Step from exterior architecture into bespoke interior spaces. Commissions with{' '}
-              <strong className="text-[#1A1815] font-semibold">front elevation designs</strong> lead our showcase, followed by complete{' '}
-              <strong className="text-[#1A1815] font-semibold">3D interior suites</strong> tailored across Odisha.
+              Hotels, villas, apartments and offices we have designed and delivered across Odisha. Each project shows the location, size and what we built.
             </p>
           </div>
 
@@ -372,12 +370,12 @@ export default function ProjectsSection() {
             <div className="p-5 sm:p-6 rounded-2xl bg-white/90 backdrop-blur-sm border border-[#1A1815]/10 shadow-[0_8px_30px_rgba(26,24,21,0.04)]">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9C5427]">
-                  Private Site Assessment
+                  Free Site Assessment
                 </span>
                 <Award className="w-4 h-4 text-[#9C5427]" />
               </div>
               <p className="text-xs text-[#68625A] leading-relaxed mb-4">
-                Planning a hotel, villa, or residence? Consult directly with our principal architectural designer.
+                Share your floor plan or book a visit. Our designer measures your space and gives you a 3D concept and an itemised estimate.
               </p>
               <div className="flex items-center gap-2.5">
                 <Link
@@ -406,7 +404,7 @@ export default function ProjectsSection() {
             <div className="text-2xl sm:text-3xl font-black text-[#1A1815] tracking-tight">
               <AnimatedMetric target={46000} suffix="+" formatComma />
             </div>
-            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Sq. Ft. Transformed</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Sq. Ft. Delivered</div>
           </div>
           <div className="py-4 px-4 sm:px-6">
             <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">
@@ -422,9 +420,9 @@ export default function ProjectsSection() {
           </div>
           <div className="py-4 px-4 sm:px-6">
             <div className="text-2xl sm:text-3xl font-black text-[#9C5427] tracking-tight">
-              <AnimatedRangeMetric minTarget={45} maxTarget={90} />
+              <AnimatedRangeMetric minTarget={45} maxTarget={60} />
             </div>
-            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Days Handover SLA</div>
+            <div className="text-[11px] uppercase tracking-[0.16em] text-[#68625A] font-semibold mt-1">Days Handover</div>
           </div>
         </div>
 

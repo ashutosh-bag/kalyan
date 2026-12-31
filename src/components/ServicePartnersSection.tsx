@@ -18,27 +18,27 @@ const COMMITMENTS = [
   {
     icon: ShieldCheck,
     title: 'Quality Assurance',
-    desc: 'Trusted brands that meet the highest standards.',
+    desc: 'Branded, certified materials only, named in your quote.',
   },
   {
     icon: Handshake,
     title: 'Reliable Partnerships',
-    desc: 'Timely delivery and consistent material support.',
+    desc: 'Long-term supply partners mean fewer delays on site.',
   },
   {
     icon: Lightbulb,
-    title: 'Innovative Solutions',
-    desc: 'Cutting-edge hardware, lighting & smart finishes.',
+    title: 'Practical Innovation',
+    desc: 'Smart storage, soft-close fittings and efficient lighting.',
   },
   {
     icon: Leaf,
-    title: 'Sustainable Approach',
-    desc: 'Eco-friendly, low-VOC & durable products.',
+    title: 'Built for Odisha',
+    desc: 'Moisture- and termite-resistant choices for a humid climate.',
   },
   {
     icon: Smile,
     title: 'Customer Satisfaction',
-    desc: 'Spaces crafted to exceed every expectation.',
+    desc: 'Every project ends with a quality check and a walkthrough with you.',
   },
 ];
 
@@ -108,7 +108,7 @@ export default function ServicePartnersSection() {
           <div className="flex items-center justify-center gap-2.5 mb-3">
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-              STRONG PARTNERSHIPS · SUPERIOR SPACES
+              TRUSTED BRANDS · BETTER HOMES
             </span>
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
           </div>
@@ -116,7 +116,7 @@ export default function ServicePartnersSection() {
             OUR SERVICE <span className="text-[#9C5427]">PARTNERS.</span>
           </h2>
           <p className="text-sm sm:text-base text-[#68625A] leading-relaxed">
-            Organized by what each authorized partner provides — from marine plywood and precision hardware to electricals, lighting, sanitaryware, and structural essentials.
+            We build with brands that hold up in Odisha&apos;s heat and humidity, and we name each brand in your BOQ.
           </p>
         </div>
       </div>

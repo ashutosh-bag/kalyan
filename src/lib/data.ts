@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-hotel-white-sand',
     slug: 'hotel-white-sands-puri-architecture-interiors',
-    title: 'Hotel White Sands — Puri',
+    title: 'Hotel White Sands, Puri',
     category: 'hospitality',
     structureType: 'Boutique Hotel & Commercial Architecture',
     hasFrontElevation: true,
@@ -216,7 +216,7 @@ export const PROJECTS: Project[] = [
       '/images/ourprojects/hotel-white-sand/interior-9.jpg',
       '/images/ourprojects/hotel-white-sand/interior-10.jpg',
     ],
-    description: 'Complete 3D architectural facade engineering and grand turnkey interior execution for Hotel White Sands, Puri. Features a prominent illuminated modernist building elevation, soaring double-height lobby with Italian marble, custom brass chandelier, Chesterfield lounges, and luxury guest suites.',
+    description: 'Complete hotel interiors for a sea-facing property in Puri: lobby, rooms and common areas, built with salt-air-resistant materials.',
     client: 'Hotel White Sands Management',
     featured: true,
     materials: ['Italian Statuario Marble', 'Curtain Wall Glazing System', 'Custom Chesterfield Leather', 'High-Spec Commercial BWR Ply'],
@@ -224,7 +224,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-kaushik-residence',
     slug: 'kaushik-residence-contemporary-villa-cuttack',
-    title: 'The Kaushik Residence — Triplex Villa',
+    title: 'The Kaushik Residence',
     category: 'residential',
     structureType: 'Contemporary Villa Architecture',
     hasFrontElevation: true,
@@ -265,7 +265,7 @@ export const PROJECTS: Project[] = [
       '/images/ourprojects/kaushik-house/interior-5.jpg',
       '/images/ourprojects/kaushik-house/interior-6.jpg',
     ],
-    description: 'End-to-end architectural elevation and turnkey interior fit-out for the Kaushik Residence. From the cantilevered curved balconies and fluted timber soffits on the exterior structure, to custom acoustic bedroom paneling, layered cove lighting, and tailored millwork executed inside.',
+    description: 'Triplex villa interiors covering living, dining, bedrooms and a modular kitchen, delivered turnkey.',
     client: 'Mr. Kaushik & Family',
     featured: true,
     materials: ['Fluted Timber Soffits', 'Acoustic Headboard Wall', 'Concealed Circadian LEDs', 'Toughened Glass Balustrades'],
@@ -273,7 +273,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-koraput-hotel-3d',
     slug: 'koraput-hotel-project-3d',
-    title: 'KORAPUT HOTEL PROJECT 3D',
+    title: 'Koraput Hotel Project',
     category: 'hospitality',
     structureType: 'Hotel Front Elevation & 3D Interiors',
     hasFrontElevation: true,
@@ -285,7 +285,7 @@ export const PROJECTS: Project[] = [
     interiorHero: encodeURI('/images/ourprojects/KORAPUT HOTEL PROJECT 3D/extracted/img-03.jpg'),
     galleryInteriors: ourProjectPaths('KORAPUT HOTEL PROJECT 3D/extracted', rangeImageFiles('img-', 3, 59)),
     gallery: ourProjectPaths('KORAPUT HOTEL PROJECT 3D/extracted', rangeImageFiles('img-', 1, 59)),
-    description: 'Complete hotel architectural elevation alongside 3D interior visualization for Balkrishna Palace in Koraput — spanning illuminated exterior facades, double-height lobby reception, fine dining, lounge bar, rooftop terrace, and luxury suites.',
+    description: '3D design for a hotel in Koraput, covering reception, lobby and guest rooms.',
     client: 'Balkrishna Palace Hotel, Koraput',
     featured: true,
     materials: ['Architectural Facade Columns', 'Calacatta & Emperador Marble', 'Custom Brass Chandeliers', 'Acoustic Lounge Woodwork'],
@@ -293,7 +293,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-shree-villa',
     slug: 'shree-villa-master-suite-renovation',
-    title: 'Shree Villa — Executive Suite Renovation',
+    title: 'Shree Villa, Bhubaneswar',
     category: 'residential',
     structureType: 'Bedroom 3D & Renovation Execution',
     hasFrontElevation: false,
@@ -330,7 +330,7 @@ export const PROJECTS: Project[] = [
       '/images/ourprojects/shree-villa/3d-view-2.jpg',
       '/images/ourprojects/shree-villa/interior-7.jpg',
     ],
-    description: 'A benchmark 3D-to-reality transformation for Shree Villa. The master bedroom suite showcases custom fluted archways, an illuminated backlit floral wallpaper niche, modular lacquered wardrobes, and ambient warm illumination perfectly realized from 3D visualization to on-site execution.',
+    description: 'Renovation of an executive suite with new wardrobes, panelling, ceiling and lighting.',
     client: 'Shree Villa Estate',
     featured: true,
     materials: ['Architectural Fluted Arches', 'Backlit Wallpaper Niches', 'High-Gloss Wardrobe Systems', 'Calacatta Vein Marble Floors'],
@@ -338,7 +338,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-cuttack-3d-work',
     slug: 'cuttack-3d-work',
-    title: 'Cuttack 3D work',
+    title: 'Cuttack Residence',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -428,7 +428,7 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.58.49 PM (2).jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.50 PM.jpeg',
     ]),
-    description: 'Comprehensive 3D interior design visualization for our Cuttack residential site — featuring floating staircases, stone-clad dining walls, luxury master suites, custom TV paneling, and spa-inspired bathrooms.',
+    description: '3D interior design for a family home in Cuttack.',
     client: 'Cuttack Residence',
     featured: true,
     materials: ['Floating Timber Staircase', 'Quilted Leather Headboards', 'Marble Bath Enclosures', 'Recessed Cove Ceilings'],
@@ -436,7 +436,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-debabrata-sir-site',
     slug: 'debabrata-sir-site',
-    title: 'DEBABRATA SIR SITE',
+    title: 'Debabrata Residence, Bhubaneswar',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -446,7 +446,7 @@ export const PROJECTS: Project[] = [
     interiorHero: encodeURI('/images/ourprojects/DEBABRATA SIR SITE/extracted/img-01.jpg'),
     galleryInteriors: ourProjectPaths('DEBABRATA SIR SITE/extracted', rangeImageFiles('img-', 1, 19)),
     gallery: ourProjectPaths('DEBABRATA SIR SITE/extracted', rangeImageFiles('img-', 1, 19)),
-    description: 'Complete 3D interior concepts for Debabrata Sir’s residence — showcasing bespoke bedroom wall moldings, open living-dining spaces with brass console accents, a glossy teal modular kitchen, and modern marble bathrooms.',
+    description: 'Complete home interior project in Bhubaneswar.',
     client: 'Mr. Debabrata',
     featured: true,
     materials: ['Wall Molding Panels', 'Teal Acrylic Kitchen', 'Backlit Vanity Mirrors', 'Italian Marble Flooring'],
@@ -454,7 +454,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-dinesh-sir-sundargarh',
     slug: 'dinesh-sir-3d-work-sundargarh',
-    title: 'Dinesh sir 3D work Sundargarh',
+    title: 'Dinesh Residence, Sundargarh',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -496,7 +496,7 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.58.14 PM (2).jpeg',
       'WhatsApp Image 2026-12-18 at 2.58.15 PM.jpeg',
     ]),
-    description: 'Bespoke 3D interior designs for Dinesh Sir in Sundargarh — featuring fluted walnut living rooms, geometric backlit false ceilings, arched lotus feature niches, and serene study-lounge corners.',
+    description: '3D interior design for a family home in Sundargarh.',
     client: 'Mr. Dinesh, Sundargarh',
     featured: true,
     materials: ['Fluted Walnut Louvers', 'Track & Crystal Chandeliers', 'Backlit Arch Niches', 'Textured Stone Wall Cladding'],
@@ -504,7 +504,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-sanjay-sir-nageswartangi',
     slug: 'sanjay-sir-3d-work-nageswartangi',
-    title: 'Sanjay sir 3d work nageswartangi',
+    title: 'Sanjay Residence, Nageswartangi',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -550,7 +550,7 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.57.15 PM.jpeg',
       'WhatsApp Image 2026-12-18 at 2.57.15 PM (1).jpeg',
     ]),
-    description: 'Tailored residential 3D interior designs for Sanjay Sir at Nageswartangi — including carved teakwood pooja mandir units, pastel modular kitchens, window seating wardrobes, and bright contemporary bedrooms.',
+    description: '3D interior design for a home in Old Town, Bhubaneswar.',
     client: 'Mr. Sanjay, Nageswartangi',
     featured: true,
     materials: ['Carved Teak Pooja Mandir', 'Matte Sage & Pastel Laminates', 'Gold Brass Handles', 'Curved Cove False Ceilings'],
@@ -558,7 +558,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-shashikant-sir-patia',
     slug: 'shashikant-sir-3d-work-patia',
-    title: 'Shashikant sir 3d work patia',
+    title: 'Shashikant Residence, Patia',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -592,7 +592,7 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.57.09 PM (1).jpeg',
       'WhatsApp Image 2026-12-18 at 2.57.09 PM (2).jpeg',
     ]),
-    description: 'Modern apartment 3D interior designs for Shashikant Sir in Patia — featuring sage-green & cream modular kitchens with open wicker baskets, warm rose-gold bedroom suites, and arched dressing vanities.',
+    description: '3D interior design for an apartment in Patia.',
     client: 'Mr. Shashikant, Patia',
     featured: true,
     materials: ['Sage & Cream Modular Kitchen', 'Backlit Floral Bed Wall', 'Arched Vanity Mirrors', 'Built-in Loft Wardrobes'],
@@ -600,7 +600,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'kyn-proj-shubhashree-maam-jharpada',
     slug: 'shubhashree-maam-3d-work-jharpada',
-    title: "Shubhashree ma'am 3d work jharpada",
+    title: 'Shubhashree Residence, Jharpada',
     category: 'residential',
     structureType: 'Interior 3D Visualization',
     hasFrontElevation: false,
@@ -620,7 +620,7 @@ export const PROJECTS: Project[] = [
       'WhatsApp Image 2026-12-18 at 2.56.38 PM (1).jpeg',
       'WhatsApp Image 2026-12-18 at 2.56.38 PM (2).jpeg',
     ]),
-    description: 'Refined 3D living and dining interior concepts for Shubhashree Ma’am in Jharpada — combining carved jaali partition screens, warm teakwood dining suites, botanical wall art, and brass ring chandeliers.',
+    description: '3D interior design for a home in Jharpada.',
     client: "Shubhashree Ma'am, Jharpada",
     featured: true,
     materials: ['Carved Jaali Partition', 'Solid Teak Dining Suite', 'Sage Patterned Crockery Units', 'Warm Brass Ring Chandelier'],
@@ -889,28 +889,51 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const FAQS: FaqItem[] = [
   {
     id: 'faq-01',
-    question: 'WHAT EXACTLY DOES AN INTERIOR DESIGNER DO?',
-    answer: 'An interior designer specializes in creating functional, aesthetically appealing, and safe interior spaces by strategically selecting materials, colors, furniture, lighting, and finishes. They work closely with clients to understand their preferences and requirements, ensuring the design aligns with both style and functionality while adhering to building codes and regulations.',
+    question: 'How much does interior design cost in Bhubaneswar?',
+    answer:
+      'At Kalyan Design Studio, full-home packages start at ₹1.8 lakh for a studio, ₹3.5 lakh for a 1BHK, ₹4.5 lakh for a 2BHK and ₹5.6 lakh for a 3BHK. Your final price depends on size and finishes and is fixed in an itemised BOQ after a free site visit.',
   },
   {
     id: 'faq-02',
-    question: 'WHAT IS THE ROLE OF THE INTERIOR DESIGNER?',
-    answer: 'The role of an interior designer involves conceptualizing and executing design solutions that enhance the functionality and visual appeal of interior spaces. They collaborate with clients to understand their needs, select appropriate materials, and ensure compliance with safety standards, while balancing aesthetics, practicality, and environmental considerations.',
+    question: 'How long does a full-home interior take?',
+    answer:
+      'Most flats are handed over in 45 days from design approval. Studios take about 30 days, penthouses 50 and villas 60, with a penalty clause if we are late.',
   },
   {
     id: 'faq-03',
-    question: 'WHAT ARE THE 7 ELEMENTS OF INTERIOR DESIGN?',
-    answer: 'The seven key elements of interior design are space, line, form, light, color, texture, and pattern. These elements work together to create harmonious and functional interiors. By balancing these components, interior designers craft visually appealing, comfortable, and practical spaces that align with the client’s needs and preferences.',
+    question: 'What does a 2BHK package include?',
+    answer:
+      'The ₹4.5 lakh 2BHK package includes a modular kitchen, wardrobes, a TV unit, false ceiling and free design consultancy. Loose furniture, appliances and painting are quoted separately.',
   },
   {
     id: 'faq-04',
-    question: 'DOES INTERIOR DESIGN INCLUDES FURNITURE?',
-    answer: 'Yes, interior design includes furniture as a critical component. Furniture enhances functionality, defines space, and contributes to the overall aesthetic of a design. Interior designers select and arrange furniture to complement the design concept, ensuring it aligns with spatial planning, ergonomics, and the client’s style preferences.',
+    question: 'Which plywood do you use for kitchens?',
+    answer:
+      'We use boiling-water-proof (BWP) plywood for kitchen carcasses and sink bases, because Odisha’s humidity makes ordinary plywood swell over time.',
   },
   {
     id: 'faq-05',
-    question: 'WHY INTERIOR DESIGN?',
-    answer: 'Interior design is essential for creating functional, aesthetically pleasing environments that enhance the quality of life. It optimizes space, improves safety, and fosters comfort, reflecting personal or brand identity. By harmonizing elements like color, texture, and lighting, interior design transforms spaces into cohesive, purposeful environments tailored to users\' needs.',
+    question: 'Do I see the design before work starts?',
+    answer:
+      'Yes. You get 2D floor plans and photo-realistic 3D designs of every room, and work starts only after you approve them.',
+  },
+  {
+    id: 'faq-06',
+    question: 'Are there hidden charges?',
+    answer:
+      'No. The itemised BOQ lists every material, brand and price before work starts, and it changes only if you add or change items.',
+  },
+  {
+    id: 'faq-07',
+    question: 'Which areas do you serve?',
+    answer:
+      'We visit sites across Bhubaneswar, Cuttack and Puri, and take projects in other Odisha districts on request.',
+  },
+  {
+    id: 'faq-08',
+    question: 'How do I book a free site visit?',
+    answer:
+      'Call or WhatsApp +91 75040 41040, or fill in the form on our Contact page. A designer replies within 24 hours.',
   },
 ];
 
@@ -961,6 +984,19 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   { id: 43, image: '/images/recent/PHOTO-2026-11-17-15-25-55.jpeg', title: 'Compact Office Pantry — Warm Timber Cabinetry', category: 'commercial' },
   { id: 44, image: encodeURI('/images/recent/PHOTO-2026-11-17-15-25-55 2.jpeg'), title: 'Modern Oak Pantry — Entry & Under-Cabinet Lighting', category: 'commercial' },
   { id: 45, image: '/images/recent/PHOTO-2026-11-17-15-26-59.jpeg', title: 'L-Shaped Oak Pantry & Coffee Station Corner', category: 'commercial' },
+  // Meliqa Salon & Spa — Completed Commercial Project
+  { id: 46, image: '/images/recent/meliqa-salon-spa/meliqa-01-reception-poster.jpg', title: 'Meliqa Salon & Spa — Reception Counter', category: 'commercial' },
+  { id: 47, image: '/images/recent/meliqa-salon-spa/meliqa-02-reception-desk.jpg', title: 'Meliqa Salon & Spa — Front Desk & Entry Lounge', category: 'commercial' },
+  { id: 48, image: '/images/recent/meliqa-salon-spa/meliqa-03-styling-arches-poster.jpg', title: 'Meliqa Salon & Spa — Arched Styling Station', category: 'commercial' },
+  { id: 49, image: '/images/recent/meliqa-salon-spa/meliqa-04-styling-hall-wide.jpg', title: 'Meliqa Salon & Spa — Styling Hall & Backlit Arches', category: 'commercial' },
+  { id: 50, image: '/images/recent/meliqa-salon-spa/meliqa-05-jaali-partition.jpg', title: 'Meliqa Salon & Spa — Carved Jaali Partition Divider', category: 'commercial' },
+  { id: 51, image: '/images/recent/meliqa-salon-spa/meliqa-06-hallway-partition.jpg', title: 'Meliqa Salon & Spa — Hallway & Ceiling Perspective', category: 'commercial' },
+  { id: 52, image: '/images/recent/meliqa-salon-spa/meliqa-07-waiting-lounge.jpg', title: 'Meliqa Salon & Spa — Client Waiting Lounge', category: 'commercial' },
+  { id: 53, image: '/images/recent/meliqa-salon-spa/meliqa-08-reception-detail.jpg', title: 'Meliqa Salon & Spa — Reception Side & Accent Wall', category: 'commercial' },
+  { id: 54, image: '/images/recent/meliqa-salon-spa/meliqa-09-hair-wash-bay.jpg', title: 'Meliqa Salon & Spa — Hair Wash & Backwash Bay', category: 'commercial' },
+  { id: 55, image: '/images/recent/meliqa-salon-spa/meliqa-10-therapy-room.jpg', title: 'Meliqa Salon & Spa — Ambient Therapy Room', category: 'commercial' },
+  { id: 56, image: '/images/recent/meliqa-salon-spa/meliqa-11-steam-suite.jpg', title: 'Meliqa Salon & Spa — Private Steam & Treatment Suite', category: 'commercial' },
+  { id: 57, image: '/images/recent/meliqa-salon-spa/meliqa-12-led-corridor.jpg', title: 'Meliqa Salon & Spa — Linear LED Corridor', category: 'commercial' },
 ];
 
 export const INTERIOR_PACKAGES: InteriorPackage[] = [

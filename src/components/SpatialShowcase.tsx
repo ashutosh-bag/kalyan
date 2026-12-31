@@ -76,7 +76,7 @@ const FURNISHED_HOTSPOTS: Hotspot[] = [
 const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'patia-grand-living',
-    title: 'Double-Height Atrium & Travertine Lounge',
+    title: 'Double-Height Living Room',
     category: 'living',
     categoryLabel: 'Grand Living',
     location: 'Patia Villa, Bhubaneswar',
@@ -87,7 +87,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'calacatta-kitchen',
-    title: 'Monolithic Calacatta Island & Culinary Suite',
+    title: 'Calacatta Island Kitchen',
     category: 'kitchen',
     categoryLabel: 'Culinary Architecture',
     location: 'Chandrasekharpur Duplex, Bhubaneswar',
@@ -98,7 +98,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'mahanadi-riverfront-salon',
-    title: 'Riverfront Panoramic Salon & Terrazzo Floor',
+    title: 'Riverfront Living Room with Terrazzo Floor',
     category: 'living',
     categoryLabel: 'Grand Living',
     location: 'CDA Sector 9, Cuttack',
@@ -109,7 +109,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'master-sanctuary',
-    title: 'Minimalist Master Suite & Courtyard View',
+    title: 'Minimalist Master Suite',
     category: 'bedroom',
     categoryLabel: 'Private Sanctuaries',
     location: 'Infocity Penthouse, Bhubaneswar',
@@ -120,7 +120,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'courtyard-spa-bath',
-    title: 'Open-Air Tropical Spa Bath with Laterite Tub',
+    title: 'Open-Air Spa Bath with Laterite Tub',
     category: 'bedroom',
     categoryLabel: 'Private Sanctuaries',
     location: 'Puri Coastal Villa, Marine Drive',
@@ -131,7 +131,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'bespoke-library-salon',
-    title: 'The Brass & Rosewood Private Study',
+    title: 'Brass & Rosewood Study',
     category: 'details',
     categoryLabel: 'Bespoke Joinery',
     location: 'Saheed Nagar Estate, Bhubaneswar',
@@ -142,7 +142,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'artisanal-dining',
-    title: 'Artisanal Dining Pavilion & Chandelier Atrium',
+    title: 'Dining Room with Chandelier Atrium',
     category: 'kitchen',
     categoryLabel: 'Culinary Architecture',
     location: 'Jaydev Vihar Residence, Bhubaneswar',
@@ -153,7 +153,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
   },
   {
     id: 'sculptural-staircase',
-    title: 'Floating Cantilevered Staircase & Glass Void',
+    title: 'Floating Cantilever Staircase',
     category: 'details',
     categoryLabel: 'Bespoke Joinery',
     location: 'Patia Luxury Villa, Bhubaneswar',
@@ -286,12 +286,12 @@ export default function SpatialShowcase() {
             <div className="flex items-center gap-2.5 mb-3">
               <span className="w-6 h-[1.5px] bg-[#9C5427]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-                SPATIAL ARCHITECTURE SHOWCASE
+                BEFORE &amp; AFTER
               </span>
             </div>
             
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase text-[#1A1815] tracking-tight leading-tight">
-              BESPOKE SPACES CRAFTED WITH LIVING LIGHT.
+              FROM BARE SHELL TO FINISHED HOME.
             </h2>
             
             <p className="text-sm sm:text-base text-[#68625A] leading-relaxed mt-3">
@@ -303,7 +303,7 @@ export default function SpatialShowcase() {
           <div className="flex items-center gap-6 sm:gap-8 border-l border-[#1A1815]/10 pl-6 sm:pl-8 py-1">
             <div>
               <div className="text-2xl sm:text-3xl font-black text-[#1A1815]">100%</div>
-              <div className="text-[11px] uppercase tracking-wider font-semibold text-[#7A7369]">Bespoke Millwork</div>
+              <div className="text-[11px] uppercase tracking-wider font-semibold text-[#7A7369]">Custom Woodwork</div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-black text-[#9C5427]">350+</div>
@@ -311,7 +311,7 @@ export default function SpatialShowcase() {
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-black text-[#1A1815]">Vastu</div>
-              <div className="text-[11px] uppercase tracking-wider font-semibold text-[#7A7369]">Precision Flow</div>
+              <div className="text-[11px] uppercase tracking-wider font-semibold text-[#7A7369]">Aligned Layouts</div>
             </div>
           </div>
         </div>
@@ -376,7 +376,7 @@ export default function SpatialShowcase() {
                     : 'bg-transparent text-[#1A1815] hover:bg-neutral-100'
                 }`}
               >
-                Circadian Lighting Mode
+                Day / Evening lighting
               </button>
             </div>
           </div>
@@ -503,7 +503,7 @@ export default function SpatialShowcase() {
                   <div className="absolute top-6 right-6 z-20">
                     <div className="px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#9C5427]/40 text-xs font-semibold text-white flex items-center gap-2 shadow-lg">
                       <Sparkles className="w-3.5 h-3.5 text-[#9C5427]" />
-                      <span>AFTER: Filled with Turnkey Interior</span>
+                      <span>After: Kalyan turnkey interior</span>
                     </div>
                   </div>
                 </div>
@@ -564,7 +564,7 @@ export default function SpatialShowcase() {
                     <div className="absolute top-6 left-6 z-20">
                       <div className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#1A1815]/15 text-xs font-semibold text-[#1A1815] flex items-center gap-2 shadow-lg">
                         <Building2 className="w-3.5 h-3.5 text-[#9C5427]" />
-                        <span>BEFORE: Empty Bare-Shell Room</span>
+                        <span>Before: Bare-shell flat</span>
                       </div>
                     </div>
                   </>
@@ -665,7 +665,7 @@ export default function SpatialShowcase() {
                 </span>
                 <h4 className="text-xl sm:text-2xl lg:text-3xl font-playfair font-bold text-white drop-shadow-md">
                   {comparisonMode === 'empty-to-furnished' 
-                    ? 'The 45-Day Architectural Transformation'
+                    ? 'The 45-day transformation'
                     : 'The Patia Monolithic Villa — Double-Height Atrium'
                   }
                 </h4>
@@ -708,10 +708,10 @@ export default function SpatialShowcase() {
             {/* Filter Tabs */}
             <div className="flex flex-wrap items-center gap-2 bg-white/95 border border-[#9C5427]/20 rounded-full p-1.5 backdrop-blur-lg shadow-sm">
               {[
-                { id: 'all', label: 'All Sanctuaries' },
-                { id: 'living', label: 'Grand Living' },
-                { id: 'kitchen', label: 'Culinary' },
-                { id: 'bedroom', label: 'Private Suites' },
+                { id: 'all', label: 'All Spaces' },
+                { id: 'living', label: 'Living Rooms' },
+                { id: 'kitchen', label: 'Kitchens' },
+                { id: 'bedroom', label: 'Bedrooms' },
                 { id: 'details', label: 'Joinery & Stairs' },
               ].map((tab) => (
                 <button

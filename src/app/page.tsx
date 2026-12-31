@@ -8,6 +8,7 @@ import AboutSection from '@/components/AboutSection';
 import ServicesSection from '@/components/ServicesSection';
 import GoogleReviewsSection from '@/components/GoogleReviewsSection';
 import ServicePartnersSection from '@/components/ServicePartnersSection';
+import HomeFaqSection from '@/components/HomeFaqSection';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -44,6 +45,9 @@ export default function Home() {
 
         {/* Authorized Service Partners Logo Marquee */}
         <ServicePartnersSection />
+
+        {/* Frequently Asked Questions (Home Quick Answers) */}
+        <HomeFaqSection />
       </main>
 
       {/* Corporate Footer with Newsletter & Links */}

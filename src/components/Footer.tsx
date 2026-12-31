@@ -12,7 +12,7 @@ export default function Footer() {
     { name: 'Projects', href: '/projects' },
     { name: 'Gallery', href: '/gallery' },
     { name: '360° View', href: '/#360-view' },
-    { name: 'Q&A', href: '/qa' },
+    { name: 'FAQ', href: '/qa' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -40,14 +40,14 @@ export default function Footer() {
             </div>
 
             <p className="text-xs sm:text-sm text-[#5C564E] leading-relaxed max-w-sm pt-2">
-              Best Interior Design Company in Bhubaneswar, transforming spaces with elegant, functional designs across Odisha.
+              Kalyan Design Studio is an interior design and turnkey execution studio in Bhubaneswar, designing homes, hotels and offices across Odisha with 3D design, itemised pricing and a 45-day handover.
             </p>
 
             {/* Direct Contact Info */}
             <div className="space-y-2.5 pt-2 text-xs sm:text-[13px] text-[#5C564E]">
               <div className="flex items-start gap-2.5">
                 <span className="text-[#9C5427] font-mono shrink-0" aria-hidden="true">📍</span>
-                <span className="leading-relaxed">3181/5466, Puri-NH Bypass, Baragada, Bhubaneswar, Odisha 751018</span>
+                <span className="leading-relaxed">3181/5466, Puri–NH Bypass, Baragada, Bhubaneswar, Odisha 751018</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="text-[#9C5427] font-mono shrink-0" aria-hidden="true">📞</span>
@@ -69,7 +69,7 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <span className="text-[#9C5427] font-mono shrink-0" aria-hidden="true">🕒</span>
-                <span>Mon – Sat: 10:00 AM – 8:00 PM</span>
+                <span>Monday–Saturday, 10:00 AM–8:00 PM &bull; Sunday by appointment</span>
               </div>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Footer() {
           {/* Navigation Links (Col 6-8) */}
           <div className="lg:col-span-3 min-w-0">
             <h4 className="text-xs uppercase tracking-[0.25em] text-[#9C5427] font-bold mb-4">
-              Explore Studio
+              Explore
             </h4>
             <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-x-6 gap-y-2.5">
               {navLinks.map((item) => (
@@ -96,7 +96,7 @@ export default function Footer() {
           {/* Google Maps Embed (Col 9-12) */}
           <div className="md:col-span-2 lg:col-span-4 space-y-4 min-w-0">
             <h4 className="text-xs uppercase tracking-[0.25em] text-[#9C5427] font-bold">
-              Studio Location
+              Visit Our Studio
             </h4>
             <div className="w-full h-44 sm:h-48 lg:h-44 rounded-2xl overflow-hidden border border-[#9C5427]/25 bg-white shadow-md">
               <iframe
@@ -110,7 +110,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-[11px] text-[#7C6F5E] ">
-              Baragada, Puri-NH Bypass, Bhubaneswar &bull; Serving all Odisha districts.
+              Baragada, Puri–NH Bypass, Bhubaneswar &bull; Projects across Odisha
             </p>
           </div>
 
@@ -124,7 +124,7 @@ export default function Footer() {
             <span className="hidden sm:inline" aria-hidden="true">&bull;</span>
             <a href="mailto:info@kalyandesignstudio.com" className="hover:text-[#1A1815] transition-colors break-all sm:break-normal">info@kalyandesignstudio.com</a>
             <span className="hidden sm:inline" aria-hidden="true">&bull;</span>
-            <a href="https://g.co/kgs/VwVxACj" target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1815] transition-colors whitespace-nowrap">Verified Google Listing</a>
+            <a href="https://g.co/kgs/VwVxACj" target="_blank" rel="noopener noreferrer" className="hover:text-[#1A1815] transition-colors whitespace-nowrap">Read Our Google Reviews</a>
           </div>
         </div>
 

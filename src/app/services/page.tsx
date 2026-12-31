@@ -34,6 +34,7 @@ import {
   Lightbulb,
   Sparkles,
   KeyRound,
+  ChevronDown,
 } from 'lucide-react';
 
 function renderPillarIcon(icon: ServicePillar['icon']) {
@@ -58,6 +59,7 @@ function renderPillarIcon(icon: ServicePillar['icon']) {
 
 export default function ServicesPage() {
   const [selectedDivision, setSelectedDivision] = useState<'all' | ServiceDivision>('all');
+  const [openServiceFaq, setOpenServiceFaq] = useState<number | null>(0);
   const [modalState, setModalState] = useState<{
     service: PortfolioServiceCategory;
     mediaIndex: number;
@@ -140,16 +142,16 @@ export default function ServicesPage() {
               <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
                 <span className="w-8 h-[1.5px] bg-[#9C5427]" />
                 <span className="text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold text-[#7D6858]">
-                  COMPLETE INTERIOR DESIGN SOLUTIONS · CONCEPT TO EXECUTION
+                  COMPLETE INTERIOR SOLUTIONS · CONCEPT TO HANDOVER
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black uppercase text-[#2C1E16] leading-[1.04] tracking-[-0.03em] mb-4 sm:mb-5">
-                OUR <span className="text-[#9C5427]">SERVICES</span> &amp; FULL DISCIPLINE CATALOG.
+                OUR <span className="text-[#9C5427]">SERVICES</span>
               </h1>
 
               <p className="text-sm sm:text-base lg:text-lg text-[#5C534A] leading-relaxed max-w-2xl">
-                We provide end-to-end interior solutions — structured across all <strong>7 core service pillars</strong> from our portfolio, complete with multi-view 2D layouts, 3D designs, real execution photography, our 7-step process, and trusted brand partners.
+                Kalyan Design Studio offers 7 groups of interior services for homes and businesses in Odisha, from planning and 3D design to modular furniture, civil work and turnkey execution. Browse the services, see real project photos and our 7-step process.
               </p>
             </div>
 
@@ -158,7 +160,7 @@ export default function ServicesPage() {
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
                 <span className="text-2xl sm:text-3xl font-black text-[#9C5427]">7</span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  Core Service Pillars
+                  Service Groups
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
@@ -166,13 +168,13 @@ export default function ServicesPage() {
                   {PORTFOLIO_SERVICES.length}
                 </span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  Photo Galleries
+                  Project Galleries
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
                 <span className="text-2xl sm:text-3xl font-black text-[#2C1E16]">7-Step</span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  Turnkey Process
+                  Process
                 </span>
               </div>
               <div className="p-4 rounded-2xl bg-white border border-[#2C1E16]/8">
@@ -180,7 +182,7 @@ export default function ServicesPage() {
                   {SERVICE_PARTNERS.length}
                 </span>
                 <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#5C534A] mt-0.5">
-                  Service Partners
+                  Brand Partners
                 </span>
               </div>
             </div>
@@ -193,17 +195,17 @@ export default function ServicesPage() {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
-                  COMPLETE SCOPE OVERVIEW
+                  WHAT WE DO
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#2C1E16] tracking-tight mt-1">
-                  7 Detailed Service Pillars
+                  7 Service Groups
                 </h2>
               </div>
               <a
                 href="#residential-interior-design"
                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9C5427] hover:text-[#2C1E16] transition-colors"
               >
-                <span>Jump to Photo Galleries</span>
+                <span>Jump to Project Galleries</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -265,22 +267,22 @@ export default function ServicesPage() {
                     <KeyRound className="w-6 h-6" />
                   </div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E7A97C]">
-                    SINGLE-POINT DELIVERY
+                    ONE TEAM, ONE CONTRACT
                   </span>
                   <h3 className="text-xl font-black uppercase tracking-tight leading-tight mt-1 mb-3">
                     End-to-End Turnkey Projects
                   </h3>
                   <p className="text-xs sm:text-sm text-white/75 leading-relaxed mb-5">
-                    We manage everything — from initial idea to final handover, ensuring quality, timelines, and execution are handled seamlessly.
+                    We manage your project from the first idea to the final handover, so you do not have to coordinate carpenters, electricians, painters and suppliers yourself.
                   </p>
 
                   <ul className="space-y-2 border-t border-white/10 pt-4">
                     {[
-                      'Client-focused approach',
-                      'Modern & practical designs',
-                      'Transparent itemized pricing',
-                      'On-time guaranteed delivery',
-                      'Strong attention to detail',
+                      'Designs planned around your family or business',
+                      'Modern, practical layouts',
+                      'Itemised pricing with brand names',
+                      'Committed handover date',
+                      'Quality check before handover',
                     ].map((pt) => (
                       <li
                         key={pt}
@@ -464,14 +466,11 @@ export default function ServicesPage() {
           <section id="our-process" className="mt-20 sm:mt-24 scroll-mt-28">
             <div className="text-center max-w-3xl mx-auto mb-10">
               <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
-                A SEAMLESS JOURNEY · EXCEPTIONAL RESULTS
+                A CLEAR PATH FROM IDEA TO HANDOVER
               </span>
               <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#2C1E16] tracking-tight mt-2">
                 Our <span className="text-[#9C5427]">7-Step</span> Process
               </h2>
-              <p className="text-sm sm:text-base text-[#5C534A] mt-2">
-                From concept to completion, we keep every stage transparent, structured, and stress-free.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
@@ -502,14 +501,14 @@ export default function ServicesPage() {
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
-                    STRONG PARTNERSHIPS · SUPERIOR SPACES
+                    TRUSTED BRANDS · BETTER HOMES
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#2C1E16] tracking-tight mt-1">
-                    Trusted Service Partners
+                    Our Service Partners
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-[#5C534A] max-w-md">
-                  We collaborate with India&apos;s most trusted material, hardware, lighting, and sanitaryware brands for lasting quality.
+                  We use certified brands for every board, fitting and finish, and name them in your BOQ.
                 </p>
               </div>
 
@@ -551,7 +550,7 @@ export default function ServicesPage() {
                     45-Day Handover
                   </h3>
                   <p className="text-xs sm:text-sm text-white/70 mt-1 leading-relaxed">
-                    Committed residential turnaround with structured milestones and dedicated site supervision.
+                    For most residential projects, with a penalty clause if we are late.
                   </p>
                 </div>
               </div>
@@ -565,7 +564,7 @@ export default function ServicesPage() {
                     10-Year Warranty
                   </h3>
                   <p className="text-xs sm:text-sm text-white/70 mt-1 leading-relaxed">
-                    Long-term warranty on modular carcasses, hardware fittings, and precision craftsmanship.
+                    On modular carcasses, hardware and workmanship.
                   </p>
                 </div>
               </div>
@@ -576,10 +575,10 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-base sm:text-lg uppercase tracking-tight">
-                    2D &amp; 3D Precision
+                    2D &amp; 3D Before Work
                   </h3>
                   <p className="text-xs sm:text-sm text-white/70 mt-1 leading-relaxed">
-                    Detailed CAD layouts, multi-angle 3D renders, and itemized BOQs before site execution.
+                    CAD layouts, 3D designs and an itemised BOQ before we start.
                   </p>
                 </div>
               </div>
@@ -590,15 +589,87 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-base sm:text-lg uppercase tracking-tight">
-                    Vastu &amp; Climate Flow
+                    Vastu &amp; Climate
                   </h3>
                   <p className="text-xs sm:text-sm text-white/70 mt-1 leading-relaxed">
-                    Engineered for Odisha&apos;s tropical climate, natural airflow, and directional harmony.
+                    Layouts and materials planned for Odisha&apos;s climate, and Vastu where you want it.
                   </p>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* =============================================================== */}
+          {/* 8B. SERVICES FAQ (Matches PDF Page 16)                          */}
+          {/* =============================================================== */}
+          <section id="services-faq" className="mt-16 sm:mt-20 max-w-4xl mx-auto scroll-mt-28">
+            <div className="text-center mb-8 sm:mb-10">
+              <div className="flex items-center justify-center gap-2.5 mb-2">
+                <span className="w-6 h-[1.5px] bg-[#9C5427]" />
+                <span className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#9C5427]">
+                  SERVICES FAQ
+                </span>
+                <span className="w-6 h-[1.5px] bg-[#9C5427]" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#2C1E16] tracking-tight">
+                Common Questions About Our Services
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {[
+                {
+                  q: 'How much does a modular kitchen cost in Bhubaneswar?',
+                  a: 'The cost depends on the layout (L, U, parallel or island), the length of the kitchen and the shutter finish. Every kitchen is built on BWP plywood with soft-close hardware, and you get an exact itemised price after a free site visit.',
+                },
+                {
+                  q: 'Gypsum or PVC false ceiling: which is better in Odisha?',
+                  a: 'Gypsum gives a smooth, seamless finish for living rooms and bedrooms. PVC is waterproof and suits kitchens, bathrooms and balconies. In humid rooms we use moisture-resistant gypsum boards.',
+                },
+                {
+                  q: 'Do you do office and commercial interiors?',
+                  a: 'Yes. We design and build offices, hotels, restaurants, clinics, salons and showrooms, and can work after hours so your business stays open.',
+                },
+                {
+                  q: 'Can you design my house plan and front elevation?',
+                  a: 'Yes. We prepare Vastu-aligned 2D floor plans, 3D cut-aways and front elevation designs, usually within 7–15 days.',
+                },
+              ].map((faq, idx) => {
+                const isOpen = openServiceFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="bg-white rounded-2xl border border-[#2C1E16]/10 overflow-hidden shadow-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenServiceFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-[#2C1E16] hover:text-[#9C5427] transition-colors cursor-pointer"
+                    >
+                      <span>{faq.q}</span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${
+                          isOpen
+                            ? 'bg-[#9C5427] text-white rotate-180'
+                            : 'bg-[#FAF7F2] text-[#2C1E16]'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-5 pt-0">
+                        <div className="pt-3 border-t border-[#2C1E16]/8 text-xs sm:text-sm text-[#5C534A] leading-relaxed">
+                          {faq.a}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
           {/* =============================================================== */}
           {/* 9. BOOK A CONSULTATION DIRECTLY ON SERVICES PAGE                 */}
@@ -616,24 +687,24 @@ export default function ServicesPage() {
                   </span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#2C1E16] tracking-tight leading-tight">
-                  SCHEDULE A COMPLIMENTARY SITE VISIT &amp; 3D ESTIMATE.
+                  BOOK A FREE SITE VISIT &amp; 3D ESTIMATE.
                 </h2>
                 <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed">
-                  Our principal designers will visit your residence or commercial site across Bhubaneswar, Cuttack, Puri, or anywhere in Odisha, take measurements, and prepare a tailored 2D/3D proposal.
+                  Our designers visit homes and businesses across Bhubaneswar, Cuttack and Puri to measure your space and discuss your ideas, at no cost.
                 </p>
 
                 <div className="pt-2 space-y-3 text-sm text-[#2C1E16] font-semibold">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#9C5427]" />
-                    <span>Free on-site measurement &amp; spatial assessment</span>
+                    <span>Free laser measurement</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#9C5427]" />
-                    <span>Transparent package pricing &amp; 2D/3D layout concept</span>
+                    <span>Itemised, transparent pricing</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-[#9C5427]" />
-                    <span>Instant consultation via call: +91 75040 41040</span>
+                    <span>Quick answers on phone and WhatsApp: +91 75040 41040</span>
                   </div>
                 </div>
               </div>
@@ -663,7 +734,7 @@ export default function ServicesPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs uppercase tracking-wider font-bold text-[#2C1E16] mb-1.5">
-                          Your Full Name *
+                          Full Name *
                         </label>
                         <input
                           type="text"
@@ -678,7 +749,7 @@ export default function ServicesPage() {
                       </div>
                       <div>
                         <label className="block text-xs uppercase tracking-wider font-bold text-[#2C1E16] mb-1.5">
-                          Phone Number (WhatsApp) *
+                          Phone / WhatsApp *
                         </label>
                         <input
                           type="tel"
@@ -696,7 +767,7 @@ export default function ServicesPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs uppercase tracking-wider font-bold text-[#2C1E16] mb-1.5">
-                          Email Address
+                          Email
                         </label>
                         <input
                           type="email"
@@ -710,7 +781,7 @@ export default function ServicesPage() {
                       </div>
                       <div>
                         <label className="block text-xs uppercase tracking-wider font-bold text-[#2C1E16] mb-1.5">
-                          Service Category Interested In
+                          Service Needed
                         </label>
                         <select
                           value={formData.service}
@@ -756,7 +827,7 @@ export default function ServicesPage() {
 
                     <div>
                       <label className="block text-xs uppercase tracking-wider font-bold text-[#2C1E16] mb-1.5">
-                        Property Details &amp; Requirements
+                        Property Details &amp; Location
                       </label>
                       <textarea
                         rows={3}
@@ -784,7 +855,7 @@ export default function ServicesPage() {
                         <span>Submitting Request...</span>
                       ) : (
                         <>
-                          <span>Request Free Site Visit &amp; Quote</span>
+                          <span>Request Free Site Visit</span>
                           <ArrowRight className="w-4 h-4" />
                         </>
                       )}

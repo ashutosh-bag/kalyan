@@ -35,8 +35,8 @@ function AnimatedStatCounter({ target, suffix = '+' }: { target: number; suffix?
   }, [target]);
 
   return (
-    <span>
-      {count}
+    <span className="tabular-nums">
+      {count.toLocaleString('en-IN')}
       {suffix}
     </span>
   );
@@ -44,10 +44,10 @@ function AnimatedStatCounter({ target, suffix = '+' }: { target: number; suffix?
 
 export default function AboutSection() {
   const stats = [
-    { target: 65250, suffix: '+', label: 'Sq. Ft. Designed & Crafted' },
-    { target: 23160, suffix: '+', label: 'Hours of Craftsmanship' },
-    { target: 150, suffix: '+', label: 'Turnkey Homes Delivered' },
-    { target: 20, suffix: '+', label: 'Years of Combined Mastery' },
+    { target: 46000, suffix: '+', label: 'Sq. Ft. Designed & Built' },
+    { target: 350, suffix: '+', label: 'Homes Handed Over' },
+    { target: 36, suffix: '+', label: 'Featured Projects' },
+    { target: 45, suffix: '-Day', label: 'Turnkey Handover' },
   ];
 
   return (
@@ -96,16 +96,16 @@ export default function AboutSection() {
                 DEBAKALYAN MOHANTY
               </h2>
               <p className="text-xs uppercase tracking-wider text-[#7D6858] font-semibold mt-1">
-                Visionary Design Director &bull; Turnkey Specialist
+                Design Director &bull; Turnkey Specialist
               </p>
             </div>
 
             <blockquote className="border-l-3 sm:border-l-4 border-[#9C5427] pl-5 sm:pl-6 text-base sm:text-lg text-[#2C1E16] italic font-serif leading-relaxed">
-              &ldquo;Interior design is not merely about decorating an enclosure; it is the art of curating atmosphere, human emotion, and belongingness. In every villa, apartment, and commercial space we sculpt across Odisha, our promise is absolute craftsmanship, uncompromising material honesty, and spaces that feel uniquely yours.&rdquo;
+              &ldquo;A home should feel like the people who live in it. My job is to plan it well, build it honestly and hand it over on the day we promised.&rdquo;
             </blockquote>
 
             <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed">
-              Under Debakalyan Mohanty&apos;s leadership, Kalyan Design Studio has evolved into Bhubaneswar&apos;s most sought-after interior architecture firm. With an unwavering commitment to precision, transparency, and client collaboration, the studio bridges traditional Odia architectural sensibilities with cutting-edge global design trends.
+              Debakalyan Mohanty leads every Kalyan Design Studio project from the first site visit to the final handover. He and his team plan, design in 3D and execute interiors for apartments, villas, hotels and offices across Odisha, combining Odia craft and materials with modern, practical layouts.
             </p>
 
             {/* Signature Flourish */}

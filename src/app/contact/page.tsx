@@ -31,9 +31,9 @@ export default function ContactPage() {
     fullName: '',
     email: '',
     phone: '',
-    projectType: 'Full Turnkey Home Interior Package',
-    budgetRange: '₹5.6L – ₹8.5L (Executive Duplex)',
-    timeline: 'Immediate (45-Day Turnkey Guarantee)',
+    projectType: 'Full Home Interior Package',
+    budgetRange: '₹5.6–8.5 lakh (penthouse / duplex)',
+    timeline: 'Immediately (45-day handover)',
     message: '',
   });
 
@@ -49,20 +49,20 @@ export default function ContactPage() {
 
   const faqs = [
     {
-      q: 'How does the free site measurement & consultation work?',
-      a: 'Once you submit your project details, our senior architect connects with you within 24 hours. We then schedule an on-site visit to your apartment, villa, or commercial site anywhere in Bhubaneswar, Cuttack, or Puri with digital laser meters to capture exact millimeter measurements, daylight angles, and spatial layout at zero cost and zero obligation.',
+      q: 'How does the free site visit work?',
+      a: 'Book a slot by phone, WhatsApp or this form. A designer visits, laser-measures your space, discusses your needs and budget, and then shares a 3D concept and an itemised estimate. There is no charge and no obligation.',
     },
     {
-      q: 'What is included in Kalyan Design Studio’s 45-day turnkey guarantee?',
-      a: 'For our standardized and turnkey interior packages, our modular factory pre-fabricates all cabinetry, wardrobes, and modular kitchen carcasses in high-precision factory conditions. Once civil and false ceiling work completes on-site, modular installation is executed and handed over within 45 calendar days, backed by a written project timeline contract.',
+      q: 'What does the 45-day handover include?',
+      a: 'For apartments, the 45 days run from design approval and cover all carpentry, false ceiling, lighting and installation in the package. If we miss the date, the penalty clause in your contract applies.',
     },
     {
-      q: 'Can we customize materials, veneers, and hardware for our budget?',
-      a: 'Absolutely. Every commission is 100% bespoke. You can choose from IS:710 Marine Grade BWP plywood, high-gloss or super-matte acrylics, seasoned Indian Teakwood, natural Khandagiri sandstone, Italian marble, and international hardware mechanisms from Blum, Hettich, or Hafele based on your exact budget tier.',
+      q: 'Can I choose my own materials, veneers and hardware?',
+      a: 'Yes. You can choose finishes, veneers and hardware brands to suit your taste and budget, and we show the price of each option in the BOQ before you decide.',
     },
     {
-      q: 'Do you undertake architectural house plans and commercial office fit-outs?',
-      a: 'Yes. Beyond residential villas and duplexes, our in-house architects design full structural house plans, MEP layouts, and execute high-energy commercial office interiors, retail showrooms, and clinics across Odisha with acoustic panelling and statutory fire & municipal compliance.',
+      q: 'Do you take up house plans and office interiors?',
+      a: 'Yes. We design house plans and front elevations, and we design and build offices, hotels, restaurants, clinics and showrooms.',
     },
   ];
 
@@ -118,9 +118,9 @@ export default function ContactPage() {
           fullName: '',
           email: '',
           phone: '',
-          projectType: 'Full Turnkey Home Interior Package',
-          budgetRange: '₹5.6L – ₹8.5L (Executive Duplex)',
-          timeline: 'Immediate (45-Day Turnkey Guarantee)',
+          projectType: 'Full Home Interior Package',
+          budgetRange: '₹5.6–8.5 lakh (penthouse / duplex)',
+          timeline: 'Immediately (45-day handover)',
           message: '',
         });
       } else {
@@ -163,14 +163,14 @@ export default function ContactPage() {
             <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
               <span className="w-8 h-[1.5px] bg-[#9C5427]" />
               <span className="text-[11px] sm:text-xs uppercase tracking-[0.24em] font-bold text-[#9C5427]">
-                COMMISSIONS IN ODISHA
+                PROJECTS ACROSS ODISHA
               </span>
             </div>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-[#2C1E16] mb-4 sm:mb-5 tracking-tight leading-[1.08]">
-              BEGIN YOUR ARCHITECTURAL PROJECT.
+              LET&apos;S START YOUR PROJECT.
             </h1>
             <p className="text-[#5C534A] text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl">
-              Schedule your free site measurement and 3D interior design consultation across Bhubaneswar, Cuttack, and Puri. Or visit our studio headquarters on Puri-NH Bypass to inspect real wood veneers, finishes, and sample joinery.
+              Book a free site visit with laser measurement and a 3D design consultation in Bhubaneswar, Cuttack or Puri. A designer replies within 24 hours.
             </p>
           </div>
 
@@ -183,8 +183,7 @@ export default function ContactPage() {
                 <Ruler className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">Free Laser Visit</span>
-                <span className="text-[11px] text-[#7A7369]">Millimeter-precise on site</span>
+                <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">Free Site Visit &amp; Laser Measurement</span>
               </div>
             </div>
 
@@ -193,8 +192,7 @@ export default function ContactPage() {
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">Photoreal 3D Models</span>
-                <span className="text-[11px] text-[#7A7369]">Visualize before you build</span>
+                <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">Photo-Realistic 3D Design</span>
               </div>
             </div>
 
@@ -204,7 +202,6 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">45-Day Handover</span>
-                <span className="text-[11px] text-[#7A7369]">Guaranteed move-in SLA</span>
               </div>
             </div>
 
@@ -214,7 +211,6 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="block text-xs font-bold text-[#2C1E16] uppercase tracking-wide">10-Year Warranty</span>
-                <span className="text-[11px] text-[#7A7369]">BWP marine ply &amp; hardware</span>
               </div>
             </div>
           </div>
@@ -229,14 +225,14 @@ export default function ContactPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 mb-6 border-b border-[#2C1E16]/8 gap-2">
                 <div>
                   <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#9C5427] block mb-1">
-                    EXPRESS CONSULTATION
+                    QUICK BOOKING
                   </span>
                   <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#2C1E16]">
-                    Book Site Visit &amp; 3D Estimate
+                    Book a Site Visit &amp; 3D Estimate
                   </h2>
                 </div>
                 <span className="inline-flex items-center text-xs uppercase tracking-wider text-[#9C5427] font-semibold bg-[#9C5427]/10 px-3 py-1.5 rounded-full w-fit">
-                  <ShieldCheck className="w-4 h-4 mr-1 text-[#9C5427]" /> 100% Confidential
+                  <ShieldCheck className="w-4 h-4 mr-1 text-[#9C5427]" /> Your details are kept private
                 </span>
               </div>
 
@@ -323,7 +319,7 @@ export default function ContactPage() {
                   {/* Commission Typology */}
                   <div>
                     <label htmlFor="projectType" className="block text-xs uppercase tracking-wider text-[#2C1E16] mb-2 font-bold">
-                      Commission Typology
+                      Service Needed
                     </label>
                     <select
                       id="projectType"
@@ -332,14 +328,14 @@ export default function ContactPage() {
                       onChange={handleChange}
                       className="w-full bg-[#FAF7F2] border border-[#2C1E16]/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-[#2C1E16] focus:outline-none focus:border-[#9C5427] focus:bg-white transition-colors cursor-pointer"
                     >
-                      <option value="Full Turnkey Home Interior Package">Full Turnkey Home Interior Package</option>
+                      <option value="Full Home Interior Package">Full Home Interior Package</option>
                       <option value="Modular Kitchen">Modular Kitchen</option>
-                      <option value="TV Cabinet & Media Unit">TV Cabinet &amp; Media Unit</option>
-                      <option value="Custom Wardrobe & Closets">Custom Wardrobe &amp; Closets</option>
+                      <option value="TV Unit & Media Wall">TV Unit &amp; Media Wall</option>
+                      <option value="Wardrobes">Wardrobes</option>
                       <option value="Gypsum / PVC False Ceiling">Gypsum / PVC False Ceiling</option>
-                      <option value="3D Interior Models & Visuals">3D Interior Models &amp; Visuals</option>
-                      <option value="Core House Plan & Architecture">Core House Plan &amp; Architecture</option>
-                      <option value="Commercial / Office Fit-out">Commercial / Office Fit-out</option>
+                      <option value="3D Interior Design">3D Interior Design</option>
+                      <option value="House Plan & Elevation">House Plan &amp; Elevation</option>
+                      <option value="Commercial / Office Interior">Commercial / Office Interior</option>
                     </select>
                   </div>
                 </div>
@@ -348,7 +344,7 @@ export default function ContactPage() {
                   {/* Budget Range in INR */}
                   <div>
                     <label htmlFor="budgetRange" className="block text-xs uppercase tracking-wider text-[#2C1E16] mb-2 font-bold">
-                      Estimated Budget Scale
+                      Budget
                     </label>
                     <select
                       id="budgetRange"
@@ -357,17 +353,18 @@ export default function ContactPage() {
                       onChange={handleChange}
                       className="w-full bg-[#FAF7F2] border border-[#2C1E16]/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-[#2C1E16] focus:outline-none focus:border-[#9C5427] focus:bg-white transition-colors cursor-pointer"
                     >
-                      <option value="₹3.5L – ₹5.6L (Turnkey 1BHK/2BHK/3BHK)">₹3.5L – ₹5.6L (Turnkey 1BHK/2BHK/3BHK)</option>
-                      <option value="₹5.6L – ₹8.5L (Executive Duplex)">₹5.6L – ₹8.5L (Executive Duplex)</option>
-                      <option value="₹8.5L – ₹15L (Luxury Villa)">₹8.5L – ₹15L (Luxury Villa)</option>
-                      <option value="₹15L+ (Estate Masterpiece)">₹15L+ (Estate Masterpiece)</option>
+                      <option value="Under ₹3.5 lakh (studio / compact)">Under ₹3.5 lakh (studio / compact)</option>
+                      <option value="₹3.5–5.6 lakh (1, 2, 3 BHK)">₹3.5–5.6 lakh (1, 2, 3 BHK)</option>
+                      <option value="₹5.6–8.5 lakh (penthouse / duplex)">₹5.6–8.5 lakh (penthouse / duplex)</option>
+                      <option value="₹8.5–15 lakh (villa)">₹8.5–15 lakh (villa)</option>
+                      <option value="₹15 lakh and above">₹15 lakh and above</option>
                     </select>
                   </div>
 
                   {/* Timeline */}
                   <div>
                     <label htmlFor="timeline" className="block text-xs uppercase tracking-wider text-[#2C1E16] mb-2 font-bold">
-                      Target Handover Timeline
+                      When do you need it?
                     </label>
                     <select
                       id="timeline"
@@ -376,10 +373,10 @@ export default function ContactPage() {
                       onChange={handleChange}
                       className="w-full bg-[#FAF7F2] border border-[#2C1E16]/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-[#2C1E16] focus:outline-none focus:border-[#9C5427] focus:bg-white transition-colors cursor-pointer"
                     >
-                      <option value="Immediate (45-Day Turnkey Guarantee)">Immediate (45-Day Turnkey Guarantee)</option>
-                      <option value="3 - 6 Months">3 – 6 Months</option>
-                      <option value="6 - 12 Months">6 – 12 Months</option>
-                      <option value="Under Construction / Structure Stage">Under Construction / Structure Stage</option>
+                      <option value="Immediately (45-day handover)">Immediately (45-day handover)</option>
+                      <option value="In 3–6 months">In 3–6 months</option>
+                      <option value="In 6–12 months">In 6–12 months</option>
+                      <option value="Flat or house under construction">Flat or house under construction</option>
                     </select>
                   </div>
                 </div>
@@ -415,14 +412,14 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="w-5 h-5 text-white" />
-                      <span>Submit &amp; Schedule Free Site Visit</span>
+                      <span>Book Free Site Visit</span>
                     </>
                   )}
                 </button>
 
                 <div className="flex items-center justify-center space-x-2 text-[11px] sm:text-xs text-[#7A7369]">
                   <Clock className="w-4 h-4 text-[#9C5427] flex-shrink-0" />
-                  <span>Our principal design architect will review your project and contact you within 24 hours.</span>
+                  <span>A designer will call you within 24 hours.</span>
                 </div>
               </form>
             </div>
@@ -434,13 +431,13 @@ export default function ContactPage() {
               <div className="bg-white border border-[#2C1E16]/8 p-7 sm:p-8 rounded-[32px] sm:rounded-[36px] shadow-[0_10px_35px_rgba(44,30,22,0.04)] space-y-6">
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.22em] text-[#9C5427] font-bold block mb-2">
-                    STUDIO HEADQUARTERS
+                    VISIT OUR STUDIO
                   </span>
                   <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#2C1E16]">
                     Kalyan Design Studio
                   </h3>
                   <p className="text-xs text-[#5C534A] mt-1 leading-relaxed">
-                    Premier interior architecture, bespoke joinery &amp; turnkey execution across Odisha.
+                    Interior design and turnkey execution, Bhubaneswar
                   </p>
                 </div>
 
@@ -551,15 +548,21 @@ export default function ContactPage() {
                 </div>
 
                 <p className="text-[11px] sm:text-xs text-[#7A7369] leading-relaxed">
-                  Located along Puri-NH Bypass, Baragada, Bhubaneswar. Free client parking available directly at our studio entrance.
+                  Free parking at the studio entrance.
                 </p>
               </div>
 
               {/* Service Areas Badge Card */}
               <div className="bg-[#FAF7F2] border border-[#2C1E16]/8 p-5 sm:p-6 rounded-[28px]">
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9C5427] block mb-2">
-                  AREAS SERVICED ACROSS ODISHA
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9C5427] block mb-1">
+                  AREAS WE SERVE
                 </span>
+                <h4 className="text-sm font-black uppercase tracking-tight text-[#2C1E16] mb-1.5">
+                  Site Visits Across Odisha
+                </h4>
+                <p className="text-[11px] sm:text-xs text-[#5C534A] leading-relaxed mb-3">
+                  Regular site visits in Bhubaneswar, Cuttack and Puri. Projects in other districts on request.
+                </p>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {[
                     'Bhubaneswar',
@@ -596,7 +599,7 @@ export default function ContactPage() {
                 HAVE QUESTIONS?
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#2C1E16]">
-                Consultation &amp; Project Process FAQ
+                Site Visit &amp; Process FAQ
               </h2>
             </div>
 
@@ -635,13 +638,13 @@ export default function ContactPage() {
           <div className="mt-16 sm:mt-20 bg-[#2C1E16] text-[#FAF7F2] p-8 sm:p-12 rounded-[32px] sm:rounded-[36px] flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="space-y-2 text-center md:text-left">
               <span className="text-xs uppercase tracking-[0.25em] text-[#D88D58] font-bold block">
-                PREFER TO DISCUSS DIRECTLY?
+                PREFER TO TALK?
               </span>
               <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-                Speak With Our Chief Architect Today.
+                Speak With Our Design Team Today.
               </h3>
               <p className="text-xs sm:text-sm text-[#FAF7F2]/75 max-w-xl">
-                Call our direct Bhubaneswar hotline or drop by our studio for an immediate review of your architectural floor plan.
+                Call or WhatsApp us for a quick answer on design, pricing or timelines.
               </p>
             </div>
 

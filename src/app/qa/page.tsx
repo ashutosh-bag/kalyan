@@ -4,7 +4,6 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { FAQS } from '@/lib/data';
 import {
   ChevronDown,
   Search,
@@ -33,132 +32,239 @@ interface QaItem {
 
 const QA_CATEGORIES: { id: QaCategory; label: string }[] = [
   { id: 'all', label: 'All Questions' },
-  { id: 'general', label: 'General & Basics' },
+  { id: 'general', label: 'General' },
   { id: 'pricing', label: 'Pricing & Packages' },
-  { id: 'design', label: '2D, 3D & Process' },
+  { id: 'design', label: 'Design & Process' },
   { id: 'execution', label: 'Materials & Warranty' },
   { id: 'commercial', label: 'Commercial Projects' },
 ];
 
 const ALL_QA_ITEMS: QaItem[] = [
-  // Reuse the studio's existing 5 core FAQs from data.ts
-  ...FAQS.map((faq) => ({
-    id: faq.id,
-    category: 'general' as const,
-    question: faq.question,
-    answer: faq.answer,
-  })),
+  // Section 2 · General (Q01–Q07)
   {
-    id: 'qa-locations',
+    id: 'q01',
     category: 'general',
-    question: 'Which cities and districts does Kalyan Design Studio serve?',
+    question: 'What does an interior designer do?',
     answer:
-      'Our flagship studio is located at Baragada, Puri-NH Bypass, Bhubaneswar, and we take on residential and commercial turnkey projects across Bhubaneswar, Cuttack, Puri, Koraput, Sundargarh, and all major districts of Odisha.',
+      'An interior designer plans how a space is used and how it looks: the layout, storage, furniture, materials, colours, lighting and finishes. At Kalyan Design Studio we also build everything we design, so you get one team from plan to handover.',
   },
   {
-    id: 'qa-site-visit',
+    id: 'q02',
     category: 'general',
-    question: 'How do I book a consultation or free site visit?',
+    question: 'Why should I hire an interior designer instead of a local carpenter?',
     answer:
-      'You can schedule a complimentary site visit directly from our Contact or Services pages, or call/WhatsApp us on +91 75040 41040. Our design team visits your property, takes accurate measurements, understands your vision, and prepares an initial concept and estimate.',
+      'A carpenter builds what you describe; a designer plans the whole home first, shows it in 3D, fixes a budget in an itemised BOQ and coordinates civil, electrical, ceiling and carpentry work. You avoid mismatched rooms, wasted space and surprise costs.',
   },
   {
-    id: 'qa-packages',
+    id: 'q03',
+    category: 'general',
+    question: 'What are the 7 elements of interior design?',
+    answer:
+      'Space, line, form, light, colour, texture and pattern. We balance all seven so a room feels open, comfortable and easy to live in.',
+  },
+  {
+    id: 'q04',
+    category: 'general',
+    question: 'Does interior design include furniture?',
+    answer:
+      'Yes. Our packages include built-in furniture such as modular kitchens, wardrobes and TV units. Loose furniture like sofas, beds and dining sets can be designed and supplied on request and is quoted separately.',
+  },
+  {
+    id: 'q05',
+    category: 'general',
+    question: 'Which cities and districts do you serve?',
+    answer:
+      'We visit sites in Bhubaneswar, Cuttack and Puri, and take projects in Khordha, Jatni, Sambalpur, Rourkela, Berhampur, Angul, Balasore and other Odisha districts on request.',
+  },
+  {
+    id: 'q06',
+    category: 'general',
+    question: 'How do I book a free site visit?',
+    answer:
+      'Call or WhatsApp +91 75040 41040, or fill in the form on our Contact page. A designer replies within 24 hours and visits your site at a time that suits you.',
+  },
+  {
+    id: 'q07',
+    category: 'general',
+    question: 'Can I visit your studio?',
+    answer:
+      'Yes. Our studio is at 3181/5466, Puri–NH Bypass, Baragada, Bhubaneswar 751018, open Monday to Saturday, 10 AM to 8 PM, and on Sunday by appointment. Free parking is available.',
+  },
+
+  // Section 3 · Pricing & Packages (Q08–Q14)
+  {
+    id: 'q08',
     category: 'pricing',
-    question: 'What are your starting home interior package prices?',
+    question: 'What are your home interior package prices?',
     answer:
-      'Our transparent turnkey apartment packages start at Rs. 3.5 Lakh for 1 BHK Complete Interior, Rs. 4.5 Lakh for 2 BHK Luxury Interior, and Rs. 5.6 Lakh for 3 BHK Royal Interior — each covering modular kitchen (3 basket, 2 tandem, 1 bottle pullout, chimney), wardrobes, TV unit, false ceiling, and complimentary design consultancy. Villas, duplexes, and commercial spaces are quoted based on exact scope.',
+      'Full-home packages start at ₹1.8 lakh (studio), ₹3.5 lakh (1BHK), ₹4.5 lakh (2BHK), ₹5.6 lakh (3BHK), ₹6.5 lakh (4BHK penthouse) and ₹8.5 lakh (villa or duplex). Apartment packages include a modular kitchen, wardrobes, TV unit, false ceiling and free design consultancy.',
   },
   {
-    id: 'qa-hidden-costs',
+    id: 'q09',
     category: 'pricing',
-    question: 'Are there any hidden charges or surprise cost escalations?',
+    question: 'How much does a 2BHK interior cost in Bhubaneswar?',
     answer:
-      'No. Before site work begins, we share a detailed itemized Bill of Quantities (BOQ) specifying exact plywood grades, hardware brands, finishes, and timelines. Every change or optional upgrade is approved by you in writing before execution.',
+      'Our 2BHK package starts at ₹4.5 lakh, including a modular kitchen, wardrobes, TV unit and false ceiling. The final cost depends on flat size, finishes and extra rooms, and is fixed in the BOQ after a site visit.',
   },
   {
-    id: 'qa-budget-custom',
+    id: 'q10',
     category: 'pricing',
-    question: 'Can I customize a package to fit my exact budget and room priorities?',
+    question: 'How much does a 3BHK interior cost in Bhubaneswar?',
     answer:
-      'Absolutely. You can mix and match finishes, adjust modular kitchen accessories, prioritize specific rooms first (like kitchen, living room, and master bedroom), or choose between basic, premium, and luxury material tiers to fit your budget comfortably.',
+      'Our 3BHK package starts at ₹5.6 lakh. Larger flats, premium finishes or extra items such as a puja unit, study or bar counter add to the cost, and every item is listed in your BOQ.',
   },
   {
-    id: 'qa-7-steps',
+    id: 'q11',
+    category: 'pricing',
+    question: 'Are there hidden charges or price increases later?',
+    answer:
+      'No. You get an itemised BOQ with every material, brand and price before work starts. The price changes only if you add or change items, and any change is agreed in writing first.',
+  },
+  {
+    id: 'q12',
+    category: 'pricing',
+    question: 'Can I customise a package to my budget?',
+    answer:
+      'Yes. You can choose laminate, acrylic or veneer finishes, drop or add rooms, and pick hardware brands to match your budget. We show the price of each option before you decide.',
+  },
+  {
+    id: 'q13',
+    category: 'pricing',
+    question: 'How much does a modular kitchen cost?',
+    answer:
+      'The price depends on the layout, kitchen length and shutter finish. Laminate shutters cost the least; acrylic and PU finishes cost more. Every kitchen uses BWP plywood and soft-close hardware, and your exact price comes in the itemised BOQ after a free site visit.',
+  },
+  {
+    id: 'q14',
+    category: 'pricing',
+    question: 'Do you offer EMI or stage-wise payment?',
+    answer:
+      'Payments are made in stages linked to work progress: booking, design approval, material delivery and handover, so you pay as the work moves forward.',
+  },
+
+  // Section 4 · Design & Process (Q15–Q20)
+  {
+    id: 'q15',
     category: 'design',
-    question: 'What is Kalyan Design Studio’s complete step-by-step workflow?',
+    question: 'What is your step-by-step process?',
     answer:
-      'We follow a structured 7-step process from start to finish: (01) Consultation & Brief, (02) Concept & Design (2D/3D), (03) Planning & Itemized Estimation, (04) Execution & On-Site Project Management, (05) Finishing & Modular Installation, (06) Multi-Point Quality Check & Review, and (07) Handover & Aftercare Support.',
+      '1) Free site visit and measurement, 2) 2D plan and 3D design, 3) itemised BOQ and schedule, 4) civil, electrical and carpentry work, 5) finishing and installation, 6) quality check, 7) handover and aftercare.',
   },
   {
-    id: 'qa-2d-3d',
+    id: 'q16',
     category: 'design',
-    question: 'Will I see 2D layouts and 3D designs before work starts on site?',
+    question: 'Will I see 2D layouts and 3D designs before work starts?',
     answer:
-      'Yes. Every project starts with millimeter-accurate 2D floor plans and furniture zoning, followed by photorealistic multi-angle 3D interior renders (and exterior 3D front elevations where applicable). You can review lighting, colors, veneers, and layouts with 100% clarity before fabrication begins.',
+      'Yes. Every project starts with 2D floor plans and furniture layouts, followed by photo-realistic 3D designs of each room, and exterior elevations where needed. Work starts only after you approve the design.',
   },
   {
-    id: 'qa-vastu',
+    id: 'q17',
     category: 'design',
-    question: 'Do you provide Vastu-compliant house and interior planning?',
+    question: 'Do you follow Vastu?',
     answer:
-      'Yes. On request, our core house planning and interior layout team integrates Vastu-aligned room zoning, pooja mandir placement, kitchen direction, and natural tropical cross-ventilation suited to Odisha’s climate.',
+      'Yes, if you want it. We plan the kitchen, puja room, bedrooms and entrance as per Vastu wherever the layout allows, and explain any trade-off before finalising.',
   },
   {
-    id: 'qa-front-elevation',
+    id: 'q18',
     category: 'design',
-    question: 'Do you design exterior front elevations and full core house plans?',
+    question: 'Do you design house plans and front elevations?',
     answer:
-      'Yes — alongside interior design, we offer complete Core House Design (2D CAD blueprints and 3D isometric cutaway layouts) and Front Elevation Design in modern minimalist, contemporary luxury, symmetrical, and multi-storey styles with daytime and dusk lighting renders.',
+      'Yes. We prepare Vastu-aligned 2D floor plans, CAD drawings, 3D cut-aways and front elevation designs for new houses, usually in 7–15 days.',
   },
   {
-    id: 'qa-timeline',
+    id: 'q19',
+    category: 'design',
+    question: 'Can work start before the builder hands over my flat?',
+    answer:
+      'Yes. We can design from the builder’s floor plan and order materials in advance, so work starts as soon as you get the keys.',
+  },
+  {
+    id: 'q20',
+    category: 'design',
+    question: 'Do you design puja rooms?',
+    answer:
+      'Yes. We design puja units and puja rooms in teak, marble or CNC-cut panels, placed in the north-east where possible, with storage for diyas, bells and puja items.',
+  },
+
+  // Section 5 · Materials & Warranty (Q21–Q27)
+  {
+    id: 'q21',
     category: 'execution',
-    question: 'How long does it take to complete a residential interior project?',
+    question: 'How long does a home interior project take?',
     answer:
-      'Depending on property size and customization scope, modular kitchens and bedrooms take 15–30 days, standard apartment turnkey projects target a 45-day handover, and larger duplexes, villas, or commercial build-outs generally complete within 45–90 days.',
+      'Most apartments are handed over in 45 days after design approval. Studios take about 30 days, penthouses 50 days and villas or duplexes 60 days.',
   },
   {
-    id: 'qa-brands',
+    id: 'q22',
     category: 'execution',
-    question: 'Which material, hardware, lighting, and bath brands do you use?',
+    question: 'Which plywood is best for Odisha’s humid climate?',
     answer:
-      'We partner with 20 trusted manufacturers including Greenply, CenturyPly, Sylvánply, and Fevicol (plywood & bonding); Häfele, Hettich, Ebco, Godrej, and KAFF (hardware & kitchen appliances); Legrand, Schneider Electric, Anchor by Panasonic, Polycab, and Philips Lighting (electricals & LEDs); and Jaquar, Cera, Asian Paints, Saint-Gobain, Tata Pravesh, and UltraTech Cement.',
+      'We use boiling-water-proof (BWP) plywood for kitchens, sink bases and bathroom vanities, and termite-treated plywood for wardrobes and other dry areas. This prevents swelling and termite damage common in Odisha.',
   },
   {
-    id: 'qa-warranty',
+    id: 'q23',
     category: 'execution',
-    question: 'What warranty and aftercare support do you provide after handover?',
+    question: 'Which brands do you use?',
     answer:
-      'We offer up to 10-year carcass durability warranty on modular woodwork and marine-ply systems (along with manufacturer warranties on branded hardware, fittings, and appliances), plus dedicated post-handover aftercare support.',
+      'Plywood from Greenply, CenturyPly and Sylvánply; hardware from Häfele, Hettich and Ebco; electricals from Legrand, Schneider, Anchor and Polycab; lighting from Philips; bath fittings from Jaquar and Cera; paints from Asian Paints; and Saint-Gobain gypsum. Every brand is named in your BOQ.',
   },
   {
-    id: 'qa-renovation',
+    id: 'q24',
     category: 'execution',
-    question: 'Do you handle renovations and old home makeovers, not just new flats?',
+    question: 'Gypsum or PVC false ceiling?',
     answer:
-      'Yes. We execute complete bare-shell to handover projects as well as full renovations and before-after makeovers — covering civil work, electrical rewiring, plumbing, flooring, false ceilings, painting, custom carpentry, and final styling.',
+      'Gypsum for living rooms and bedrooms, where you want a smooth, seamless finish; PVC for kitchens, bathrooms and balconies, where water and steam are common.',
   },
   {
-    id: 'qa-commercial-types',
+    id: 'q25',
+    category: 'execution',
+    question: 'What warranty do you give?',
+    answer:
+      'A 10-year warranty on modular carcasses, hardware and workmanship, for every package.',
+  },
+  {
+    id: 'q26',
+    category: 'execution',
+    question: 'What support do I get after handover?',
+    answer:
+      'We attend to service requests during the warranty period, including hinge and channel adjustments, and give you a care guide for your kitchen and wardrobes.',
+  },
+  {
+    id: 'q27',
+    category: 'execution',
+    question: 'Do you renovate old homes?',
+    answer:
+      'Yes. We renovate kitchens, bathrooms, bedrooms and full homes, including damp treatment, rewiring and new ceilings.',
+  },
+
+  // Section 6 · Commercial Projects (Q28–Q30)
+  {
+    id: 'q28',
     category: 'commercial',
-    question: 'What types of commercial interior projects do you undertake?',
+    question: 'What commercial projects do you take up?',
     answer:
-      'Our commercial division designs and builds Restaurants & Cafés, Spas & Wellness Centers, Salons & Parlours, Hotels & Hospitality Spaces, Corporate Offices & Cabins, Hospitals & Clinics, Car/Bike/Jewellery Showrooms & Retail Shops, Schools & Libraries, Industrial Lofts & Experience Centers, and bespoke Reception Areas.',
+      'Offices, hotels, restaurants and cafes, hospitals and clinics, salons and spas, schools, retail and jewellery showrooms, and industrial or experience centres.',
   },
   {
-    id: 'qa-commercial-brand',
+    id: 'q29',
     category: 'commercial',
-    question: 'How do you handle timelines and brand identity for commercial sites?',
+    question: 'How long does a commercial interior take?',
     answer:
-      'We combine ergonomic workflow planning, high-traffic durable finishes, acoustic ceilings, and custom brand-aligned lighting/signage — backed by a dedicated site supervisor and clear milestone tracking so your business opens on schedule.',
+      'It depends on size and type: offices usually take 25–50 days, restaurants 30–55 days and hotels 45–90 days. We give you a fixed schedule with the BOQ.',
+  },
+  {
+    id: 'q30',
+    category: 'commercial',
+    question: 'How do you handle brand identity and business hours?',
+    answer:
+      'We build your brand colours, logo walls and signage into the design, and can work at night or in phases so your business keeps running.',
   },
 ];
 
 export default function QaPage() {
   const [selectedCategory, setSelectedCategory] = useState<QaCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [openIds, setOpenIds] = useState<string[]>(['faq-01', 'qa-packages', 'qa-2d-3d']);
+  const [openIds, setOpenIds] = useState<string[]>(['q01', 'q08', 'q15']);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -198,17 +304,17 @@ export default function QaPage() {
             <div className="flex items-center justify-center gap-2.5 mb-3">
               <span className="w-7 h-[1.5px] bg-[#9C5427]" />
               <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#9C5427]">
-                HELP CENTER &bull; Q&amp;A
+                HELP CENTRE &bull; FAQ
               </span>
               <span className="w-7 h-[1.5px] bg-[#9C5427]" />
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black uppercase text-[#2C1E16] tracking-tight leading-[1.05] mb-4">
-              QUESTIONS &amp; <span className="text-[#9C5427]">ANSWERS.</span>
+              FREQUENTLY ASKED <span className="text-[#9C5427]">QUESTIONS.</span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed">
-              Everything you need to know about Kalyan Design Studio — from packages, pricing, 2D/3D designs, and Vastu planning to materials, timelines, warranties, and commercial execution.
+              Straight answers about our packages and prices, 2D and 3D design, Vastu, materials, timelines, warranty and commercial projects. Can&apos;t find your question? Call or WhatsApp us.
             </p>
           </div>
 
@@ -293,7 +399,7 @@ export default function QaPage() {
           {/* Accordion List */}
           {filteredItems.length > 0 ? (
             <div className="space-y-3.5">
-              {filteredItems.map((item, idx) => {
+              {filteredItems.map((item) => {
                 const isOpen = openIds.includes(item.id);
                 const catLabel =
                   QA_CATEGORIES.find((c) => c.id === item.category)?.label || 'General';
@@ -315,7 +421,7 @@ export default function QaPage() {
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1.5">
                           <span className="text-[10px] font-mono font-bold text-[#9C5427]">
-                            Q{String(idx + 1).padStart(2, '0')}
+                            {item.id.toUpperCase()}
                           </span>
                           <span className="text-[10px] uppercase tracking-wider font-bold text-[#7D6858] bg-[#FAF7F2] px-2 py-0.5 rounded-full border border-[#2C1E16]/8">
                             {catLabel}
@@ -377,35 +483,30 @@ export default function QaPage() {
                 STILL HAVE A QUESTION?
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-                Speak Directly With Our Design Team.
+                Talk to Our Design Team
               </h2>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-white/80">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#E7A97C]" />
-                  Free site visit &amp; estimate
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#E7A97C]" />
-                  Mon–Sat, 10 AM – 8 PM
-                </span>
-              </div>
+              <p className="text-xs sm:text-sm text-white/80">
+                Get a free site visit and estimate. We are available Monday to Saturday, 10 AM to 8 PM.
+              </p>
             </div>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
               <a
                 href="tel:+917504041040"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
-              >
-                <PhoneCall className="w-4 h-4 text-[#E7A97C]" />
-                <span>+91 75040 41040</span>
-              </a>
-              <Link
-                href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#9C5427] hover:bg-[#B86733] text-white text-xs font-bold uppercase tracking-wider shadow-md transition-colors whitespace-nowrap"
               >
-                <span>Ask Us / Book Visit</span>
+                <PhoneCall className="w-4 h-4" />
+                <span>Call +91 75040 41040</span>
+              </a>
+              <a
+                href="https://wa.me/917504041040?text=Hello%20Kalyan%20Design%20Studio%2C%20I%20have%20a%20question%20about%20interior%20design."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap"
+              >
+                <span>WhatsApp Us</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

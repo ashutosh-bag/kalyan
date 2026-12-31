@@ -74,7 +74,7 @@ const PROJECT_GALLERY: ProjectImage[] = [
   },
   {
     id: 'proj-04',
-    title: 'German Quartz Island Kitchen',
+    title: 'Quartz Island Kitchen',
     category: 'kitchen',
     categoryLabel: 'Modular Kitchens',
     location: 'Trident Galaxy, Kalinga Nagar',
@@ -435,12 +435,145 @@ const PROJECT_GALLERY: ProjectImage[] = [
     aspect: 'wide',
     dimensions: '2,300 Sq. Ft.',
   },
+  // Meliqa Salon & Spa — Completed Commercial Project
+  {
+    id: 'proj-37',
+    title: 'Meliqa Salon & Spa — Reception Counter',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-01-reception-poster.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-38',
+    title: 'Meliqa Salon & Spa — Front Desk & Entry Lounge',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-02-reception-desk.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-39',
+    title: 'Meliqa Salon & Spa — Arched Styling Station',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-03-styling-arches-poster.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-40',
+    title: 'Meliqa Salon & Spa — Styling Hall & Backlit Arches',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-04-styling-hall-wide.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-41',
+    title: 'Meliqa Salon & Spa — Carved Jaali Partition Divider',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-05-jaali-partition.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-42',
+    title: 'Meliqa Salon & Spa — Hallway & Ceiling Perspective',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-06-hallway-partition.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-43',
+    title: 'Meliqa Salon & Spa — Client Waiting Lounge',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-07-waiting-lounge.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-44',
+    title: 'Meliqa Salon & Spa — Reception Side & Accent Wall',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-08-reception-detail.jpg',
+    aspect: 'landscape',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-45',
+    title: 'Meliqa Salon & Spa — Hair Wash & Backwash Bay',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-09-hair-wash-bay.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-46',
+    title: 'Meliqa Salon & Spa — Ambient Therapy Room',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-10-therapy-room.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-47',
+    title: 'Meliqa Salon & Spa — Private Steam & Treatment Suite',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-11-steam-suite.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
+  {
+    id: 'proj-48',
+    title: 'Meliqa Salon & Spa — Linear LED Corridor',
+    category: 'commercial',
+    categoryLabel: 'Commercial & Retail',
+    location: 'Bhubaneswar, Odisha',
+    year: '2026',
+    src: '/images/recent/meliqa-salon-spa/meliqa-12-led-corridor.jpg',
+    aspect: 'portrait',
+    dimensions: 'Commercial Fit-Out',
+  },
 ];
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Works' },
-  { id: 'living', label: 'Living & Lounges' },
-  { id: 'bedroom', label: 'Master Suites' },
+  { id: 'all', label: 'All Projects' },
+  { id: 'living', label: 'Living Rooms' },
+  { id: 'bedroom', label: 'Master Bedrooms' },
   { id: 'kitchen', label: 'Modular Kitchens' },
   { id: 'villa', label: 'Villas & Penthouses' },
   { id: 'commercial', label: 'Commercial' },
@@ -567,14 +700,14 @@ export default function ProjectsPage() {
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-8 h-[2px] bg-[#9C5427]" />
                 <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#9C5427]">
-                  EXCLUSIVE VISUAL MONOGRAPH
+                  OUR WORK
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-[#2C1E16] tracking-tight leading-none uppercase">
                 OUR <span className="font-semibold italic font-serif">PROJECTS</span>
               </h1>
               <p className="mt-3 text-[#5C534A] text-sm sm:text-base max-w-xl font-normal leading-relaxed">
-                Pure interior photography from our completed residences, luxury villas, and boutique spaces across Odisha.
+                Photos from homes, villas and offices we have designed and built across Odisha, from Patia and Kalinga Nagar to Khandagiri, Infocity and Cuttack.
               </p>
             </div>
 
@@ -622,7 +755,7 @@ export default function ProjectsPage() {
 
               {/* Total Count Badge */}
               <div className="px-3.5 py-2 rounded-full bg-[#2C1E16]/5 border border-[#2C1E16]/10 text-xs font-semibold text-[#2C1E16]">
-                <span className="text-[#9C5427] font-bold">{filteredProjects.length}</span> Works
+                <span className="text-[#9C5427] font-bold">{filteredProjects.length}</span> Projects
               </div>
 
             </div>
@@ -750,13 +883,13 @@ export default function ProjectsPage() {
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
                 <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#9C5427]">
-                  BESPOKE COMMISSION
+                  YOUR PROJECT NEXT
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-light tracking-tight text-white mt-1">
-                  Envisioning a space of your own?
+                  Planning a home or office interior?
                 </h3>
                 <p className="text-sm text-white/70 max-w-lg mt-2 leading-relaxed">
-                  Every photograph in this monograph was conceived, drafted in 3D, and constructed turnkey by Kalyan Design Studio. Let’s create yours.
+                  Every project here was designed in 3D and built turnkey by Kalyan Design Studio. Tell us about your space and we will plan yours.
                 </p>
               </div>
 

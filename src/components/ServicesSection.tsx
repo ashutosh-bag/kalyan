@@ -76,7 +76,7 @@ export default function ServicesSection() {
           <div className="flex items-center justify-center gap-2.5 mb-3">
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-              7 CORE DISCIPLINES · CONCEPT TO TURNKEY EXECUTION
+              7 CORE SERVICES · CONCEPT TO TURNKEY HANDOVER
             </span>
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
           </div>
@@ -84,7 +84,7 @@ export default function ServicesSection() {
             OUR SIGNATURE SERVICES.
           </h2>
           <p className="text-[#68625A] text-sm sm:text-base leading-relaxed">
-            End-to-end interior solutions across <strong>{PORTFOLIO_SERVICES.length} specialized categories</strong> — covering Residential, Commercial, Design &amp; Planning, Execution &amp; Turnkey, Custom Work, Lighting &amp; Styling, and Specialized Services.
+            Everything a home or business needs, under one roof: planning, 3D design, modular furniture, ceilings, lighting, civil work and execution. Choose a category to see what we do and how long it takes.
           </p>
         </div>
 
@@ -216,7 +216,7 @@ export default function ServicesSection() {
             href="/services"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#1A1815] hover:bg-[#9C5427] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-all hover:gap-4 cursor-pointer"
           >
-            <span>Explore Full 7-Pillar Breakdown, Process &amp; Partners</span>
+            <span>See All Services, Process &amp; Partners</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

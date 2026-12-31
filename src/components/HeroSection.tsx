@@ -12,37 +12,37 @@ const HERO_BACKGROUNDS = [
   {
     id: 'slide-1',
     image: '/images/casa-noir/hero-living.jpg',
-    title: 'Warm Travertine Architectural Living',
+    title: 'Space Planning That Works',
     location: 'Patia Villa, Bhubaneswar',
   },
   {
     id: 'slide-2',
     image: '/images/casa-noir/urban-wood.jpg',
-    title: 'Solid Oak Dining Sanctuary',
+    title: "Materials Built for Odisha's Climate",
     location: 'Bhubaneswar Residence',
   },
   {
     id: 'slide-3',
     image: '/images/hero/herobg2.webp',
-    title: 'Bespoke Scandinavian Suite',
+    title: '3D Design Before We Build',
     location: 'Chandrasekharpur Duplex, Cuttack',
   },
   {
     id: 'slide-4',
     image: '/images/casa-noir/neutral-decor.jpg',
-    title: 'Sculpted Walnut Foyer Console',
+    title: 'Modular Kitchens & Wardrobes',
     location: 'Saheed Nagar, Bhubaneswar',
   },
   {
     id: 'slide-5',
     image: '/images/casa-noir/cozy-living.jpg',
-    title: 'Sunlit Bouclé Reading Lounge',
+    title: '45-Day Turnkey Handover',
     location: 'Puri Coastal Villa',
   },
   {
     id: 'slide-6',
     image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-01.jpg',
-    title: 'Contemporary Molded Master Bedroom',
+    title: '10-Year Carcass Warranty',
     location: 'Debabrata Sir Site, Odisha',
   },
 ];
@@ -135,6 +135,14 @@ export default function HeroSection() {
         {/* =================================================================== */}
         <div className="relative z-20 my-auto w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col justify-center translate-y-3 sm:translate-y-5 md:translate-y-6 py-2 sm:py-4">
           
+          {/* Eyebrow */}
+          <div className="mb-3 sm:mb-4">
+            <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              <span className="w-6 h-[1.5px] bg-[#E89B5E]" />
+              Interior Designers in Bhubaneswar
+            </span>
+          </div>
+
           {/* Top Line 1: INSPIRED SPACES (Left Aligned) */}
           <div className="w-full">
             <h1 className="text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl lg:text-[84px] xl:text-[96px] font-black font-sans text-white uppercase tracking-[-0.03em] leading-[0.92] drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
@@ -152,7 +160,7 @@ export default function HeroSection() {
           {/* Subtitle Description on the Left beneath Line 1 + CTA Buttons */}
           <div className="mt-5 sm:mt-7 md:mt-8 max-w-md lg:max-w-lg flex flex-col items-start">
             <p className="text-xs sm:text-sm md:text-base text-white/95 font-medium leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-              We design refined interiors that blend comfort and style, creating spaces that feel inviting and functional while reflecting your personality with thoughtful details and timeless elegance.
+              Kalyan Design Studio designs and builds complete home and office interiors in Bhubaneswar, Cuttack and Puri. From 2D plans and 3D designs to a 45-day turnkey handover, one team handles everything, with an itemised quote before work begins.
             </p>
 
             {/* Quick Action Pill Buttons */}
@@ -181,13 +189,13 @@ export default function HeroSection() {
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-7 sm:pb-9 pt-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             
-            {/* 3 Highlights matching reference bottom */}
+            {/* 3 Highlights matching PDF hero captions */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8 text-white flex-1">
               {/* Highlight 1 */}
               <div className="flex items-center gap-2.5 group">
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-[#C49B7E] drop-shadow-sm">01</span>
                 <span className="text-xs sm:text-sm font-semibold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  Functional Space Planning
+                  Space Planning That Works
                 </span>
               </div>
 
@@ -195,7 +203,7 @@ export default function HeroSection() {
               <div className="flex items-center gap-2.5 group">
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-[#C49B7E] drop-shadow-sm">02</span>
                 <span className="text-xs sm:text-sm font-semibold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  Stylish Material Selection
+                  Materials Built for Odisha&apos;s Climate
                 </span>
               </div>
 
@@ -203,7 +211,7 @@ export default function HeroSection() {
               <div className="flex items-center gap-2.5 group">
                 <span className="text-[11px] sm:text-xs font-mono font-bold text-[#C49B7E] drop-shadow-sm">03</span>
                 <span className="text-xs sm:text-sm font-semibold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                  Tailored Design Concepts
+                  {HERO_BACKGROUNDS[activeSlide]?.title || '3D Design Before We Build'}
                 </span>
               </div>
             </div>

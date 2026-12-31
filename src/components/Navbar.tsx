@@ -154,7 +154,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     { name: 'Projects', href: '/projects', id: 'projects' },
     { name: 'Gallery', href: '/gallery', id: 'gallery' },
     { name: '360° View', href: '/#360-view', id: '360-view' },
-    { name: 'Q&A', href: '/qa', id: 'qa' },
+    { name: 'FAQ', href: '/qa', id: 'qa' },
     { name: 'Contact', href: '/contact', id: 'contact' },
   ];
 

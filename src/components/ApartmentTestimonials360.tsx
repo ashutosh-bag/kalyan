@@ -741,16 +741,16 @@ export default function ApartmentTestimonials360() {
           <div className="flex items-center justify-center gap-2.5 mb-3">
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-[#9C5427]">
-              INTERACTIVE 360° VIRTUAL TOURS
+              360° VIRTUAL TOURS
             </span>
             <span className="w-6 h-[1.5px] bg-[#9C5427]" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase tracking-tight text-[#1A1815] mb-3">
-            STEP INSIDE HANDED-OVER ODISHA HOMES.
+            STEP INSIDE HOMES WE HAVE HANDED OVER.
           </h2>
           <p className="text-sm sm:text-base text-[#68625A] leading-relaxed">
-            Drag to pan 360°, inspect factory-finish millwork, and hear firsthand from verified homeowners in Bhubaneswar who trusted Kalyan Design Studio for turnkey transformation.
+            Walk through finished homes in Bhubaneswar room by room. Drag to look around, switch between day and night, and tap the hotspots to see materials and details.
           </p>
         </div>
 
@@ -810,7 +810,7 @@ export default function ApartmentTestimonials360() {
           {!imageLoaded && (
             <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-3 z-30">
               <div className="w-12 h-12 border-3 border-[#9C5427] border-t-transparent rounded-full animate-spin" />
-              <span className="text-sm text-[#D4CDC3]">Loading 360° Photorealistic Environment...</span>
+              <span className="text-sm text-[#D4CDC3]">Loading 360° tour…</span>
             </div>
           )}
 
@@ -1156,7 +1156,7 @@ export default function ApartmentTestimonials360() {
                     href="#packages"
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9C5427] hover:bg-[#85451D] text-white font-semibold text-xs sm:text-sm transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
                   >
-                    <span>Get Similar Quote</span>
+                    <span>Get a Similar Quote</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

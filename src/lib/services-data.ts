@@ -69,15 +69,15 @@ export const SERVICE_DIVISIONS: {
     id: 'residential',
     number: '01',
     title: 'Residential Interior Services',
-    subtitle: 'Homes, Villas, Apartments & Turnkey Living Spaces',
+    subtitle: 'Homes, Villas & Apartments',
     description:
-      'Complete home interior solutions — from modular kitchens, living rooms, bedrooms, and bathrooms to front elevations, 2D/3D core house planning, and designer false ceilings.',
+      'Complete home interiors for flats, duplexes and villas, with 2D planning, 3D design, modular furniture, false ceilings and lighting delivered as one turnkey project.',
   },
   {
     id: 'commercial',
     number: '02',
     title: 'Commercial Interior Services',
-    subtitle: 'Hospitality, Wellness, Workspaces, Institutions & Retail',
+    subtitle: 'Hospitality, Healthcare, Offices & Retail',
     description:
       'Brand-focused commercial spaces engineered for workflow, durability, and memorable customer experiences — covering restaurants, spas, salons, schools, industrial facilities, hotels, offices, hospitals, and showrooms.',
   },
@@ -95,7 +95,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Modular Kitchen',
     subtitle: 'Ergonomic Culinary Centers & Smart Storage',
     description:
-      'Custom L-shaped, U-shaped, and island modular kitchens crafted with boiling-water-resistant marine ply, quartz counters, soft-close hardware, and 3D layout previews.',
+      'L, U, parallel and island kitchens built on boiling-water-proof (BWP) plywood with soft-close hardware. Installed in 15–25 days.',
     fullDescription:
       'Engineered for everyday Indian cooking and effortless hygiene, every kitchen begins with an ergonomic golden-triangle 2D plan and photorealistic 3D views before factory fabrication. Choose from matte acrylic, lacquered glass, PU, or teal/wood-grain laminate palettes.',
     timeline: '15 – 25 Days Installation',
@@ -153,7 +153,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Living Room',
     subtitle: 'Signature Lounges, TV Units & Open Dining Flows',
     description:
-      'Welcoming luxury living rooms pairing backlit marble TV walls, fluted wood panelling, double-height volumes, and tailored seating with multiple 3D viewing angles.',
+      'TV walls, feature panelling, lounge seating and dining layouts with concealed wiring and layered lighting. Completed in 20–35 days.',
     fullDescription:
       'Your living room sets the tone for the entire home. We harmonize spatial seating flow, natural ventilation, statement TV consoles with 100% concealed wiring, and layered warm lighting — verified through multi-angle 3D walkthroughs prior to execution.',
     timeline: '20 – 35 Days Execution',
@@ -205,7 +205,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Bedroom',
     subtitle: 'Restful Master Suites, Wardrobes & Study Nooks',
     description:
-      'Calm, clutter-free master, guest, and kids bedrooms featuring upholstered headboard walls, floor-to-ceiling wardrobes, vanity niches, and serene circadian lighting.',
+      'Master suites with floor-to-ceiling wardrobes, upholstered headboards, dressing units and study corners. Completed in 18–30 days.',
     fullDescription:
       'Designed as personal sanctuaries, our bedrooms balance quiet acoustic comfort, smart wardrobe storage, dressing units, and warm dimmable illumination — presented as photorealistic 3D concepts alongside real completed suites.',
     timeline: '18 – 30 Days Execution',
@@ -257,7 +257,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Bathroom',
     subtitle: 'Spa-Inspired Wet/Dry Zones & Modern Vanities',
     description:
-      'Refined contemporary bathrooms engineered with anti-skid tiling, glass shower enclosures, backlit vanity mirrors, bathtubs, and concealed branded sanitaryware.',
+      'Wet and dry zoning, anti-skid tiles, glass partitions, vanities and concealed fittings. Completed in 12–20 days.',
     fullDescription:
       'We transform everyday bathrooms into hygienic, spa-grade retreats with smart wet-and-dry zoning, waterproof cabinetry, recessed shampoo niches, and warm vanity lighting across basic, premium, and luxury tiers.',
     timeline: '12 – 20 Days Execution',
@@ -309,7 +309,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Front Elevation',
     subtitle: 'Striking Architectural Facades & Exterior 3D Views',
     description:
-      'Contemporary, minimalist, and luxury building facades combining timber louvers, textured stone, glass balconies, planter pockets, and dramatic evening lighting.',
+      'Modern facades in stone, louvres and glass, shown in day and night 3D views before construction. Designs ready in 7–15 days.',
     fullDescription:
       'Featured directly from our KDS portfolio elevation series — we craft memorable exterior identities for independent villas, duplexes, triplexes, and apartment buildings with climate-responsive shading, balanced symmetry, and detailed 3D daytime and dusk renders.',
     timeline: '7 – 15 Days 3D Package',
@@ -367,7 +367,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Core House Services',
     subtitle: '2D Architectural Layouts & 3D Isometric Cutaways',
     description:
-      'Complete structural and spatial planning — combining Vastu-aligned 2D floor plans, dimensioned CAD blueprints, and photorealistic 3D cutaway house layouts.',
+      'Vastu-aligned 2D floor plans and 3D cut-away views for new houses, ready in 7–14 days.',
     fullDescription:
       'Before a single wall is built or interior finishes begin, our core house planning locks in optimal room sizes, circulation pathways, natural cross-ventilation, staircases, plumbing shafts, and electrical layouts so every square foot works harder for your family.',
     timeline: '7 – 14 Days Blueprint Pack',
@@ -407,7 +407,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'False Ceiling',
     subtitle: 'Gypsum, Timber Slatted & Ambient Cove Systems',
     description:
-      'Architectural gypsum, geometric LED profile, PVC, and double-height timber ceilings crafted for clean wiring concealment, acoustic calm, and indirect warmth.',
+      'Gypsum, wooden and PVC ceilings with cove and profile lighting, suited to Odisha’s humidity. Completed in 10–18 days.',
     fullDescription:
       'Ceilings shape the volume and light mood of every room. Our precision-framed Saint-Gobain gypsum ceilings, linear magnetic tracks, curved coves, and slatted wooden features stay crack-free and sag-resistant in Odisha’s coastal climate.',
     timeline: '10 – 18 Days Installation',
@@ -475,7 +475,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Restaurant Interior',
     subtitle: 'Dining Halls, Cafés, Private Dining & Rooftops',
     description:
-      'Inviting restaurant, fine-dining, café counter, and rooftop environments crafted to maximize seating flow, ambience, kitchen efficiency, and repeat guest appeal.',
+      'Dining halls, cafes and rooftop seating planned for kitchen flow and guest comfort.',
     fullDescription:
       'From lush ceiling-hung botanical dining rooms and specialty coffee bars to dramatic fine-dining halls and evening rooftop lounges, we design hospitality interiors where lighting, acoustics, and brand storytelling turn every meal into an experience.',
     timeline: '30 – 55 Days Turnkey',
@@ -575,7 +575,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Spa Interior',
     subtitle: 'Tranquil Therapy Suites, Pedicure & Wellness Zones',
     description:
-      'Calming wellness sanctuaries featuring warm indirect lighting, acoustic therapy rooms, luxury pedicure lounges, and serene spa wash stations built for relaxation.',
+      'Treatment rooms and pedicure lounges with calm lighting and water-resistant finishes.',
     fullDescription:
       'Every texture, scent zone, and dimmable cove light in a spa shapes how guests unwind. We design peaceful, hygienic wellness interiors with smooth circulation between reception, treatment cabins, pedicure lounges, and backwash rooms.',
     timeline: '25 – 45 Days Turnkey',
@@ -621,7 +621,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Salon Interior',
     subtitle: 'Luxury Parlours, Styling Stations & Manicure Bars',
     description:
-      'Glamorous, high-efficiency salon and parlour interiors showcasing curved fluted reception desks, arched backlit styling mirrors, manicure bars, and 3D backwash bays.',
+      'Reception desks, styling stations and manicure bars built for client comfort and smooth workflow.',
     fullDescription:
       'From flagship unisex salons to boutique beauty studios (featured directly from our AVENR Salon & Spa portfolio project), we deliver flawless mirror lighting for true color accuracy, durable styling stations, and Instagram-worthy reception zones.',
     timeline: '25 – 40 Days Turnkey',
@@ -673,7 +673,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'School Interior',
     subtitle: 'Classrooms, Libraries & 3D Campus Wing Planning',
     description:
-      'Safe, sunlit, and inspiring educational interiors — covering ergonomic classrooms, collaborative libraries, stepped reading amphitheaters, and 3D wing layouts.',
+      'Classrooms, libraries and 3D planning of campus wings designed for natural light and durability.',
     fullDescription:
       'Thoughtfully planned educational environments improve focus, comfort, and student engagement. We design durable, daylight-rich classrooms, acoustic wooden ceilings, creative libraries, and clear corridor sightlines backed by 3D isometric space planning.',
     timeline: '35 – 65 Days Turnkey',
@@ -719,7 +719,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Industrial Interior',
     subtitle: 'Loft Studios, Mezzanines & Experience Centers',
     description:
-      'Bold architectural industrial spaces pairing exposed steel trusses, polished concrete, warm timber slats, glass viewing walls, and 3D mezzanine layouts.',
+      'Loft studios, mezzanines and product experience centres with durable finishes.',
     fullDescription:
       'Built for manufacturing offices, creative tech lofts, engineering headquarters, and factory experience centers, our industrial interiors celebrate raw structural honesty softened with acoustic warmth, ergonomic lighting, and seamless viewing galleries.',
     timeline: '35 – 60 Days Turnkey',
@@ -765,7 +765,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Hotel Interior',
     subtitle: 'Receptions, Lobby Lounges, Suites & 3D Elevations',
     description:
-      'End-to-end boutique hotel design — spanning illuminated exterior 3D elevations, grand double-height receptions, lobby lounges, corridors, and luxury guest suites.',
+      'Reception, lobby lounges, guest rooms and exterior elevations for hotels and resorts.',
     fullDescription:
       'Proven across landmark hospitality projects like Hotel White Sands (Puri) and Balkrishna Palace (Koraput), we deliver cohesive guest journeys from the first facade impression through reception, corridors, dining, and serene guest rooms.',
     timeline: '45 – 90 Days Turnkey',
@@ -823,7 +823,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Office Interior',
     subtitle: 'Corporate Receptions, Cabins & Open Workstations',
     description:
-      'High-productivity corporate interiors featuring walnut fluted receptions, acoustic director cabins, glass-partitioned meeting rooms, and ergonomic workstation bays.',
+      'Reception, cabins, open workstations and meeting rooms built for focus and brand identity.',
     fullDescription:
       'We architect workplaces that reflect brand prestige and boost everyday team performance — optimizing daylight access, acoustic privacy, cable-free meeting tables, executive cabins, and welcoming visitor foyers.',
     timeline: '25 – 50 Days Turnkey',
@@ -881,7 +881,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Hospital & Clinic',
     subtitle: 'Receptions, OPD Rooms, Patient Suites & Pharmacies',
     description:
-      'Hygienic, patient-centric healthcare interiors designed for smooth clinical workflow, calm waiting environments, clear wayfinding, and easy-to-sanitize durability.',
+      'Reception, OPD rooms, patient rooms and pharmacies, planned for hygiene and patient movement.',
     fullDescription:
       'Featured directly from our portfolio healthcare spread — we design modern hospitals, diagnostic centers, dental/specialty clinics, OPD consultation rooms, patient IPD suites, pharmacies, and laboratories that lower patient stress and support medical staff efficiency.',
     timeline: '35 – 60 Days Turnkey',
@@ -927,7 +927,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Showroom & Retail',
     subtitle: 'Car, Bike, Jewellery & Concept Store Displays',
     description:
-      'Brand-centric commercial showrooms engineered with dramatic product lighting, modular display vitrines, and inviting customer journeys that turn footfall into sales.',
+      'Car, bike and jewellery showrooms and concept stores designed to showcase products clearly.',
     fullDescription:
       'Featured directly from our portfolio showroom showcase — we craft high-impact interiors for automobile and motorcycle showrooms, luxury jewellery boutiques, floral/bouquet galleries, and specialty retail stores tailored to highlight every product.',
     timeline: '25 – 50 Days Turnkey',
@@ -979,7 +979,7 @@ export const PORTFOLIO_SERVICES: PortfolioServiceCategory[] = [
     shortTitle: 'Other Commercial',
     subtitle: 'Reception Areas, Clinics, Studios & Brand Spaces',
     description:
-      'Tailored turnkey interiors for specialized commercial spaces — including experiential reception foyers, boutique studios, lounges, and custom business environments.',
+      'Reception areas, studios and custom commercial spaces tailored to your brand.',
     fullDescription:
       'Have a unique commercial requirement beyond standard categories? Kalyan Design Studio designs and executes bespoke reception halls, waiting areas, coaching institutes, wellness studios, and multi-purpose commercial fit-outs with full BOQ clarity.',
     timeline: '25 – 55 Days Turnkey',
@@ -1125,7 +1125,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: 'pillar-custom-detail',
     number: '05',
-    title: 'Custom &',
+    title: 'Custom Furniture &',
     accentWord: 'Detail Work',
     icon: 'sofa',
     image: encodeURI('/images/ourprojects/DEBABRATA SIR SITE/extracted/img-13.jpg'),
@@ -1159,7 +1159,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: 'pillar-specialized',
     number: '07',
-    title: 'Specialized',
+    title: 'Specialised',
     accentWord: 'Services',
     icon: 'sparkles',
     image: '/images/ourprojects/kaushik-house/interior-1.jpg',
@@ -1188,37 +1188,37 @@ export const DETAILED_PROCESS_STEPS: DetailedProcessStep[] = [
   {
     number: '01',
     title: 'Consultation & Brief',
-    description: 'We listen, understand your needs, lifestyle, and vision to create the right roadmap.',
+    description: 'Free site visit, laser measurement and a conversation about your needs and budget.',
   },
   {
     number: '02',
     title: 'Concept & Design',
-    description: 'Our team creates innovative concepts, 2D layouts, and 3D visuals tailored to your space.',
+    description: '2D layouts and 3D designs, revised until you approve them.',
   },
   {
     number: '03',
-    title: 'Planning & Estimation',
-    description: 'We finalize the design, material palette, timeline, and provide a detailed itemized quote.',
+    title: 'Planning & Estimate',
+    description: 'Itemised BOQ with every material, brand and price, plus a work schedule.',
   },
   {
     number: '04',
     title: 'Execution & Management',
-    description: 'Our experts manage every detail on-site with skilled execution and regular updates.',
+    description: 'Civil, electrical, carpentry and ceiling work run by a dedicated site supervisor.',
   },
   {
     number: '05',
     title: 'Finishing & Installation',
-    description: 'Quality checks, finishes, and modular installations are completed with precision and care.',
+    description: 'Shutters, hardware, lights, paint and fittings installed.',
   },
   {
     number: '06',
-    title: 'Quality Check & Review',
-    description: 'We conduct a thorough multi-point inspection to ensure every corner is perfect.',
+    title: 'Quality Check',
+    description: 'Room-by-room inspection against the approved design.',
   },
   {
     number: '07',
     title: 'Handover & Aftercare',
-    description: 'We hand over your dream space and remain with you for continued aftercare support.',
+    description: 'Keys, warranty documents and support after you move in.',
   },
 ];
 
@@ -1229,21 +1229,21 @@ export const SERVICE_PARTNERS: { name: string; category: string; logo: string }[
   { name: 'Greenply', category: 'Marine Plywood', logo: '/images/partners/greenply.png' },
   { name: 'CenturyPly', category: 'Plywood & Laminates', logo: '/images/partners/centuryply.png' },
   { name: 'Fevicol', category: 'Adhesives', logo: '/images/partners/fevicol.png' },
-  { name: 'Godrej', category: 'Locking Systems', logo: '/images/partners/godrej.png' },
+  { name: 'Godrej', category: 'Locks', logo: '/images/partners/godrej.png' },
   { name: 'Häfele', category: 'Hardware', logo: '/images/partners/hafele.png' },
   { name: 'Asian Paints', category: 'Paints & Finishes', logo: '/images/partners/asian-paints.png' },
   { name: 'Saint-Gobain', category: 'Gypsum & Glass', logo: '/images/partners/saint-gobain.png' },
   { name: 'Jaquar', category: 'Bath & Lighting', logo: '/images/partners/jaquar.png' },
   { name: 'Cera', category: 'Sanitaryware & Tiles', logo: '/images/partners/cera.png' },
   { name: 'Ebco', category: 'Modular Fittings', logo: '/images/partners/ebco.png' },
-  { name: 'Hettich', category: 'Precision Hinges', logo: '/images/partners/hettich.png' },
+  { name: 'Hettich', category: 'Hinges & Drawers', logo: '/images/partners/hettich.png' },
   { name: 'KAFF', category: 'Kitchen Appliances', logo: '/images/partners/kaff.png' },
   { name: 'Legrand', category: 'Electricals', logo: '/images/partners/legrand.png' },
   { name: 'Schneider Electric', category: 'Switchgear', logo: '/images/partners/schneider-electric.png' },
-  { name: 'Philips Lighting', category: 'LED & Luminaires', logo: '/images/partners/philips-lighting.png' },
-  { name: 'Polycab', category: 'Wiring & Cables', logo: '/images/partners/polycab.png' },
+  { name: 'Philips Lighting', category: 'LED', logo: '/images/partners/philips-lighting.png' },
+  { name: 'Polycab', category: 'Wiring', logo: '/images/partners/polycab.png' },
   { name: 'Tata Pravesh', category: 'Steel Doors', logo: '/images/partners/tata-pravesh.png' },
-  { name: 'UltraTech Cement', category: 'Construction', logo: '/images/partners/ultratech-cement.png' },
+  { name: 'UltraTech Cement', category: 'Cement', logo: '/images/partners/ultratech-cement.png' },
   { name: 'Anchor by Panasonic', category: 'Electricals', logo: '/images/partners/anchor-panasonic.png' },
-  { name: 'Sylvánply', category: 'Engineered Ply', logo: '/images/partners/sylvanply.png' },
+  { name: 'Sylvánply', category: 'Engineered Plywood', logo: '/images/partners/sylvanply.png' },
 ];

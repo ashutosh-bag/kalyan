@@ -43,9 +43,9 @@ const PACKAGES: PackageData[] = [
     badge: 'QUICK 30-DAY',
     image: '/images/casa-noir/urban-wood.jpg',
     features: [
-      'Upto 5 years warranty',
-      'Rapid 30-Day handover',
-      'Multifunctional space-saving engineering',
+      '10-year carcass warranty',
+      '30-day handover',
+      'Includes compact modular kitchen, wardrobe, TV unit & false ceiling',
     ],
     breakdown: [
       'Compact modular straight kitchen with chimney ducting & stainless sink',
@@ -65,9 +65,9 @@ const PACKAGES: PackageData[] = [
     rawPrice: 350000,
     image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-02.jpg',
     features: [
-      'Upto 5 years warranty',
-      '45 Days delivery',
-      'Get Free estimate site visit consultancy',
+      '10-year carcass warranty',
+      '45-day handover',
+      'Free design consultancy',
     ],
     breakdown: [
       'Modular Kitchen — 3 Basket, 2 Tandem, 1 Bottle Pullout, Chimney',
@@ -87,9 +87,9 @@ const PACKAGES: PackageData[] = [
     badge: 'MOST POPULAR',
     image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-12.jpg',
     features: [
-      'Upto 5 years warranty',
-      '45 Days delivery',
-      'Get Free estimate site visit consultancy',
+      '10-year carcass warranty',
+      '45-day handover',
+      'Free design consultancy',
     ],
     breakdown: [
       'Modular Kitchen — 3 Basket, 2 Tandem, 1 Bottle Pullout, Chimney',
@@ -110,9 +110,9 @@ const PACKAGES: PackageData[] = [
     badge: 'BEST VALUE',
     image: '/images/ourprojects/DEBABRATA%20SIR%20SITE/extracted/img-11.jpg',
     features: [
-      'Upto 5 years warranty',
-      '45 Days delivery',
-      'Get Free estimate site visit consultancy',
+      '10-year carcass warranty',
+      '45-day handover',
+      'Free design consultancy',
     ],
     breakdown: [
       'Modular Kitchen — 3 Basket, 2 Tandem, 1 Bottle Pullout, Chimney',
@@ -134,9 +134,9 @@ const PACKAGES: PackageData[] = [
     badge: 'PREMIUM LUXURY',
     image: '/images/kalyan/assets/oo5-D62wu78I.webp',
     features: [
-      'Upto 10 years warranty',
-      '50 Days delivery guarantee',
-      'Complete 3D VR walkthrough & Vastu site alignment',
+      '10-year carcass warranty',
+      '50-day handover',
+      'Free design consultancy',
     ],
     breakdown: [
       'Grand double-height acrylic & natural veneer feature entertainment wall',
@@ -157,9 +157,9 @@ const PACKAGES: PackageData[] = [
     badge: 'ARCHITECTURAL',
     image: '/images/hero/herobg2.webp',
     features: [
-      '10-Year Comprehensive Carcass Warranty',
-      'Turnkey 60-Day Handover with Penalty Clause',
-      'Dedicated Project Architect & Daily Site Logs',
+      '10-year carcass warranty',
+      '60-day handover with penalty clause',
+      'Free design consultancy',
     ],
     breakdown: [
       'Bespoke floating staircase railing & vertical architectural wooden louvers',
@@ -296,7 +296,7 @@ export default function PackagesSection() {
               FULL INTERIOR PACKAGES.
             </h2>
             <p className="mt-3 text-[#68625A] text-sm sm:text-base max-w-2xl leading-relaxed">
-              Tailored residential turnkey packages engineered for Odisha homes with 100% material transparency, zero hidden fees, and contractual 45-day on-time handover.
+              Clear starting prices for every home size. Each package includes design, materials, execution and handover, and your final price is fixed in an itemised BOQ after a free site visit.
             </p>
           </div>
 
@@ -304,7 +304,7 @@ export default function PackagesSection() {
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs hover:border-[#9C5427]/40 transition-colors">
               <Shield className="w-4 h-4 text-[#9C5427]" />
-              <span className="text-xs font-semibold text-[#1A1815]">10-Year Warranty</span>
+              <span className="text-xs font-semibold text-[#1A1815]">10-Year Carcass Warranty</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-[#1A1815]/8 shadow-xs hover:border-[#9C5427]/40 transition-colors">
               <Clock className="w-4 h-4 text-[#9C5427]" />
@@ -318,10 +318,10 @@ export default function PackagesSection() {
         {/* =================================================================== */}
         <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 sm:mb-12 no-scrollbar">
           {[
-            { id: 'all', label: 'All Packages (6)' },
+            { id: 'all', label: 'All Packages' },
             { id: 'apartment', label: 'Apartments (1, 2, 3 BHK)' },
             { id: 'luxury', label: 'Penthouses & Villas' },
-            { id: 'compact', label: 'Studio & Compact (1 RK)' },
+            { id: 'compact', label: 'Studio & Compact' },
           ].map((tab) => {
             const isActive = selectedCategory === tab.id;
             return (
@@ -455,6 +455,7 @@ export default function PackagesSection() {
                       </ul>
 
                       {/* Interactive Expandable Scope Drawer with Smooth Accordion Animation */}
+                      {pkg.id !== '4-bhk-penthouse' && pkg.id !== 'villa-duplex' && (
                       <div className="mb-6 rounded-2xl bg-[#FAF8F5] border border-[#1A1815]/6 overflow-hidden transition-all duration-300">
                         <button
                           type="button"
@@ -483,6 +484,7 @@ export default function PackagesSection() {
                           ))}
                         </div>
                       </div>
+                      )}
 
                     </div>
                   </div>
@@ -519,6 +521,10 @@ export default function PackagesSection() {
               />
             ))}
           </div>
+
+          <p className="mt-6 text-center text-xs sm:text-[13px] text-[#68625A] max-w-3xl mx-auto leading-relaxed">
+            Prices are starting prices for standard flat sizes. Loose furniture, appliances, painting and civil changes are quoted separately. Your exact price is fixed in the itemised BOQ after the site visit and does not change unless you change the scope.
+          </p>
 
         </div>
 
