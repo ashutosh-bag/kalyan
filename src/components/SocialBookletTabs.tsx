@@ -53,7 +53,7 @@ const SOCIAL_TABS: SocialTab[] = [
   },
   {
     name: 'Pinterest',
-    href: 'https://pinterest.com/kalyandesignstudio',
+    href: 'https://in.pinterest.com/kalyan_design_studio/?invite_code=5e66ccd5ee96475da2322bdaa9ce56c9&sender=945122809208797844',
     ariaLabel: 'Find interior design inspiration on Pinterest',
     bgClass: 'bg-[#E60023] hover:bg-[#CC001E]',
     shadowClass: 'shadow-[0_4px_14px_rgba(230,0,35,0.35)] hover:shadow-[0_8px_25px_rgba(230,0,35,0.55)]',
